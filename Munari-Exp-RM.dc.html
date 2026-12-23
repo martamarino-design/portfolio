@@ -1,0 +1,337 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>The Three Faces of Munari · Read more</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+@font-face{font-family:"Aspekta";src:url("assets/ab6eacf3d025c34affbfc7bc610ade43.woff2") format("woff2");font-weight:50 1000;font-style:normal;font-display:swap}
+body{margin:0;background:#ffffff;color:#111111;font-family:"Aspekta",system-ui,-apple-system,"Segoe UI",sans-serif;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+a:hover{color:inherit}
+p,h2,h3,dl,dd{margin:0;font-weight:inherit}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;margin:0;cursor:pointer}
+button:focus-visible,a:focus-visible{outline:2px solid currentColor;outline-offset:3px}
+.rm{--ink:#111111;--mu:#767676;--rule:rgba(17,17,17,.16);--ease:cubic-bezier(.22,.61,.36,1)}
+.btn{display:inline-flex;align-items:baseline;gap:6px;font-size:13px;line-height:1.2;font-weight:600;letter-spacing:.03em;text-transform:uppercase;color:var(--ink)}
+.btn svg{width:10px;height:10px;flex-shrink:0;color:var(--mu);transform:translateY(1px);transition:transform .3s var(--ease),color .3s}
+.btn:hover svg{color:currentColor}
+.ul{background:linear-gradient(currentColor,currentColor) left bottom/0% 1px no-repeat;padding-bottom:1px;transition:background-size .3s var(--ease)}
+button:hover .ul,a:hover .ul,.ul.on{background-size:100% 1px}
+.lb{font-size:13px;line-height:1.2;font-weight:550;letter-spacing:.03em;text-transform:uppercase;color:var(--mu)}
+.ru{height:1px;background:var(--rule)}
+
+/* pagina finta sotto (solo nella tavola) */
+.demo{position:relative;min-height:100vh;box-sizing:border-box;padding:160px 16px 0}
+.demo .t{display:flex;gap:10px;align-items:flex-start}
+.demo .t span{font-size:13px;font-weight:550;color:var(--mu);padding-top:4px}
+.demo h2{font-size:45px;line-height:1;font-weight:525;letter-spacing:-.01em}
+.demo img{display:block;width:100%;height:520px;object-fit:cover;margin-top:200px}
+.demo .op-b{position:absolute;left:16px;top:120px}
+
+/* fondo */
+.bd{position:fixed;inset:0;z-index:80;border:0;padding:0;margin:0;background:transparent;opacity:0;pointer-events:none;transition:opacity .6s var(--ease),backdrop-filter .6s var(--ease)}
+.rm.op .bd{opacity:1;pointer-events:auto}
+.rm.bg-veil .bd{background:rgba(255,255,255,.62)}
+.rm.bg-blur .bd{background:rgba(255,255,255,.18);backdrop-filter:blur(0px);-webkit-backdrop-filter:blur(0px)}
+.rm.bg-blur.op .bd{backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+
+/* pannello */
+.pn{position:fixed;z-index:81;background:var(--pbg,#ffffff);color:var(--ink);box-sizing:border-box;display:flex;flex-direction:column;transition:transform .6s var(--ease),visibility 0s linear .6s;visibility:hidden}
+.rm.op .pn{visibility:visible;transition:transform .6s var(--ease),visibility 0s}
+.rm.d-side .pn{top:0;right:0;bottom:0;width:calc(50vw + 10px);border-left:1px solid var(--rule);transform:translateX(102%)}
+.rm.d-up .pn{left:0;right:0;bottom:0;height:calc(100vh - 52px);border-top:1px solid var(--rule);transform:translateY(102%)}
+.rm.op .pn{transform:none}
+.pn-h{display:flex;justify-content:space-between;align-items:baseline;padding:16px 16px 0;height:52px;box-sizing:border-box;flex-shrink:0}
+.pn-b{flex:1;overflow:auto;overscroll-behavior:contain;padding:0 16px 80px;scroll-behavior:smooth}
+.pn-g{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));column-gap:20px;align-items:start}
+.rm.d-up .pn-g{grid-template-columns:repeat(12,minmax(0,1fr))}
+.st{grid-column:1 / -1;font-size:25px;line-height:1.15;font-weight:525;letter-spacing:-.003em;padding:60px 0 80px;max-width:620px}
+.st .g{color:var(--mu)}
+.ix{grid-column:1 / -1;display:flex;flex-wrap:wrap;gap:6px 18px;position:sticky;top:0;z-index:2;background:var(--pbg,#ffffff);padding:12px 0 14px;margin-bottom:20px}
+.ix button{font-size:13px;line-height:1.2;font-weight:600;letter-spacing:.03em;text-transform:uppercase;color:var(--mu);transition:color .3s var(--ease)}
+.ix button.on{color:var(--ink)}
+.ix button.on .ul{background-size:100% 1px}
+.rm.d-up .st{grid-column:1 / span 6}
+.rm.d-up .ix{grid-column:1 / span 3;flex-direction:column;align-items:flex-start;gap:10px;padding-top:0}
+.cs{grid-column:1 / -1;display:flex;flex-direction:column;gap:60px}
+.rm.d-up .cs{grid-column:7 / -1}
+.ch{display:flex;flex-direction:column;gap:20px;scroll-margin-top:60px}
+.lt{font-size:16px;line-height:1.3;font-weight:500;letter-spacing:-.005em;max-width:560px}
+.crs{display:flex;flex-direction:column;gap:20px}
+.cr{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:20px;padding:10px 0;border-bottom:1px solid var(--rule);font-size:13px;line-height:1.3;font-weight:550;letter-spacing:-.01em}
+.cr dt{color:var(--mu)}
+.cr dd{margin:0}
+.rm-f{margin:0;display:flex;flex-direction:column;gap:20px;max-width:560px}
+.rm-f img{display:block;width:100%;height:auto}
+@media (max-width:760px){
+.rm.d-side .pn{width:100vw;border-left:0}
+.rm.d-up .pn-g{grid-template-columns:repeat(6,minmax(0,1fr))}
+.rm.d-up .st,.rm.d-up .ix,.rm.d-up .cs{grid-column:1 / -1}
+.rm.d-up .ix{flex-direction:row;flex-wrap:wrap;padding-top:12px}
+.st{font-size:22px;padding:30px 0 40px}
+}
+/* 30/11 · titoli tra parentesi (come la pagina Còr), immagini su grigio, apertura a tutto schermo */
+.lb.pa{font-weight:600}
+.lb.pa::before{content:"(";margin-right:6px}
+.lb.pa::after{content:")";margin-left:6px}
+.rm-f .gr{display:block;background:#f0f0ee;padding:16px}
+.rm-f .gr img{mix-blend-mode:multiply}
+.rm.d-full .pn{top:0;height:100vh;border-top:0}
+/* 30/11 sera · stile dalle reference: Simon Holm (pannello a metà), Bodeyco / Ester (velo a colonne), mix; chiaro / scuro; dati */
+.rm.c-dark .pn{--ink:#f2f2f0;--mu:#8e8e8a;--rule:rgba(242,242,240,.16);--pbg:#1c1c1b;color:var(--ink)}
+.rm .pn .btn{color:var(--ink)}
+/* dati · righe con linee (Simon) */
+.rm.dt-rows .crs{gap:0;border-top:1px solid var(--rule)}
+.rm.dt-rows .cr{grid-template-columns:auto minmax(0,1fr) minmax(0,1fr);padding:14px 0}
+.cr .ar{display:none}
+.rm.dt-rows .cr .ar{display:flex;align-items:baseline;gap:3px;min-width:28px;color:var(--mu)}
+.rm.dt-rows .cr .ar::before{content:"("}
+.rm.dt-rows .cr .ar::after{content:")"}
+.rm.dt-rows .cr .ar svg{display:block;width:10px;height:10px;transform:translateY(1px);align-self:center}
+.rm.dt-rows .cr .ar svg path{stroke-width:1.6}
+.rm.dt-rows.ar-simon .cr .ar svg,.rm.dt-rows.ar-simon .cr .ar::after{display:none}
+.rm.dt-rows.ar-simon .cr .ar::before{content:"(\2192)"}
+/* dati · colonne (Bodeyco) */
+.rm.dt-cols .crs{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:20px}
+.rm.dt-cols .cr{display:flex;flex-direction:column;gap:4px;border:0;padding:0}
+/* dati · lista grigia (Ester) */
+.rm.dt-list .crs{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:12px 20px}
+.rm.dt-list .cr{display:block;border:0;padding:0;color:var(--mu)}
+.rm.dt-list .cr dt,.rm.dt-list .cr dd{display:inline}
+.rm.dt-list .cr dd::before{content:" "}
+/* A · Simon Holm: pannello a metà, frase grande, etichetta a sinistra e testo a destra */
+.rm.s-simon.d-side .pn{width:50vw}
+.rm.s-simon .st{grid-column:3 / -1;font-size:45px;line-height:1;font-weight:500;letter-spacing:-.01em;max-width:none;padding:60px 0 140px}
+.rm.s-simon .ix{grid-column:1 / -1}
+.rm.s-simon .cs{grid-column:1 / -1;gap:100px}
+.rm.s-simon .ch{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));column-gap:20px;row-gap:20px}
+.rm.s-simon .ch>.ru{grid-column:1 / -1}
+.rm.s-simon .ch>h3{grid-column:1 / span 2}
+.rm.s-simon .ch>:not(.ru):not(h3){grid-column:3 / -1}
+.rm.s-simon .lt{color:var(--mu)}
+/* B · Bodeyco / Ester: velo sfocato su tutta la pagina, testo piccolo in colonne */
+.rm.s-veil .pn{background:transparent;border:0;transform:none;opacity:0;transition:opacity .6s var(--ease),visibility 0s linear .6s}
+.rm.s-veil.op .pn{opacity:1;transition:opacity .6s var(--ease),visibility 0s}
+.rm.s-veil .bd{background:rgba(255,255,255,.74)}
+.rm.s-veil.c-dark .bd{background:rgba(28,28,27,.86)}
+.rm.s-veil.op .bd{backdrop-filter:blur(24px);-webkit-backdrop-filter:blur(24px)}
+.rm.s-veil .st{grid-column:1 / span 6;font-size:13px;line-height:1.3;font-weight:600;letter-spacing:-.01em;padding:40px 0 80px}
+.rm.s-veil .ix{position:static;background:transparent}
+/* C · mix: apertura grande come Simon, poi capitoli in colonne */
+.rm.s-mix .st{grid-column:7 / -1;font-size:45px;line-height:1;font-weight:500;letter-spacing:-.01em;max-width:none;padding:60px 0 160px}
+/* B e C: capitoli in 4 colonne */
+.rm.s-veil .ix,.rm.s-mix .ix{grid-column:1 / -1;flex-direction:row;flex-wrap:wrap;gap:6px 18px;padding-top:12px}
+.rm.s-veil .cs,.rm.s-mix .cs{grid-column:1 / -1;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));column-gap:20px;row-gap:80px;align-items:start}
+.rm.s-veil .ch,.rm.s-mix .ch{gap:16px}
+.rm.s-veil .lt,.rm.s-mix .lt{font-size:13px;line-height:1.3;font-weight:550;letter-spacing:-.01em;max-width:none}
+.rm.s-veil .cr,.rm.s-mix .cr{font-size:13px}
+@media (max-width:760px){
+.rm.s-simon .pn{width:100vw}
+.rm.s-simon .st,.rm.s-mix .st{grid-column:1 / -1;font-size:28px;padding:30px 0 60px}
+.rm.s-simon .ch>h3,.rm.s-simon .ch>:not(.ru):not(h3){grid-column:1 / -1}
+.rm.s-veil .st{grid-column:1 / -1}
+.rm.s-veil .cs,.rm.s-mix .cs{grid-template-columns:1fr;row-gap:50px}
+}
+/* 30/11 notte · Simon: senza indice, frase dal bordo sinistro, versioni orizzontali, fondo sfocato */
+.rm.s-simon .pn{--pbg:rgba(255,255,255,var(--pa,1));background:var(--pbg);backdrop-filter:blur(var(--gb,0px));-webkit-backdrop-filter:blur(var(--gb,0px))}
+.rm.s-simon.c-dark .pn{--pbg:rgba(28,28,27,var(--pa,1))}
+.rm.s-simon .ix{display:none}
+/* leggibilità sul vetro: grigi più scuri (chiaro) o più chiari (scuro), testo quasi pieno, frecce e linee tenui */
+.rm.hc .pn{--mu:#4d4d4b;--rule:rgba(17,17,17,.24);--tx:rgba(17,17,17,.88);--dim:rgba(17,17,17,.4)}
+.rm.hc.c-dark .pn{--mu:#c4c4bf;--rule:rgba(242,242,240,.28);--tx:rgba(242,242,240,.9);--dim:rgba(242,242,240,.45)}
+.rm.hc.s-simon .lt{color:var(--tx)}
+.rm.hc.dt-rows .cr .ar{color:var(--dim)}
+.rm.hc.inv .cr dt{color:var(--ink)}
+.rm.hc.inv .cr dd{color:var(--mu)}
+.rm .ch>h3+.crs{border-top:0}
+.rm .ch>h3+.crs>.cr:first-child{padding-top:0}
+.rm.s-simon .st{grid-column:1 / -1;font-size:var(--sts,36px);line-height:1.05;padding:60px 0 120px}
+.rm.s-simon.st-half .st{grid-column:1 / span 3}
+.rm.s-simon.d-up .pn-g{grid-template-columns:repeat(12,minmax(0,1fr))}
+.rm.s-simon.d-up.st-half .st{grid-column:1 / span 6}
+.rm.s-simon.d-up .ch{grid-template-columns:repeat(12,minmax(0,1fr))}
+.rm.s-simon.d-up .ch>h3{grid-column:1 / span 6}
+.rm.s-simon.d-up .ch>:not(.ru):not(h3){grid-column:7 / -1}
+.rm.s-simon.sh-half .pn{height:50vh}
+.rm.s-simon.sh-half .st{padding:40px 0 80px}
+.rm.s-simon.s-hz .cs{display:flex;flex-direction:row;gap:40px;overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x proximity;scrollbar-width:none;margin-right:-16px;padding-right:16px}
+.rm.s-simon.s-hz .cs::-webkit-scrollbar{display:none}
+.rm.s-simon.s-hz .ch{flex:0 0 78%;display:flex;flex-direction:column;gap:20px;scroll-snap-align:start}
+.rm.s-simon.s-hz .lt{max-width:none}
+@media (max-width:760px){
+.rm.s-simon.d-up .ch>h3,.rm.s-simon.d-up .ch>:not(.ru):not(h3),.rm.s-simon.st-half .st{grid-column:1 / -1}
+.rm.s-simon.sh-half .pn{height:80vh}
+.rm.s-simon.s-hz .ch{flex-basis:88%}
+}
+/* navbar della pagina Còr (approvata 22/11), solo nella tavola di prova */
+.g12{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:20px}
+.nav{position:fixed;left:0;right:0;top:0;z-index:50;padding:16px 16px 0;height:52px;box-sizing:border-box;color:#ffffff;mix-blend-mode:difference;pointer-events:none}
+.nav a,.nav .ck{pointer-events:auto}
+.nav-in{align-items:baseline}
+.nav-mini{grid-column:1 / span 2;display:block;width:58px;height:15px}
+.nav-mini svg{display:block;width:100%;height:100%;fill:currentColor}
+.nav-links{grid-column:7 / span 4;display:flex;gap:.35em;white-space:nowrap}
+.nav-links,.nav .ck{font-size:13px;line-height:1.2;font-weight:600;letter-spacing:.03em;text-transform:uppercase}
+.nav .ck{grid-column:11 / span 2;justify-self:end;white-space:nowrap;font-variant-numeric:tabular-nums}
+@media (max-width:760px){.nav-links{grid-column:4 / span 6}.nav .ck{display:none}}
+@media (prefers-reduced-motion:reduce){.pn,.bd{transition:none !important}}
+
+.rm-fig{margin:8px 0 0}
+.rm-fig img{display:block;width:100%;height:auto}
+.rm-fig figcaption{margin-top:8px;font-size:12px;line-height:1.3;color:#767676}
+.lk{text-decoration:underline;text-underline-offset:3px}
+.rm-sk img{background:#f0f0ee;padding:4%;box-sizing:border-box;mix-blend-mode:multiply}
+</style>
+<style>
+/* DESIGN SYSTEM v5 · 22/12/2026 · scelta di Marta nel Lab. Blocco identico in tutte le pagine: modificarlo ovunque. */
+/* Display */
+html:root body .ft .mq-i:not(#v5a):not(#v5b):not(#v5c),html:root body .ft .mq-i :not(sup,.sup,svg,svg *,.ic,.ic *,.btn,.btn *,.mn-il):not(#v5a):not(#v5b):not(#v5c){font-weight:400!important;line-height:1.1!important;letter-spacing:-0.01em!important}
+@media (min-width:761px){html:root body .ft .mq-i:not(#v5a):not(#v5b):not(#v5c),html:root body .ft .mq-i :not(sup,.sup,svg,svg *,.ic,.ic *,.btn,.btn *,.mn-il):not(#v5a):not(#v5b):not(#v5c){font-size:180px!important}}
+/* Footer, informazioni */
+html:root body .ft-c:not(#v5a):not(#v5b):not(#v5c),html:root body .ft-c :not(sup,.sup,svg,svg *,.ic,.ic *,.btn,.btn *,.mn-il):not(#v5a):not(#v5b):not(#v5c),html:root body .ft-m:not(#v5a):not(#v5b):not(#v5c),html:root body .ft-m :not(sup,.sup,svg,svg *,.ic,.ic *,.btn,.btn *,.mn-il):not(#v5a):not(#v5b):not(#v5c),html:root body .ft-tx:not(#v5a):not(#v5b):not(#v5c),html:root body .ft-tx :not(sup,.sup,svg,svg *,.ic,.ic *,.btn,.btn *,.mn-il):not(#v5a):not(#v5b):not(#v5c){font-size:13px!important;font-weight:500!important;line-height:1.3!important;letter-spacing:-0.01em!important}
+/* H1 */
+html:root body .ttl h1:not(#v5a):not(#v5b):not(#v5c),html:root body .ttl h1 :not(sup,.sup,svg,svg *,.ic,.ic *,.btn,.btn *,.mn-il):not(#v5a):not(#v5b):not(#v5c),html:root body .ttl .yr:not(#v5a):not(#v5b):not(#v5c),html:root body .ttl .yr :not(sup,.sup,svg,svg *,.ic,.ic *,.btn,.btn *,.mn-il):not(#v5a):not(#v5b):not(#v5c),html:root body .sec-ov .big:not(#v5a):not(#v5b):not(#v5c),html:root body .sec-ov .big :not(sup,.sup,svg,svg *,.ic,.ic *,.btn,.btn *,.mn-il):not(#v5a):not(#v5b):not(#v5c),html:root body .ab-p:not(#v5a):not(#v5b):not(#v5c),html:root body .ab-p :not(sup,.sup,svg,svg *,.ic,.ic *,.btn,.btn *,.mn-il):not(#v5a):not(#v5b):not(#v5c),html:root body .ap-st:not(#v5a):not(#v5b):not(#v5c),html:root body .ap-st :not(sup,.sup,svg,svg *,.ic,.ic *,.btn,.btn *,.mn-il):not(#v5a):not(#v5b):not(#v5c),html:root body .mo-p:not(#v5a):not(#v5b):not(#v5c),html:root body .mo-p :not(sup,.sup,svg,svg *,.ic,.ic *,.btn,.btn *,.mn-il):not(#v5a):not(#v5b):not(#v5c),html:root body .rm .st:not(#v5a):not(#v5b):not(#v5c),html:root body .rm .st :not(sup,.sup,svg,svg *,.ic,.ic *,.btn,.btn *,.mn-il):not(#v5a):not(#v5b):not(#v5c){font-weight:450!important;line-height:1.05!important;letter-spacing:-0.01em!important;text-transform:none!important}
+@media (min-width:761px){html:root body .ttl h1:not(#v5a):not(#v5b):not(#v5c),html:root body .ttl h1 :not(sup,.sup,svg,svg *,.ic,.ic *,.btn,.btn *,.mn-il):not(#v5a):not(#v5b):not(#v5c),html:root body .ttl .yr:not(#v5a):not(#v5b):not(#v5c),html:root body .ttl .yr :not(sup,.sup,svg,svg *,.ic,.ic *,.btn,.btn *,.mn-il):not(#v5a):not(#v5b):not(#v5c),html:root body .sec-ov .big:not(#v5a):not(#v5b):not(#v5c),html:root body .sec-ov .big :not(sup,.sup,svg,svg *,.ic,.ic *,.btn,.btn *,.mn-il):not(#v5a):not(#v5b):not(#v5c),html:root body .ab-p:not(#v5a):not(#v5b):not(#v5c),html:root body .ab-p :not(sup,.sup,svg,svg *,.ic,.ic *,.btn,.btn *,.mn-il):not(#v5a):not(#v5b):not(#v5c),html:root body .ap-st:not(#v5a):not(#v5b):not(#v5c),html:root body .ap-st :not(sup,.sup,svg,svg *,.ic,.ic *,.btn,.btn *,.mn-il):not(#v5a):not(#v5b):not(#v5c),html:root body .mo-p:not(#v5a):not(#v5b):not(#v5c),html:root body .mo-p :not(sup,.sup,svg,svg *,.ic,.ic *,.btn,.btn *,.mn-il):not(#v5a):not(#v5b):not(#v5c),html:root body .rm .st:not(#v5a):not(#v5b):not(#v5c),html:root body .rm .st :not(sup,.sup,svg,svg *,.ic,.ic *,.btn,.btn *,.mn-il):not(#v5a):not(#v5b):not(#v5c){font-size:45px!important}}
+/* H2 */
+html:root body .sec:not(.sec-ov) .big:not(#v5a):not(#v5b):not(#v5c),html:root body .sec:not(.sec-ov) .big :not(sup,.sup,svg,svg *,.ic,.ic *,.btn,.btn *,.mn-il):not(#v5a):not(#v5b):not(#v5c),html:root body .big.oi-p:not(#v5a):not(#v5b):not(#v5c),html:root body .big.oi-p :not(sup,.sup,svg,svg *,.ic,.ic *,.btn,.btn *,.mn-il):not(#v5a):not(#v5b):not(#v5c),html:root body .np-t:not(#v5a):not(#v5b):not(#v5c),html:root body .np-t :not(sup,.sup,svg,svg *,.ic,.ic *,.btn,.btn *,.mn-il):not(#v5a):not(#v5b):not(#v5c),html:root body .ix-t:not(#v5a):not(#v5b):not(#v5c),html:root body .ix-t :not(sup,.sup,svg,svg *,.ic,.ic *,.btn,.btn *,.mn-il):not(#v5a):not(#v5b):not(#v5c),html:root body .sl-t:not(#v5a):not(#v5b):not(#v5c),html:root body .sl-t :not(sup,.sup,svg,svg *,.ic,.ic *,.btn,.btn *,.mn-il):not(#v5a):not(#v5b):not(#v5c),html:root body .az-h:not(#v5a):not(#v5b):not(#v5c),html:root body .az-h :not(sup,.sup,svg,svg *,.ic,.ic *,.btn,.btn *,.mn-il):not(#v5a):not(#v5b):not(#v5c),html:root body .ft-h:not(#v5a):not(#v5b):not(#v5c),html:root body .ft-h :not(sup,.sup,svg,svg *,.ic,.ic *,.btn,.btn *,.mn-il):not(#v5a):not(#v5b):not(#v5c),html:root body .n-top .nt-rec:not(#v5a):not(#v5b):not(#v5c),html:root body .n-top .nt-rec :not(sup,.sup,svg,svg *,.ic,.ic *,.btn,.btn *,.mn-il):not(#v5a):not(#v5b):not(#v5c){font-weight:450!important;line-height:1.15!important;letter-spacing:-0.005em!important}
+@media (min-width:761px){html:root body .sec:not(.sec-ov) .big:not(#v5a):not(#v5b):not(#v5c),html:root body .sec:not(.sec-ov) .big :not(sup,.sup,svg,svg *,.ic,.ic *,.btn,.btn *,.mn-il):not(#v5a):not(#v5b):not(#v5c),html:root body .big.oi-p:not(#v5a):not(#v5b):not(#v5c),html:root body .big.oi-p :not(sup,.sup,svg,svg *,.ic,.ic *,.btn,.btn *,.mn-il):not(#v5a):not(#v5b):not(#v5c),html:root body .np-t:not(#v5a):not(#v5b):not(#v5c),html:root body .np-t :not(sup,.sup,svg,svg *,.ic,.ic *,.btn,.btn *,.mn-il):not(#v5a):not(#v5b):not(#v5c),html:root body .ix-t:not(#v5a):not(#v5b):not(#v5c),html:root body .ix-t :not(sup,.sup,svg,svg *,.ic,.ic *,.btn,.btn *,.mn-il):not(#v5a):not(#v5b):not(#v5c),html:root body .sl-t:not(#v5a):not(#v5b):not(#v5c),html:root body .sl-t :not(sup,.sup,svg,svg *,.ic,.ic *,.btn,.btn *,.mn-il):not(#v5a):not(#v5b):not(#v5c),html:root body .az-h:not(#v5a):not(#v5b):not(#v5c),html:root body .az-h :not(sup,.sup,svg,svg *,.ic,.ic *,.btn,.btn *,.mn-il):not(#v5a):not(#v5b):not(#v5c),html:root body .ft-h:not(#v5a):not(#v5b):not(#v5c),html:root body .ft-h :not(sup,.sup,svg,svg *,.ic,.ic *,.btn,.btn *,.mn-il):not(#v5a):not(#v5b):not(#v5c),html:root body .n-top .nt-rec:not(#v5a):not(#v5b):not(#v5c),html:root body .n-top .nt-rec :not(sup,.sup,svg,svg *,.ic,.ic *,.btn,.btn *,.mn-il):not(#v5a):not(#v5b):not(#v5c){font-size:25px!important}}
+/* Hero Home e Index */
+html:root body .ph:not(#v5a):not(#v5b):not(#v5c),html:root body .ph :not(sup,.sup,svg,svg *,.ic,.ic *,.btn,.btn *,.mn-il):not(#v5a):not(#v5b):not(#v5c),html:root body .hp:not(#v5a):not(#v5b):not(#v5c),html:root body .hp :not(sup,.sup,svg,svg *,.ic,.ic *,.btn,.btn *,.mn-il):not(#v5a):not(#v5b):not(#v5c){font-weight:500!important;line-height:1.2!important;letter-spacing:-0.005em!important}
+@media (min-width:761px){html:root body .ph:not(#v5a):not(#v5b):not(#v5c),html:root body .ph :not(sup,.sup,svg,svg *,.ic,.ic *,.btn,.btn *,.mn-il):not(#v5a):not(#v5b):not(#v5c),html:root body .hp:not(#v5a):not(#v5b):not(#v5c),html:root body .hp :not(sup,.sup,svg,svg *,.ic,.ic *,.btn,.btn *,.mn-il):not(#v5a):not(#v5b):not(#v5c){font-size:20px!important}}
+/* Titoli sotto le foto */
+html:root body .wk-t:not(#v5a):not(#v5b):not(#v5c),html:root body .wk-t :not(sup,.sup,svg,svg *,.ic,.ic *,.btn,.btn *,.mn-il):not(#v5a):not(#v5b):not(#v5c){font-size:16px!important;font-weight:500!important;line-height:1.15!important;letter-spacing:-0.01em!important}
+/* Testo lungo */
+html:root body .sl-ph:not(#v5a):not(#v5b):not(#v5c),html:root body .sl-ph :not(sup,.sup,svg,svg *,.ic,.ic *,.btn,.btn *,.mn-il):not(#v5a):not(#v5b):not(#v5c),html:root body .sl-d:not(#v5a):not(#v5b):not(#v5c),html:root body .sl-d :not(sup,.sup,svg,svg *,.ic,.ic *,.btn,.btn *,.mn-il):not(#v5a):not(#v5b):not(#v5c),html:root body .rm .lt:not(#v5a):not(#v5b):not(#v5c),html:root body .rm .lt :not(sup,.sup,svg,svg *,.ic,.ic *,.btn,.btn *,.mn-il):not(#v5a):not(#v5b):not(#v5c){font-size:16px!important;font-weight:500!important;line-height:1.3!important;letter-spacing:-0.005em!important}
+/* Testo piccolo */
+html:root body .wk-d:not(#v5a):not(#v5b):not(#v5c),html:root body .wk-d :not(sup,.sup,svg,svg *,.ic,.ic *,.btn,.btn *,.mn-il):not(#v5a):not(#v5b):not(#v5c),html:root body .wk-y:not(#v5a):not(#v5b):not(#v5c),html:root body .wk-y :not(sup,.sup,svg,svg *,.ic,.ic *,.btn,.btn *,.mn-il):not(#v5a):not(#v5b):not(#v5c),html:root body .ix-d:not(#v5a):not(#v5b):not(#v5c),html:root body .ix-d :not(sup,.sup,svg,svg *,.ic,.ic *,.btn,.btn *,.mn-il):not(#v5a):not(#v5b):not(#v5c),html:root body .ix-y:not(#v5a):not(#v5b):not(#v5c),html:root body .ix-y :not(sup,.sup,svg,svg *,.ic,.ic *,.btn,.btn *,.mn-il):not(#v5a):not(#v5b):not(#v5c),html:root body .ix-n:not(#v5a):not(#v5b):not(#v5c),html:root body .ix-n :not(sup,.sup,svg,svg *,.ic,.ic *,.btn,.btn *,.mn-il):not(#v5a):not(#v5b):not(#v5c),html:root body .sl-n:not(#v5a):not(#v5b):not(#v5c),html:root body .sl-n :not(sup,.sup,svg,svg *,.ic,.ic *,.btn,.btn *,.mn-il):not(#v5a):not(#v5b):not(#v5c),html:root body .sl-lb:not(#v5a):not(#v5b):not(#v5c),html:root body .sl-lb :not(sup,.sup,svg,svg *,.ic,.ic *,.btn,.btn *,.mn-il):not(#v5a):not(#v5b):not(#v5c),html:root body .mn-ic:not(#v5a):not(#v5b):not(#v5c),html:root body .mn-ic :not(sup,.sup,svg,svg *,.ic,.ic *,.btn,.btn *,.mn-il):not(#v5a):not(#v5b):not(#v5c),html:root body .az-num:not(#v5a):not(#v5b):not(#v5c),html:root body .az-num :not(sup,.sup,svg,svg *,.ic,.ic *,.btn,.btn *,.mn-il):not(#v5a):not(#v5b):not(#v5c),html:root body .az-p:not(#v5a):not(#v5b):not(#v5c),html:root body .az-p :not(sup,.sup,svg,svg *,.ic,.ic *,.btn,.btn *,.mn-il):not(#v5a):not(#v5b):not(#v5c),html:root body .cx-ft:not(#v5a):not(#v5b):not(#v5c),html:root body .cx-ft :not(sup,.sup,svg,svg *,.ic,.ic *,.btn,.btn *,.mn-il):not(#v5a):not(#v5b):not(#v5c),html:root body .jk-l:not(#v5a):not(#v5b):not(#v5c),html:root body .jk-l :not(sup,.sup,svg,svg *,.ic,.ic *,.btn,.btn *,.mn-il):not(#v5a):not(#v5b):not(#v5c),html:root body .ab-c:not(#v5a):not(#v5b):not(#v5c),html:root body .ab-c :not(sup,.sup,svg,svg *,.ic,.ic *,.btn,.btn *,.mn-il):not(#v5a):not(#v5b):not(#v5c),html:root body .rm .cr:not(#v5a):not(#v5b):not(#v5c),html:root body .rm .cr :not(sup,.sup,svg,svg *,.ic,.ic *,.btn,.btn *,.mn-il):not(#v5a):not(#v5b):not(#v5c){font-size:13px!important;font-weight:500!important;line-height:1.3!important;letter-spacing:-0.01em!important}
+/* Note */
+html:root body .nt:not(.n-top .nt-rec):not(#v5a):not(#v5b):not(#v5c),html:root body .nt:not(.n-top .nt-rec) :not(sup,.sup,svg,svg *,.ic,.ic *,.btn,.btn *,.mn-il):not(#v5a):not(#v5b):not(#v5c),html:root body .ntt:not(#v5a):not(#v5b):not(#v5c),html:root body .ntt :not(sup,.sup,svg,svg *,.ic,.ic *,.btn,.btn *,.mn-il):not(#v5a):not(#v5b):not(#v5c){font-size:13px!important;font-weight:550!important;line-height:1.3!important;letter-spacing:0.015em!important}
+/* Nota secondaria */
+html:root body .nt-rec:not(.n-top .nt-rec):not(#v5a):not(#v5b):not(#v5c),html:root body .nt-rec:not(.n-top .nt-rec) :not(sup,.sup,svg,svg *,.ic,.ic *,.btn,.btn *,.mn-il):not(#v5a):not(#v5b):not(#v5c){font-size:13px!important;font-weight:550!important;line-height:1.3!important;letter-spacing:-0.005em!important}
+/* Valori dei metadati */
+html:root body .mrows dd:not(.mr-l):not(#v5a):not(#v5b):not(#v5c),html:root body .mrows dd:not(.mr-l) :not(sup,.sup,svg,svg *,.ic,.ic *,.btn,.btn *,.mn-il):not(#v5a):not(#v5b):not(#v5c){font-size:13px!important;font-weight:500!important;line-height:1.3!important;letter-spacing:0.03em!important;text-transform:uppercase!important}
+/* Etichette */
+html:root body .lbl:not(#v5a):not(#v5b):not(#v5c),html:root body .lbl :not(sup,.sup,svg,svg *,.ic,.ic *,.btn,.btn *,.mn-il):not(#v5a):not(#v5b):not(#v5c),html:root body h2.hk:not(.btn-h):not(#v5a):not(#v5b):not(#v5c),html:root body h2.hk:not(.btn-h) :not(sup,.sup,svg,svg *,.ic,.ic *,.btn,.btn *,.mn-il):not(#v5a):not(#v5b):not(#v5c),html:root body .ab-l:not(#v5a):not(#v5b):not(#v5c),html:root body .ab-l :not(sup,.sup,svg,svg *,.ic,.ic *,.btn,.btn *,.mn-il):not(#v5a):not(#v5b):not(#v5c),html:root body h2.sl:not(#v5a):not(#v5b):not(#v5c),html:root body h2.sl :not(sup,.sup,svg,svg *,.ic,.ic *,.btn,.btn *,.mn-il):not(#v5a):not(#v5b):not(#v5c),html:root body .bio-lb:not(#v5a):not(#v5b):not(#v5c),html:root body .bio-lb :not(sup,.sup,svg,svg *,.ic,.ic *,.btn,.btn *,.mn-il):not(#v5a):not(#v5b):not(#v5c),html:root body .mn-il:not(#v5a):not(#v5b):not(#v5c),html:root body .mn-il :not(sup,.sup,svg,svg *,.ic,.ic *,.btn,.btn *,.mn-il):not(#v5a):not(#v5b):not(#v5c),html:root body .sl-ls:not(#v5a):not(#v5b):not(#v5c),html:root body .sl-ls :not(sup,.sup,svg,svg *,.ic,.ic *,.btn,.btn *,.mn-il):not(#v5a):not(#v5b):not(#v5c),html:root body .jk-h:not(#v5a):not(#v5b):not(#v5c),html:root body .jk-h :not(sup,.sup,svg,svg *,.ic,.ic *,.btn,.btn *,.mn-il):not(#v5a):not(#v5b):not(#v5c),html:root body .mrows dt:not(#v5a):not(#v5b):not(#v5c),html:root body .mrows dt :not(sup,.sup,svg,svg *,.ic,.ic *,.btn,.btn *,.mn-il):not(#v5a):not(#v5b):not(#v5c),html:root body .rm .lb:not(#v5a):not(#v5b):not(#v5c),html:root body .rm .lb :not(sup,.sup,svg,svg *,.ic,.ic *,.btn,.btn *,.mn-il):not(#v5a):not(#v5b):not(#v5c){font-size:13px!important;font-weight:550!important;line-height:1.2!important;letter-spacing:0.03em!important}
+/* Bottoni e nav */
+html:root body .nav-links:not(#v5a):not(#v5b):not(#v5c),html:root body .nav-links :not(sup,.sup,svg,svg *,.ic,.ic *):not(#v5a):not(#v5b):not(#v5c),html:root body .nav .ck:not(#v5a):not(#v5b):not(#v5c),html:root body .nav .ck :not(sup,.sup,svg,svg *,.ic,.ic *):not(#v5a):not(#v5b):not(#v5c),html:root body .nav .mm-ck:not(#v5a):not(#v5b):not(#v5c),html:root body .nav .mm-ck :not(sup,.sup,svg,svg *,.ic,.ic *):not(#v5a):not(#v5b):not(#v5c),html:root body .btn:not(#v5a):not(#v5b):not(#v5c),html:root body .btn :not(sup,.sup,svg,svg *,.ic,.ic *):not(#v5a):not(#v5b):not(#v5c),html:root body .hero-row:not(#v5a):not(#v5b):not(#v5c),html:root body .hero-row :not(sup,.sup,svg,svg *,.ic,.ic *):not(#v5a):not(#v5b):not(#v5c),html:root body a.hk:not(#v5a):not(#v5b):not(#v5c),html:root body a.hk :not(sup,.sup,svg,svg *,.ic,.ic *):not(#v5a):not(#v5b):not(#v5c),html:root body .btn-h:not(#v5a):not(#v5b):not(#v5c),html:root body .btn-h :not(sup,.sup,svg,svg *,.ic,.ic *):not(#v5a):not(#v5b):not(#v5c),html:root body .vsw:not(#v5a):not(#v5b):not(#v5c),html:root body .vsw :not(sup,.sup,svg,svg *,.ic,.ic *):not(#v5a):not(#v5b):not(#v5c),html:root body .ft-l a:not(#v5a):not(#v5b):not(#v5c),html:root body .ft-l a :not(sup,.sup,svg,svg *,.ic,.ic *):not(#v5a):not(#v5b):not(#v5c){font-size:13px!important;font-weight:550!important;line-height:1.2!important;letter-spacing:0.03em!important}
+/* Etichette senza parentesi */
+html:root body :is(h2,h3,.bio-lb,.lbl,.lb,dt):not(#v5a):not(#v5b):not(#v5c)::before{content:none!important}
+html:root body :is(h2,h3,.bio-lb,.lbl,.lb,dt):not(#v5a):not(#v5b):not(#v5c)::after{content:none!important}
+/* Icone: frecce di Aspekta, dopo il testo */
+html:root body .ic:not(#v5a):not(#v5b):not(#v5c){display:inline-flex;align-items:baseline;flex:none;order:9;font-size:1em;line-height:1;letter-spacing:0;font-weight:inherit;color:var(--hk,var(--mu,#767676));transition:color .3s}
+html:root body .ft .ic:not(#v5a):not(#v5b):not(#v5c){color:#8e8e8a}html:root body :is(a,button,h2):is(:hover,:focus-visible) .ic:not(#v5a):not(#v5b):not(#v5c){color:currentColor!important}
+html:root body .ic>span{position:relative;display:inline-block;overflow:hidden;line-height:1}html:root body .ic i{display:block;font-style:normal;transition:transform .3s cubic-bezier(.22,.61,.36,1)}html:root body .ic i+i{position:absolute;inset:0;visibility:hidden}
+html:root body .ic[data-i="go"] i+i{visibility:visible;transform:translate(-100%,0)}html:root body :is(a,button,h2):is(:hover,:focus-visible) .ic[data-i="go"] i:first-child{transform:translate(100%,0)}html:root body :is(a,button,h2):is(:hover,:focus-visible) .ic[data-i="go"] i+i{transform:none}
+html:root body .ic[data-i="ext"] i+i{visibility:visible;transform:translate(-100%,100%)}html:root body :is(a,button,h2):is(:hover,:focus-visible) .ic[data-i="ext"] i:first-child{transform:translate(100%,-100%)}html:root body :is(a,button,h2):is(:hover,:focus-visible) .ic[data-i="ext"] i+i{transform:none}
+html:root body .ic[data-i="down"] i+i{visibility:visible;transform:translate(0,-100%)}html:root body :is(a,button,h2):is(:hover,:focus-visible) .ic[data-i="down"] i:first-child{transform:translate(0,100%)}html:root body :is(a,button,h2):is(:hover,:focus-visible) .ic[data-i="down"] i+i{transform:none}
+html:root body .ic[data-i="top"] i+i{visibility:visible;transform:translate(0,100%)}html:root body :is(a,button,h2):is(:hover,:focus-visible) .ic[data-i="top"] i:first-child{transform:translate(0,-100%)}html:root body :is(a,button,h2):is(:hover,:focus-visible) .ic[data-i="top"] i+i{transform:none}
+html:root body .ic[data-i="big"]:not(#v5a):not(#v5b):not(#v5c){font-size:.42em;margin-left:.7em;color:currentColor}
+html:root body .ic[data-i="cur"]:not(#v5a):not(#v5b):not(#v5c){font-size:18px;font-weight:500;color:#000;transition:opacity .2s}html:root body .cur:not(.on):not([data-s="on"]) .ic:not(#v5a):not(#v5b):not(#v5c){opacity:0}html:root body .cur.pl .ic:not(#v5a):not(#v5b):not(#v5c){display:none}
+html:root body .ic[data-i="exp"]:not(#v5a):not(#v5b):not(#v5c){position:absolute;right:0;top:0;font-size:16px;font-weight:500;color:var(--hk,var(--mu,#767676))}html:root body .ic[data-i="exp"] i{transition-duration:.6s}html:root body .sl-row.op .ic[data-i="exp"] i{transform:rotate(180deg)}
+html:root body .ic[data-i="play"] i{font-size:.8em}
+@media (prefers-reduced-motion:reduce){html:root body .ic i:not(#v5a):not(#v5b):not(#v5c){transition:none!important}}
+/* Read more: righe dei dati senza freccia */
+html:root body .rm.dt-rows .cr:not(#v5a):not(#v5b):not(#v5c){grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important}
+</style>
+</helmet>
+<div class="{{cls}}" style="{{vars}}">
+<sc-if value="{{demo}}" hint-placeholder-val="{{ true }}">
+<div class="demo" aria-hidden="{{demoHidden}}">
+<header class="nav">
+<div class="g12 nav-in">
+<a href="./" class="nav-mini" aria-label="Marta Marino, home"><svg viewBox="0 0 392 100" aria-hidden="true"><path d="M0 0H14.73V100H0Z M85.27 0H100V100H85.27Z M0 0H16.47L58.24 100H41.76Z M83.53 0H100L58.24 100H41.76Z M116 43.15H276V56.85H116Z M292 0H306.73V100H292Z M377.27 0H392V100H377.27Z M292 0H308.47L350.24 100H333.76Z M375.53 0H392L350.24 100H333.76Z"></path></svg></a>
+<nav class="nav-links" aria-label="Main"><a href="./works.html"><span class="ul on">Index,</span></a><a href="./about.html"><span class="ul">About,</span></a><a href="#contact"><span class="ul">Get in touch</span></a></nav>
+<div class="ck" role="timer" aria-label="Time in Milan"><span>{{clock}}</span></div>
+</div>
+</header>
+
+<div class="t"><span>(07)</span><h2>the three faces of munari</h2></div>
+<button type="button" class="btn op-b" onClick="{{open}}"><span class="ic" data-i="go" aria-hidden="true"><span><i>→</i><i>→</i></span></span><span class="ul">Read full story</span></button>
+
+</div>
+</sc-if>
+<button type="button" class="bd" tabindex="-1" aria-hidden="true" onClick="{{close}}"></button>
+<div class="pn" role="dialog" aria-modal="true" aria-labelledby="rm-title" onKeyDown="{{key}}" style="border-style: none">
+<div class="pn-h"><span></span><button type="button" class="btn" onClick="{{close}}" ref="{{closeRef}}"><span class="ic" data-i="close" aria-hidden="true"><span><i>×</i></span></span><span class="ul">Close</span></button></div>
+<div class="pn-b" ref="{{bodyRef}}" onScroll="{{onScroll}}">
+<div class="pn-g">
+<h2 class="st" id="rm-title">One designer, three fields, <span class="g">and a book that borrows his way of working.</span></h2>
+<nav class="ix" aria-label="Chapters"><sc-for list="{{chs}}" as="c" hint-placeholder-count="8"><button type="button" class="{{c.cls}}" onClick="{{c.go}}"><span class="ul">({{c.n}}) {{c.t}}</span></button></sc-for></nav>
+<div class="cs">
+<section class="ch" data-ch="0" id="rm-ch-0">
+<div class="ru"></div>
+<h3 class="lb pa">Context</h3>
+<p class="lt">Developed between March and June 2025 during my exchange at ENSCI – Les Ateliers in Paris, this editorial project explores Bruno Munari’s multidisciplinary practice through the design of a bilingual monograph, under the guidance of Ghislain Triboulet.</p>
+</section>
+<section class="ch" data-ch="1" id="rm-ch-1">
+<div class="ru"></div>
+<h3 class="lb pa">Editorial concept</h3>
+<p class="lt">The monograph brings together a selection of Munari’s works across three fields: product and furniture design, visual and graphic design, and design for children. The selection highlights recurring principles in his practice, including simplicity, curiosity, experimentation and play.</p><p class="lt">The intention was to take Munari’s work as both the subject of the publication and a reference for its design.</p>
+</section>
+<section class="ch" data-ch="2" id="rm-ch-2">
+<div class="ru"></div>
+<h3 class="lb pa">Graphic language</h3>
+<p class="lt">The visual identity combines a modular grid, typographic compositions, archival photographs and a restrained colour palette. Repetition and variation create continuity throughout the publication while allowing each spread to respond to its specific content.</p><p class="lt">Written in English and French, the monograph integrates both languages within the same editorial layout, using typography and colour to organise different levels of information.</p>
+</section>
+<section class="ch" data-ch="3" id="rm-ch-3">
+<div class="ru"></div>
+<h3 class="lb pa">Credits</h3>
+<dl class="crs"><div class="cr"><dt>Research, art direction and editorial design</dt><dd>Marta Marino</dd></div><div class="cr"><dt>Photography</dt><dd>Marta Marino</dd></div><div class="cr"><dt>Mockups</dt><dd>Marta Marino, generated with Nano Banana</dd></div><div class="cr"><dt>Tutor</dt><dd>Ghislain Triboulet</dd></div><div class="cr"><dt>Institution</dt><dd>ENSCI – Les Ateliers, Paris</dd></div><div class="cr"><dt>Period</dt><dd>March–June 2025</dd></div><div class="cr"><dt>Print</dt><dd>June 2025</dd></div></dl>
+</section>
+</div>
+</div>
+</div>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;simonLay&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;Di lato, metà schermo&quot;,&quot;Dal basso, quasi tutto lo schermo&quot;,&quot;Dal basso, metà inferiore&quot;,&quot;Di lato, capitoli in orizzontale&quot;],&quot;default&quot;:&quot;Dal basso, quasi tutto lo schermo&quot;,&quot;section&quot;:&quot;Simon&quot;,&quot;label&quot;:&quot;Formato&quot;},&quot;stSize&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;45&quot;,&quot;36&quot;,&quot;25&quot;,&quot;20&quot;],&quot;default&quot;:&quot;36&quot;,&quot;section&quot;:&quot;Simon&quot;,&quot;label&quot;:&quot;Frase d’apertura (px)&quot;},&quot;stW&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;Tutta la larghezza&quot;,&quot;Fino a metà&quot;],&quot;default&quot;:&quot;Fino a metà&quot;,&quot;section&quot;:&quot;Simon&quot;,&quot;label&quot;:&quot;Frase d’apertura: larghezza&quot;},&quot;glassA&quot;:{&quot;editor&quot;:&quot;range&quot;,&quot;min&quot;:0,&quot;max&quot;:90,&quot;step&quot;:5,&quot;unit&quot;:&quot;%&quot;,&quot;default&quot;:45,&quot;section&quot;:&quot;Simon&quot;,&quot;label&quot;:&quot;Fondo: trasparenza&quot;},&quot;glassB&quot;:{&quot;editor&quot;:&quot;range&quot;,&quot;min&quot;:0,&quot;max&quot;:60,&quot;step&quot;:2,&quot;unit&quot;:&quot;px&quot;,&quot;default&quot;:46,&quot;section&quot;:&quot;Simon&quot;,&quot;label&quot;:&quot;Fondo: sfocatura&quot;},&quot;look&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;Come ora&quot;,&quot;Simon Holm · pannello a metà&quot;,&quot;Bodeyco / Ester · velo a colonne&quot;,&quot;Mix · apertura grande, capitoli in colonne&quot;],&quot;default&quot;:&quot;Simon Holm · pannello a metà&quot;,&quot;label&quot;:&quot;Stile&quot;},&quot;legib&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;Come ora&quot;,&quot;Più contrasto&quot;,&quot;Più contrasto, etichette e valori invertiti&quot;],&quot;default&quot;:&quot;Più contrasto&quot;,&quot;label&quot;:&quot;Leggibilità&quot;},&quot;arrow&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;Piegata del design system ( ↳ )&quot;,&quot;Simon (→)&quot;],&quot;default&quot;:&quot;Simon (→)&quot;,&quot;label&quot;:&quot;Frecce nelle righe dei dati&quot;},&quot;tone&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;Chiaro&quot;,&quot;Scuro&quot;],&quot;default&quot;:&quot;Chiaro&quot;,&quot;label&quot;:&quot;Colore&quot;},&quot;dataMode&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;Righe con linee (Simon)&quot;,&quot;Colonne (Bodeyco)&quot;,&quot;Lista grigia (Ester)&quot;],&quot;default&quot;:&quot;Righe con linee (Simon)&quot;,&quot;label&quot;:&quot;Dati (Challenge, Policy, Credits)&quot;},&quot;direction&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;Laterale&quot;,&quot;Dal basso&quot;,&quot;A tutto schermo&quot;],&quot;default&quot;:&quot;Laterale&quot;,&quot;label&quot;:&quot;Da dove entra (stile Come ora)&quot;},&quot;backdrop&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;Velo chiaro&quot;,&quot;Sfocato&quot;,&quot;Nessuno&quot;],&quot;default&quot;:&quot;Nessuno&quot;,&quot;label&quot;:&quot;Pagina sotto il pannello&quot;},&quot;open&quot;:{&quot;editor&quot;:null},&quot;onClose&quot;:{&quot;editor&quot;:null},&quot;embedded&quot;:{&quot;editor&quot;:null},&quot;$preview&quot;:{&quot;width&quot;:1200,&quot;height&quot;:800}}">
+class Component extends DCLogic {
+constructor(p) {
+super(p);
+this.state = { open: true, ch: 0 };
+this._wh = (e) => { const b = this._body; if (!b || !this._root || !this._root.classList.contains("s-hz")) return; const c = b.querySelector(".cs"); if (!c || Math.abs(e.deltaY) <= Math.abs(e.deltaX)) return; const max = c.scrollWidth - c.clientWidth; const r = c.getBoundingClientRect(); if (e.clientY < r.top || e.clientY > r.bottom) return; const nl = Math.max(0, Math.min(max, c.scrollLeft + e.deltaY)); if (nl !== c.scrollLeft) { e.preventDefault(); c.scrollLeft = nl; } };
+this._bodyRef = (el) => { if (this._body) this._body.removeEventListener("wheel", this._wh); this._body = el; if (el) { el.addEventListener("wheel", this._wh, { passive: false }); this._root = el.closest(".rm"); } };
+this._closeRef = (el) => { this._closeEl = el; };
+}
+_isOpen() { return this.props.embedded ? !!this.props.open : !!this.state.open; }
+componentDidMount() {
+this._esc = (e) => { if (e.key === "Escape" && this._isOpen()) this._close(); };
+document.addEventListener("keydown", this._esc);
+}
+componentDidUpdate(pp, ps) {
+const was = pp && pp.embedded ? !!pp.open : !!(ps && ps.open);
+if (this._isOpen() && !was && this._closeEl) setTimeout(() => { try { this._closeEl.focus({ preventScroll: true }); } catch (e) {} }, 350);
+}
+componentWillUnmount() { document.removeEventListener("keydown", this._esc); }
+_close() { if (this.props.embedded) { if (typeof this.props.onClose === "function") this.props.onClose(); } else this.setState({ open: false }); }
+renderVals() {
+const P = this.props;
+const dv = String(P.direction ?? "Laterale");
+const dir = dv.indexOf("schermo") > -1 ? "d-up d-full" : dv.indexOf("basso") > -1 ? "d-up" : "d-side";
+const bgv = String(P.backdrop ?? "Velo chiaro");
+const bg = bgv.indexOf("Sfoc") === 0 ? "bg-blur" : bgv.indexOf("Nessuno") === 0 ? "bg-none" : "bg-veil";
+const op = this._isOpen();
+const names = ["Context", "Editorial concept", "Graphic language", "Credits"];
+const chs = names.map((t, i) => ({ n: (i < 9 ? "0" : "") + (i + 1), t: t, cls: i === this.state.ch ? "on" : "", go: () => { const b = this._body; if (!b) return; const el = b.querySelector('[data-ch="' + i + '"]'); if (el) b.scrollTo({ top: el.offsetTop - 60, behavior: "smooth" }); } }));
+return {
+cls: (function(){ const lk = String(P.look ?? "Come ora"); const st = lk.indexOf("Simon") === 0 ? "s-simon" : lk.indexOf("Bodeyco") === 0 ? "s-veil" : lk.indexOf("Mix") === 0 ? "s-mix" : ""; const sl = String(P.simonLay ?? "Di lato"); const d = st === "s-simon" ? (sl.indexOf("Dal basso, quasi") === 0 ? "d-up d-full" : sl.indexOf("Dal basso, metà") === 0 ? "d-up sh-half" : sl.indexOf("orizzontale") > -1 ? "d-side s-hz" : "d-side") + (String(P.stW ?? "").indexOf("metà") > -1 ? " st-half" : "") : st ? "d-up d-full" : dir; const dm = String(P.dataMode ?? P.dmode ?? "Righe"); const dt = dm.indexOf("Colonne") === 0 ? "dt-cols" : dm.indexOf("Lista") === 0 ? "dt-list" : "dt-rows"; return "rm " + d + " " + bg + (st ? " " + st : "") + (String(P.tone ?? "Chiaro").indexOf("Scuro") === 0 ? " c-dark" : "") + (function(){ const r = String(P.legib ?? "Più contrasto"); return r.indexOf("Come ora") === 0 ? "" : r.indexOf("invertit") > -1 ? " hc inv" : " hc"; })() + (String(P.arrow ?? "").indexOf("Simon") === 0 ? " ar-simon" : "") + " " + dt + (op ? " op" : ""); })(),
+demo: !P.embedded, demoHidden: op ? "true" : "false",
+open: () => this.setState({ open: true }),
+close: () => this._close(),
+key: (e) => { if (e.key === "Escape") this._close(); },
+bodyRef: this._bodyRef, closeRef: this._closeRef,
+clock: (function(){ try { let hh = "", mm = "", tz = "CET"; new Intl.DateTimeFormat("en-GB", { timeZone: "Europe/Rome", hour: "2-digit", minute: "2-digit", hour12: false, timeZoneName: "short" }).formatToParts(new Date()).forEach((q) => { if (q.type === "hour") hh = q.value === "24" ? "00" : q.value; if (q.type === "minute") mm = q.value; if (q.type === "timeZoneName") tz = q.value; }); return hh + ":" + mm + " (" + tz + ")"; } catch (e) { return "Milano, Italia"; } })(),
+vars: "--sts: " + (parseInt(String(P.stSize ?? "36"), 10) || 36) + "px; --pa: " + (1 - (Number(P.glassA ?? 30) || 0) / 100).toFixed(2) + "; --gb: " + (Number(P.glassB ?? 24) || 0) + "px",
+chs: chs,
+onScroll: () => { const b = this._body; if (!b) return; let a = 0; b.querySelectorAll("[data-ch]").forEach((el, i) => { if (el.offsetTop - b.scrollTop < b.clientHeight * 0.4) a = i; }); if (b.scrollTop + b.clientHeight >= b.scrollHeight - 4) a = 3; if (a !== this.state.ch) this.setState({ ch: a }); }
+};
+}
+}
+</script>
+</body>
+</html>

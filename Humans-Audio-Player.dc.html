@@ -1,0 +1,226 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Humans being Hum(ai)ns · player della storia 09</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;600;700&amp;display=swap" rel="stylesheet">
+<style>
+@font-face{font-family:"Aspekta";src:url("assets/ab6eacf3d025c34affbfc7bc610ade43.woff2") format("woff2");font-weight:50 1000;font-style:normal;font-display:swap}
+@font-face{font-family:"GP C";src:url("assets/055b17a7964be62598d9080f9de5f55d.woff2") format("woff2");font-display:swap}
+p,h1,h2,h3,figure{margin:0;font-weight:inherit}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;margin:0;cursor:pointer}
+button:focus-visible{outline:2px solid currentColor;outline-offset:3px}
+.g12{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:20px}
+
+
+.hp-ph{position:relative;aspect-ratio:8 / 9;overflow:hidden;color:#ffffff;background:#111}
+.hp-ph>img.hp-bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:filter .8s var(--ease),transform 1.2s var(--ease)}
+.hp-hit{position:absolute;inset:0;z-index:1;width:100%;height:100%}
+.hp-ic-pa{display:none}
+.hp-vr.hp-pl .hp-ic-pl{display:none}.hp-vr.hp-pl .hp-ic-pa{display:block}
+.hp-mono{font-family:var(--mono);font-size:11px;line-height:1.35;letter-spacing:0}
+.hp-tm{font-family:var(--mono);font-size:12px;font-variant-numeric:tabular-nums}
+
+/* 01 · lucido */
+.hp-v1 .hp-lc{position:absolute;left:0;top:0;bottom:0;width:54%;z-index:2;background:rgba(246,246,242,.62);backdrop-filter:blur(7px) saturate(.9);-webkit-backdrop-filter:blur(7px) saturate(.9);color:#111;box-shadow:6px 0 24px rgba(0,0,0,.08);transform:translateX(-102%);transition:transform .9s var(--ease);pointer-events:none;overflow:hidden}
+.hp-v1.hp-on .hp-lc{transform:none}
+
+.hp-v1 .hp-lc-in{position:absolute;left:0;right:0;top:0;padding:28px 22px 40px;transition:transform .8s var(--ease)}
+.hp-lc-p{color:var(--mg);font-weight:600;font-size:12px;line-height:1.3;margin-bottom:16px}
+.hp-lc-m{margin-bottom:16px}.hp-lc-m b,.hp-lc-p b{font-weight:700}
+.hp-lc-b span{transition:opacity .5s var(--ease)}
+.hp-v1.hp-tx .hp-lc-b .hp-fu{opacity:.28}.hp-v1.hp-tx .hp-lc-b .hp-pa{opacity:.5}
+.hp-v1 .hp-lc::after{content:"";position:absolute;left:0;right:0;bottom:0;height:22%;background:linear-gradient(to top,rgba(246,246,242,.95),rgba(246,246,242,0))}
+.hp-v1 .hp-lc-bar{position:absolute;left:22px;right:22px;bottom:16px;height:1px;background:rgba(17,17,17,.2);z-index:3}
+.hp-v1 .hp-lc-bar i{position:absolute;left:0;top:-.5px;height:2px;width:var(--ap);background:var(--mg)}
+.hp-v1 .hp-pb{position:absolute;right:18px;bottom:18px;z-index:3;width:64px;height:64px;border-radius:50%;background:rgba(255,255,255,.24);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);display:flex;align-items:center;justify-content:center;pointer-events:none;transition:transform .5s var(--ease)}
+.hp-v1 .hp-pb svg{width:18px;height:18px;fill:#fff}.hp-v1 .hp-pb .hp-ic-pl{margin-left:2px}
+.hp-v1 .hp-hit:hover~.hp-pb{transform:scale(1.06)}
+.hp-v1 .hp-tg{position:absolute;right:20px;top:18px;z-index:3;pointer-events:none}
+
+/* 02 · Geist Pixel e alone */
+.hp-v2 .hp-sh{position:absolute;left:0;right:0;bottom:0;height:46%;background:linear-gradient(to top,rgba(0,0,0,.6),rgba(0,0,0,0));pointer-events:none;z-index:1}
+.hp-v2 .hp-px{position:absolute;left:18px;right:18px;bottom:20px;z-index:2;display:flex;flex-direction:column;gap:16px;pointer-events:none}
+.hp-gp{font-family:"GP C","Aspekta",monospace;letter-spacing:0}
+.hp-v2 .hp-tl{font-size:34px;line-height:1.05;min-height:2.1em;display:flex;align-items:flex-end}
+.hp-hl{-webkit-text-stroke:var(--hs,7px) var(--mg);paint-order:stroke fill;font-weight:700;text-shadow:0 0 0 #fff}
+.hp-v2 .hp-tl .hp-hl{--hs:6px}
+.hp-v2 .hp-sb{font-size:20px;line-height:1.15}
+.hp-v2 .hp-wf{position:relative;height:40px}
+.hp-wb{position:absolute;inset:0;display:flex;align-items:flex-end;justify-content:space-between}
+.hp-wb i{display:block;width:5px;background:radial-gradient(circle,currentColor 1.7px,transparent 2px) center bottom / 5px 6px repeat-y}
+.hp-wb.hp-lo{color:rgba(255,255,255,.45)}
+.hp-wb.hp-hi{color:var(--mg);clip-path:inset(0 calc(100% - var(--ap)) 0 0)}
+.hp-v2 .hp-rw{display:flex;justify-content:space-between;align-items:baseline}
+.hp-v2 .hp-ppx{position:absolute;left:50%;top:44%;width:88px;height:88px;margin:-44px 0 0 -44px;z-index:2;pointer-events:none;display:flex;align-items:center;justify-content:center;transition:opacity .4s var(--ease)}
+.hp-v2 .hp-ppx svg{width:42px;height:54px;fill:#fff;filter:drop-shadow(0 0 0 var(--mg)) drop-shadow(3px 0 0 var(--mg)) drop-shadow(-3px 0 0 var(--mg)) drop-shadow(0 3px 0 var(--mg)) drop-shadow(0 -3px 0 var(--mg))}
+.hp-v2.hp-pl .hp-ppx{opacity:0}.hp-v2.hp-pl .hp-hit:hover~.hp-ppx{opacity:1}
+
+/* 03 · NFC, il gesto */
+.hp-v3 .hp-ring{position:absolute;left:50.5%;top:68%;width:30%;aspect-ratio:1;transform:translate(-50%,-50%);z-index:2;pointer-events:none;border-radius:50%}
+.hp-v3 .hp-ring .hp-dsh{position:absolute;inset:0;border-radius:50%;border:2px dashed rgba(255,255,255,.85);animation:spin 18s linear infinite;transition:opacity .5s}
+.hp-v3 .hp-ring .hp-pg{position:absolute;inset:-6px;border-radius:50%;background:conic-gradient(var(--mg) var(--ap),rgba(255,255,255,.2) 0);-webkit-mask:radial-gradient(circle,transparent calc(50% - 4px),#000 calc(50% - 3px));mask:radial-gradient(circle,transparent calc(50% - 4px),#000 calc(50% - 3px));opacity:0;transition:opacity .5s}
+.hp-v3.hp-on .hp-ring .hp-pg{opacity:1}.hp-v3.hp-on .hp-ring .hp-dsh{opacity:0}
+.hp-v3 .hp-ring .hp-pu{position:absolute;inset:0;border-radius:50%;border:2px solid var(--mg);opacity:0}
+.hp-v3.hp-rd .hp-ring .hp-pu{animation:pulse 1.3s var(--ease) infinite}
+.hp-v3.hp-rd .hp-ring .hp-pu.hp-b{animation-delay:.45s}
+@keyframes pulse{0%{transform:scale(.6);opacity:1}100%{transform:scale(1.6);opacity:0}}
+@keyframes spin{to{transform:rotate(360deg)}}
+.hp-v3 .hp-lb{position:absolute;left:18px;top:18px;z-index:2;color:var(--mg);font-weight:600;pointer-events:none;text-transform:uppercase}
+.hp-v3 .hp-plus{position:absolute;right:18px;top:12px;z-index:2;color:var(--mg);font-size:22px;pointer-events:none}
+.hp-v3 .hp-st{position:absolute;left:18px;bottom:18px;z-index:2;pointer-events:none;white-space:nowrap;background:rgba(27,27,27,.75);padding:5px 9px}
+.hp-v3 .hp-st .hp-k{color:var(--mg)}
+.hp-v3 .hp-sub{position:absolute;left:18px;right:18px;top:48px;z-index:2;pointer-events:none;background:rgba(27,27,27,.72);padding:12px 14px;font-size:13px;line-height:1.4;opacity:0;transition:opacity .4s}
+.hp-v3.hp-tx.hp-on .hp-sub{opacity:1}
+.hp-v3 .hp-sub .hp-k{color:var(--mg);font-weight:600}
+
+/* 04 · buio */
+.hp-v4 .hp-dim{position:absolute;inset:0;background:var(--dk);opacity:0;transition:opacity 1s var(--ease);pointer-events:none;z-index:1}
+.hp-v4.hp-on .hp-dim{opacity:.9}
+.hp-v4 .hp-lb{position:absolute;left:18px;top:18px;z-index:2;color:var(--mg);font-weight:600;pointer-events:none;text-transform:uppercase}
+.hp-v4 .hp-plus{position:absolute;right:18px;top:12px;z-index:2;color:var(--mg);font-size:22px;pointer-events:none}
+.hp-v4 .hp-tw{position:absolute;left:40px;right:40px;top:70px;bottom:70px;z-index:2;display:flex;flex-direction:column;justify-content:flex-end;overflow:hidden;pointer-events:none;opacity:0;transition:opacity .6s}
+.hp-v4.hp-on .hp-tw{opacity:1}
+.hp-v4 .hp-tw .hp-mono{font-size:13px;line-height:1.45}
+.hp-v4 .hp-tw .hp-p{color:var(--mg);font-weight:600;margin-bottom:14px}
+.hp-v4 .hp-tw .hp-m{color:#bdbdbd;margin-bottom:14px}.hp-v4 .hp-tw .hp-m b{color:#fff}
+.hp-v4 .hp-tw .hp-fu{display:none}
+.hp-v4 .hp-tw .hp-pa{color:#8a8a8a}
+.hp-v4 .hp-tw .hp-on{color:#fff}
+.hp-v4 .hp-tw .hp-on::after{content:"";display:inline-block;width:.55em;height:1em;background:var(--mg);vertical-align:-2px;margin-left:2px;animation:blink 1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+.hp-v4 .hp-ft{position:absolute;left:18px;right:18px;bottom:18px;z-index:3;display:flex;align-items:center;gap:14px;pointer-events:none}
+.hp-v4 .hp-ft .hp-bar{flex:1;height:2px;background:rgba(255,255,255,.25);position:relative}
+.hp-v4 .hp-ft .hp-bar i{position:absolute;left:0;top:0;bottom:0;width:var(--ap);background:var(--mg)}
+.hp-v4 .hp-ft .hp-pb{width:44px;height:44px;border-radius:50%;border:1px solid rgba(255,255,255,.8);display:flex;align-items:center;justify-content:center}
+.hp-v4 .hp-ft .hp-pb svg{width:14px;height:14px;fill:#fff}.hp-v4 .hp-ft .hp-pb .hp-ic-pl{margin-left:2px}
+.hp-v4:not(.hp-on) .hp-ft .hp-bar,.hp-v4:not(.hp-on) .hp-ft .hp-tm{opacity:0}
+.hp-v4 .hp-hint{position:absolute;left:18px;bottom:76px;z-index:2;pointer-events:none;color:#fff;opacity:1;transition:opacity .4s}
+.hp-v4.hp-on .hp-hint{opacity:0}
+@media (prefers-reduced-motion:reduce){.hp-v3 .hp-ring .hp-dsh,.hp-v3.hp-rd .hp-ring .hp-pu,.hp-v4 .hp-tw .hp-on::after{animation:none}.hp-v1 .hp-lc,.hp-v1 .hp-lc-in{transition:none}}
+
+.hp-vr{position:relative;--mg:#E5007D;--dk:#1B1B1B;--ease:cubic-bezier(.22,.61,.36,1);--mono:"Geist Mono",ui-monospace,monospace;--ap:0%;font-family:"Aspekta",system-ui,sans-serif}
+.hp-vr:not(.hp-act){--ap:0% !important}
+/* avanti e indietro */
+.hp-sk{position:absolute;z-index:4;margin:0;opacity:0;cursor:pointer;-webkit-appearance:none;appearance:none;background:transparent;pointer-events:none}
+.hp-vr.hp-act.hp-on .hp-sk{pointer-events:auto}
+.hp-v1 .hp-sk{left:22px;right:22px;bottom:6px;height:22px;width:calc(54% - 44px)}
+.hp-v2 .hp-sk{left:18px;right:18px;bottom:50px;height:44px;width:calc(100% - 36px)}
+.hp-v4 .hp-sk{left:76px;bottom:24px;height:24px;width:calc(100% - 188px)}
+.hp-v1 .hp-lc-bar{height:2px}
+.hp-v1.hp-act.hp-on .hp-lc-bar,.hp-v4.hp-act.hp-on .hp-ft .hp-bar{cursor:pointer}
+.hp-v3 .hp-rk{position:absolute;left:50.5%;top:68%;width:30%;aspect-ratio:1;transform:translate(-50%,-50%);z-index:3;border-radius:50%;touch-action:none}
+.hp-v3 .hp-kn{position:absolute;left:50.5%;top:68%;width:30%;aspect-ratio:1;transform:translate(-50%,-50%) rotate(calc(var(--ap) * 3.6));z-index:2;pointer-events:none;opacity:0;transition:opacity .4s}
+.hp-v3 .hp-kn::before{content:"";position:absolute;left:50%;top:-9px;width:12px;height:12px;margin-left:-6px;border-radius:50%;background:#fff;box-shadow:0 0 0 2px var(--mg)}
+.hp-v3.hp-act.hp-on:not(.hp-rd) .hp-kn{opacity:1}
+/* comandi solo al passaggio */
+.hp-vr.hp-hov .hp-ctl{opacity:0;transition:opacity .35s var(--ease)}
+.hp-vr.hp-hov:hover .hp-ctl,.hp-vr.hp-hov:focus-within .hp-ctl{opacity:1}
+.hp-v4:not(.hp-on) .hp-ft .hp-bar,.hp-v4:not(.hp-on) .hp-ft .hp-tm{opacity:0 !important}
+.hp-v1.hp-p1a .hp-pb{width:72px;height:72px;background:rgba(255,255,255,.92);backdrop-filter:none;-webkit-backdrop-filter:none;box-shadow:0 6px 24px rgba(0,0,0,.18)}
+.hp-v1.hp-p1a .hp-pb svg{width:22px;height:22px;fill:var(--mg)}
+.hp-v1.hp-p1b .hp-pb{background:none;backdrop-filter:none;-webkit-backdrop-filter:none}
+.hp-v1.hp-p1b .hp-pb svg{width:34px;height:34px;fill:var(--mg);filter:drop-shadow(0 2px 8px rgba(0,0,0,.35))}
+</style>
+</helmet>
+<div class="{{cls}}" ref="{{rootRef}}" style="width: 100%"><div class="hp-ph">
+<sc-if value="{{is1}}" hint-placeholder-val="{{ true }}"><img class="hp-bg" src="assets/8d385f06083465c1440a08d3053db017.webp" alt="Hands placing the Seine photograph on the turntable"><button type="button" class="hp-hit" onClick="{{go}}" aria-label="{{lbl}}: We said we wouldn’t do this, story nine, narrated with ElevenLabs" onKeyDown="{{key}}"></button>
+<div class="hp-lc" aria-hidden="true"><div class="hp-lc-in" ref="{{lcRef}}"><p class="hp-mono hp-lc-p"><b>&lt;prompt&gt;</b> Write a poetic monologue from the perspective of someone dancing with their longtime partner by the Seine. It feels like their last first dance.</p><p class="hp-mono hp-lc-m"><b>&lt;meta location&gt;</b> Paris, France<br><b>&lt;meta year&gt;</b> 2023</p><p class="hp-mono hp-lc-b"><b>&lt;body&gt;</b><br><sc-for list="{{cues}}" as="c" hint-placeholder-count="31"><span class="{{c.k}}">{{c.s}} </span><sc-if value="{{c.br}}" hint-placeholder-val="{{ false }}"><br><br></sc-if></sc-for></p></div><span class="hp-lc-bar hp-ctl"><i></i></span></div><input class="hp-sk" type="range" min="0" max="{{durI}}" step="1" value="{{pos}}" onChange="{{seek}}" aria-label="Move through the story" onKeyDown="{{key}}">
+<span class="hp-pb" aria-hidden="true"><svg class="hp-ic-pl" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2v12l10-6z"></path></svg><svg class="hp-ic-pa" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 2h3v12h-3zM9.5 2h3v12h-3z"></path></svg></span><span class="hp-tg hp-tm hp-ctl" aria-hidden="true">{{tm}}</span></sc-if>
+<sc-if value="{{is2}}" hint-placeholder-val="{{ false }}"><img class="hp-bg" src="assets/8d385f06083465c1440a08d3053db017.webp" alt="Hands placing the Seine photograph on the turntable"><span class="hp-sh" aria-hidden="true"></span><button type="button" class="hp-hit" onClick="{{go}}" aria-label="{{lbl}}: We said we wouldn’t do this, story nine, narrated with ElevenLabs" onKeyDown="{{key}}"></button><span class="hp-ppx" aria-hidden="true"><svg class="hp-ic-pl" viewBox="0 0 7 9" aria-hidden="true" shape-rendering="crispEdges"><path d="M0 0h1v9H0zM1 1h1v7H1zM2 2h1v5H2zM3 3h1v3H3zM4 3.5h1v2H4z"></path></svg><svg class="hp-ic-pa" viewBox="0 0 7 9" aria-hidden="true" shape-rendering="crispEdges"><path d="M0 0h2v9H0zM5 0h2v9H5z"></path></svg></span>
+<div class="hp-px" aria-hidden="true"><sc-if value="{{sub2}}" hint-placeholder-val="{{ false }}"><p class="hp-gp hp-sb">{{cur}}</p></sc-if><sc-if value="{{ttl2}}" hint-placeholder-val="{{ true }}"><p class="hp-gp hp-tl"><span>We said we wouldn’t do&nbsp;<span class="hp-hl">this.</span></span></p></sc-if><div class="hp-wf hp-ctl"><span class="hp-wb hp-lo"><i style="height: 8%"></i><i style="height: 41%"></i><i style="height: 85%"></i><i style="height: 63%"></i><i style="height: 59%"></i><i style="height: 85%"></i><i style="height: 68%"></i><i style="height: 49%"></i><i style="height: 80%"></i><i style="height: 77%"></i><i style="height: 52%"></i><i style="height: 54%"></i><i style="height: 60%"></i><i style="height: 100%"></i><i style="height: 67%"></i><i style="height: 50%"></i><i style="height: 70%"></i><i style="height: 57%"></i><i style="height: 52%"></i><i style="height: 36%"></i><i style="height: 84%"></i><i style="height: 53%"></i><i style="height: 63%"></i><i style="height: 48%"></i><i style="height: 61%"></i><i style="height: 39%"></i><i style="height: 35%"></i><i style="height: 47%"></i><i style="height: 63%"></i><i style="height: 32%"></i><i style="height: 47%"></i><i style="height: 62%"></i><i style="height: 87%"></i><i style="height: 49%"></i><i style="height: 72%"></i><i style="height: 49%"></i><i style="height: 50%"></i><i style="height: 57%"></i><i style="height: 57%"></i><i style="height: 33%"></i><i style="height: 51%"></i><i style="height: 54%"></i><i style="height: 50%"></i><i style="height: 51%"></i><i style="height: 70%"></i><i style="height: 61%"></i><i style="height: 8%"></i><i style="height: 8%"></i></span><span class="hp-wb hp-hi"><i style="height: 8%"></i><i style="height: 41%"></i><i style="height: 85%"></i><i style="height: 63%"></i><i style="height: 59%"></i><i style="height: 85%"></i><i style="height: 68%"></i><i style="height: 49%"></i><i style="height: 80%"></i><i style="height: 77%"></i><i style="height: 52%"></i><i style="height: 54%"></i><i style="height: 60%"></i><i style="height: 100%"></i><i style="height: 67%"></i><i style="height: 50%"></i><i style="height: 70%"></i><i style="height: 57%"></i><i style="height: 52%"></i><i style="height: 36%"></i><i style="height: 84%"></i><i style="height: 53%"></i><i style="height: 63%"></i><i style="height: 48%"></i><i style="height: 61%"></i><i style="height: 39%"></i><i style="height: 35%"></i><i style="height: 47%"></i><i style="height: 63%"></i><i style="height: 32%"></i><i style="height: 47%"></i><i style="height: 62%"></i><i style="height: 87%"></i><i style="height: 49%"></i><i style="height: 72%"></i><i style="height: 49%"></i><i style="height: 50%"></i><i style="height: 57%"></i><i style="height: 57%"></i><i style="height: 33%"></i><i style="height: 51%"></i><i style="height: 54%"></i><i style="height: 50%"></i><i style="height: 51%"></i><i style="height: 70%"></i><i style="height: 61%"></i><i style="height: 8%"></i><i style="height: 8%"></i></span></div><div class="hp-rw"><span class="hp-gp" style="font-size: 13px">(09) Paris, France, 2023</span><span class="hp-gp hp-ctl" style="font-size: 13px">{{tm}}</span></div></div><input class="hp-sk" type="range" min="0" max="{{durI}}" step="1" value="{{pos}}" onChange="{{seek}}" aria-label="Move through the story" onKeyDown="{{key}}"></sc-if>
+<sc-if value="{{is3}}" hint-placeholder-val="{{ false }}"><img class="hp-bg" src="assets/8d385f06083465c1440a08d3053db017.webp" alt="Hands placing the Seine photograph on the turntable"><button type="button" class="hp-hit" onClick="{{go}}" aria-label="{{lbl}}: We said we wouldn’t do this, story nine, narrated with ElevenLabs" onKeyDown="{{key}}"></button>
+<span class="hp-mono hp-lb" aria-hidden="true">Photo 09/10</span><span class="hp-plus" aria-hidden="true">+</span>
+<span class="hp-ring" aria-hidden="true"><span class="hp-dsh"></span><span class="hp-pg"></span><span class="hp-pu"></span><span class="hp-pu hp-b"></span></span><span class="hp-kn hp-ctl" aria-hidden="true"></span>
+<button type="button" class="hp-rk" onPointerDown="{{rkDown}}" onPointerMove="{{rkMove}}" onPointerUp="{{rkUp}}" onKeyDown="{{key}}" aria-label="{{lbl}} the story; drag around the record to move through it"></button>
+<span class="hp-mono hp-st" aria-hidden="true">{{st3}}</span>
+<p class="hp-mono hp-sub" aria-hidden="true"><span class="hp-k">&lt;body&gt;</span> {{cur}}</p></sc-if>
+<sc-if value="{{is4}}" hint-placeholder-val="{{ false }}"><img class="hp-bg" src="assets/8d385f06083465c1440a08d3053db017.webp" alt="Hands placing the Seine photograph on the turntable"><span class="hp-dim" aria-hidden="true"></span><button type="button" class="hp-hit" onClick="{{go}}" aria-label="{{lbl}}: We said we wouldn’t do this, story nine, narrated with ElevenLabs" onKeyDown="{{key}}"></button>
+<span class="hp-mono hp-lb" aria-hidden="true">Photo 09/10</span><span class="hp-plus" aria-hidden="true">+</span>
+<div class="hp-tw" aria-hidden="true"><p class="hp-mono hp-p">&lt;prompt&gt; Write a poetic monologue from the perspective of someone dancing with their longtime partner by the Seine. It feels like their last first dance.</p><p class="hp-mono hp-m"><b>&lt;meta location&gt;</b> Paris, France<br><b>&lt;meta year&gt;</b> 2023</p><sc-if value="{{tx}}" hint-placeholder-val="{{ false }}"><p class="hp-mono"><sc-for list="{{cues}}" as="c" hint-placeholder-count="31"><span class="{{c.k}}">{{c.s}} </span><sc-if value="{{c.br}}" hint-placeholder-val="{{ false }}"><br><br></sc-if></sc-for></p></sc-if></div>
+<span class="hp-mono hp-hint" aria-hidden="true">&lt;play story 09&gt;</span>
+<div class="hp-ft" aria-hidden="true"><span class="hp-pb"><svg class="hp-ic-pl" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2v12l10-6z"></path></svg><svg class="hp-ic-pa" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 2h3v12h-3zM9.5 2h3v12h-3z"></path></svg></span><span class="hp-bar hp-ctl"><i></i></span><span class="hp-tm hp-ctl">{{tm}}</span></div><input class="hp-sk" type="range" min="0" max="{{durI}}" step="1" value="{{pos}}" onChange="{{seek}}" aria-label="Move through the story" onKeyDown="{{key}}"></sc-if>
+</div>
+<audio ref="{{sRef}}" src="assets/hold.mp4" preload="metadata"></audio>
+<audio ref="{{hRef}}" src="assets/0bf0e53508e0774ae7e3bb5b8ea80202.mp4" preload="auto"></audio>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;variant&quot;: {&quot;editor&quot;: &quot;enum&quot;, &quot;options&quot;: [&quot;01 · Lucido&quot;, &quot;02 · Alone&quot;, &quot;03 · Tag&quot;, &quot;04 · Buio&quot;], &quot;default&quot;: &quot;03 · Tag&quot;, &quot;label&quot;: &quot;Variante&quot;}, &quot;testo&quot;: {&quot;editor&quot;: &quot;boolean&quot;, &quot;default&quot;: false, &quot;label&quot;: &quot;Testo della storia sincronizzato con la voce&quot;}, &quot;arpa&quot;: {&quot;editor&quot;: &quot;boolean&quot;, &quot;default&quot;: true, &quot;label&quot;: &quot;Suono d’arpa prima della storia&quot;}, &quot;play01&quot;: {&quot;editor&quot;: &quot;enum&quot;, &quot;options&quot;: [&quot;Cerchio chiaro, play magenta&quot;, &quot;Solo play magenta&quot;, &quot;Vetro bianco (come prima)&quot;], &quot;default&quot;: &quot;Cerchio chiaro, play magenta&quot;, &quot;label&quot;: &quot;01 · simbolo play&quot;}, &quot;comandi&quot;: {&quot;editor&quot;: &quot;enum&quot;, &quot;options&quot;: [&quot;Sempre visibili durante l’ascolto&quot;, &quot;Solo al passaggio sulla foto&quot;], &quot;default&quot;: &quot;Sempre visibili durante l’ascolto&quot;, &quot;label&quot;: &quot;Barra e tempo (avanti e indietro)&quot;}, &quot;$preview&quot;: {&quot;width&quot;: 600, &quot;height&quot;: 675}}">
+class Component extends DCLogic {
+constructor(p) {
+super(p);
+this.state = { act: false, ph: "", play: false, t: 0, dur: 100.7, cue: -1 };
+this._rootRef = (el) => { this._root = el; };
+this._lcRef = (el) => { this._lc = el; };
+this._sRef = (el) => {
+if (this._s === el) return; this._s = el; if (!el) return;
+el.addEventListener("timeupdate", () => { const d = el.duration || this.state.dur; if (this._root) this._root.style.setProperty("--ap", (Math.min(1, el.currentTime / d) * 100).toFixed(2) + "%"); const s = Math.floor(el.currentTime); const c = this._cueAt(el.currentTime); if (s !== this.state.t || c !== this.state.cue) this.setState({ t: s, cue: c }); });
+el.addEventListener("loadedmetadata", () => { if (el.duration && isFinite(el.duration)) this.setState({ dur: el.duration }); });
+el.addEventListener("play", () => this.setState({ play: true, ph: "story" }));
+el.addEventListener("pause", () => { if (this.state.ph === "story") this.setState({ play: false }); });
+el.addEventListener("ended", () => this._reset());
+};
+this._hRef = (el) => {
+if (this._h === el) return; this._h = el; if (!el) return;
+el.addEventListener("ended", () => { if (this.state.ph === "harp") this._startStory(); });
+};
+this._out = (e) => { if (!this.state.act || !this._root) return; if (e.target && this._root.contains(e.target)) return; this._reset(); };
+this._drag = false;
+}
+componentDidMount() { document.addEventListener("pointerdown", this._out, true); }
+componentWillUnmount() { document.removeEventListener("pointerdown", this._out, true); if (this._s) this._s.pause(); if (this._h) this._h.pause(); }
+componentDidUpdate() {
+const lc = this._lc; if (!lc) return;
+const on = lc.querySelector(".hp-lc-b .hp-on"); const box = lc.parentElement;
+if (!on || !box) { lc.style.transform = "translateY(0)"; return; }
+lc.style.transform = "translateY(" + (-Math.max(0, on.offsetTop - box.clientHeight * 0.42)) + "px)";
+}
+_v() { const v = String(this.props.variant ?? "03"); return v.indexOf("01") === 0 ? 1 : v.indexOf("02") === 0 ? 2 : v.indexOf("04") === 0 ? 4 : 3; }
+_cueAt(t) { const C = [{"p": 0, "s": "We said we wouldn’t do this.", "t": 1.35}, {"p": 1, "s": "Just a walk, we said.", "t": 3.62}, {"p": 1, "s": "Just the river, the light, the sound of Paris breathing around us.", "t": 5.85}, {"p": 1, "s": "But then you looked at me – really looked – and held out your hand.", "t": 11.88}, {"p": 2, "s": "No music.", "t": 16.8}, {"p": 2, "s": "Just the wind.", "t": 17.93}, {"p": 2, "s": "And your familiar smile, asking me to follow.", "t": 19.3}, {"p": 3, "s": "So I did.", "t": 22.68}, {"p": 4, "s": "We’ve danced through so much, haven’t we?", "t": 24.25}, {"p": 4, "s": "Moves we never learned, steps we forgot, years that went too fast and others that dragged.", "t": 28.52}, {"p": 4, "s": "But we always found the rhythm again.", "t": 35.33}, {"p": 4, "s": "Sometimes late, sometimes out of tune – but always together.", "t": 38.88}, {"p": 5, "s": "And now… the doctors say your memory may not hold us much longer.", "t": 45.22}, {"p": 5, "s": "That one day you’ll wake up and not know who I am.", "t": 50.05}, {"p": 6, "s": "But today you do.", "t": 54.08}, {"p": 7, "s": "Today, your hand finds mine.", "t": 55.96}, {"p": 7, "s": "Today, you sway, soft and steady, just like always.", "t": 58.56}, {"p": 7, "s": "And I let the weight of tomorrow rest somewhere else for a while.", "t": 62.12}, {"p": 8, "s": "People pass and smile.", "t": 67.13}, {"p": 8, "s": "Some take photos.", "t": 69.34}, {"p": 8, "s": "They don’t know what we’re dancing for.", "t": 71.22}, {"p": 8, "s": "Maybe we don’t either.", "t": 74.54}, {"p": 8, "s": "Maybe it’s not about remembering the past – maybe it’s about holding the present still, just a moment longer.", "t": 76.78}, {"p": 9, "s": "So we move.", "t": 83.82}, {"p": 10, "s": "Slow.", "t": 85.72}, {"p": 10, "s": "Tender.", "t": 86.83}, {"p": 11, "s": "Not like a beginning.", "t": 88.0}, {"p": 12, "s": "But not quite an ending either.", "t": 89.12}, {"p": 13, "s": "Just this.", "t": 93.53}, {"p": 14, "s": "One more song.", "t": 94.95}, {"p": 14, "s": "One more step.", "t": 97.83}, {"p": 14, "s": "One more day where we still know the words.", "t": 99.78}]; let i = -1; for (let k = 0; k < C.length; k++) { if (t + 0.15 >= C[k].t) i = k; } return i; }
+_p(p) { if (p && p.catch) p.catch(() => {}); }
+_startStory() { const s = this._s; if (!s) return; if (this._h) this._h.pause(); this.setState({ ph: "story", play: true }); this._p(s.play()); }
+_reset() { if (this._s) { this._s.pause(); this._s.currentTime = 0; } if (this._h) { this._h.pause(); this._h.currentTime = 0; } if (this._root) this._root.style.setProperty("--ap", "0%"); this.setState({ act: false, ph: "", play: false, t: 0, cue: -1 }); }
+_go() {
+const s = this._s; if (!s) return;
+if (this.state.act && this.state.ph === "story") { if (s.paused) this._p(s.play()); else s.pause(); return; }
+if (this.state.act) return;
+const harp = (this.props.arpa ?? true) !== false;
+this.setState({ act: true, play: true, ph: harp ? "harp" : "story", t: 0, cue: -1 });
+if (harp && this._h) { this._h.currentTime = 0; this._p(this._h.play()); } else this._startStory();
+}
+_to(sec) { const s = this._s; if (!s || !this.state.act) return; const d = s.duration || this.state.dur; s.currentTime = Math.max(0, Math.min(d - 0.2, sec)); if (this.state.ph !== "story") this._startStory(); this.setState({ t: Math.floor(s.currentTime), cue: this._cueAt(s.currentTime) }); if (this._root) this._root.style.setProperty("--ap", (s.currentTime / d * 100).toFixed(2) + "%"); }
+_ang(e) { const r = e.currentTarget.getBoundingClientRect(); const x = e.clientX - (r.left + r.width / 2), y = e.clientY - (r.top + r.height / 2); let a = Math.atan2(x, -y) / (Math.PI * 2); if (a < 0) a += 1; return a; }
+_fmt(s) { s = Math.max(0, Math.round(s)); return Math.floor(s / 60) + ":" + String(s % 60).padStart(2, "0"); }
+renderVals() {
+const v = this._v(), tx = !!(this.props.testo ?? false), hov = String(this.props.comandi ?? "Sempre").indexOf("Solo") === 0;
+const S = this.state, C = [{"p": 0, "s": "We said we wouldn’t do this.", "t": 1.35}, {"p": 1, "s": "Just a walk, we said.", "t": 3.62}, {"p": 1, "s": "Just the river, the light, the sound of Paris breathing around us.", "t": 5.85}, {"p": 1, "s": "But then you looked at me – really looked – and held out your hand.", "t": 11.88}, {"p": 2, "s": "No music.", "t": 16.8}, {"p": 2, "s": "Just the wind.", "t": 17.93}, {"p": 2, "s": "And your familiar smile, asking me to follow.", "t": 19.3}, {"p": 3, "s": "So I did.", "t": 22.68}, {"p": 4, "s": "We’ve danced through so much, haven’t we?", "t": 24.25}, {"p": 4, "s": "Moves we never learned, steps we forgot, years that went too fast and others that dragged.", "t": 28.52}, {"p": 4, "s": "But we always found the rhythm again.", "t": 35.33}, {"p": 4, "s": "Sometimes late, sometimes out of tune – but always together.", "t": 38.88}, {"p": 5, "s": "And now… the doctors say your memory may not hold us much longer.", "t": 45.22}, {"p": 5, "s": "That one day you’ll wake up and not know who I am.", "t": 50.05}, {"p": 6, "s": "But today you do.", "t": 54.08}, {"p": 7, "s": "Today, your hand finds mine.", "t": 55.96}, {"p": 7, "s": "Today, you sway, soft and steady, just like always.", "t": 58.56}, {"p": 7, "s": "And I let the weight of tomorrow rest somewhere else for a while.", "t": 62.12}, {"p": 8, "s": "People pass and smile.", "t": 67.13}, {"p": 8, "s": "Some take photos.", "t": 69.34}, {"p": 8, "s": "They don’t know what we’re dancing for.", "t": 71.22}, {"p": 8, "s": "Maybe we don’t either.", "t": 74.54}, {"p": 8, "s": "Maybe it’s not about remembering the past – maybe it’s about holding the present still, just a moment longer.", "t": 76.78}, {"p": 9, "s": "So we move.", "t": 83.82}, {"p": 10, "s": "Slow.", "t": 85.72}, {"p": 10, "s": "Tender.", "t": 86.83}, {"p": 11, "s": "Not like a beginning.", "t": 88.0}, {"p": 12, "s": "But not quite an ending either.", "t": 89.12}, {"p": 13, "s": "Just this.", "t": 93.53}, {"p": 14, "s": "One more song.", "t": 94.95}, {"p": 14, "s": "One more step.", "t": 97.83}, {"p": 14, "s": "One more day where we still know the words.", "t": 99.78}], cue = S.cue;
+const cues = C.map((c, i) => ({ s: c.s, br: i < C.length - 1 && C[i + 1].p !== c.p, k: S.act && i === cue ? "hp-on" : (S.act && i < cue ? "hp-pa" : "hp-fu") }));
+const d = S.dur;
+return {
+rootRef: this._rootRef, lcRef: this._lcRef, sRef: this._sRef, hRef: this._hRef,
+cls: "hp-vr hp-v" + v + (S.act ? " hp-act" + (S.ph ? " hp-on" : "") + (S.play ? " hp-pl" : "") + (S.ph === "harp" ? " hp-rd" : "") : "") + (tx ? " hp-tx" : "") + (hov ? " hp-hov" : "") + (String(this.props.play01 ?? "Cerchio").indexOf("Cerchio") === 0 ? " hp-p1a" : String(this.props.play01 ?? "").indexOf("Solo") === 0 ? " hp-p1b" : ""),
+is1: v === 1, is2: v === 2, is3: v === 3, is4: v === 4,
+tm: S.act && S.ph === "story" ? this._fmt(S.t) + " / " + this._fmt(d) : "0:00 / " + this._fmt(d),
+lbl: S.play ? "Pause" : "Play",
+cues: cues, cur: S.act && cue >= 0 ? C[cue].s : "", tx: tx,
+sub2: tx && S.act && cue >= 0, ttl2: !(tx && S.act && cue >= 0),
+st3: S.act ? (S.ph === "harp" ? "<reading tag 09>" : (S.play ? "<playing> " + this._fmt(S.t) + " / " + this._fmt(d) : "<paused> " + this._fmt(S.t) + " / " + this._fmt(d))) : "<place the print on the record>",
+durI: Math.round(d), pos: S.act ? S.t : 0,
+go: () => this._go(),
+seek: (e) => { const x = Number(e && e.target ? e.target.value : 0); this._to(x); },
+key: (e) => { if (!this.state.act || !e) return; if (e.key === "ArrowRight") { e.preventDefault(); this._to((this._s ? this._s.currentTime : 0) + 5); } else if (e.key === "ArrowLeft") { e.preventDefault(); this._to((this._s ? this._s.currentTime : 0) - 5); } else if (e.key === "Escape") this._reset(); },
+rkDown: (e) => { if (!this.state.act || this.state.ph !== "story") { this._go(); return; } this._drag = true; try { e.currentTarget.setPointerCapture(e.pointerId); } catch (x) {} this._to(this._ang(e) * (this._s && this._s.duration || d)); },
+rkMove: (e) => { if (!this._drag) return; this._to(this._ang(e) * (this._s && this._s.duration || d)); },
+rkUp: () => { this._drag = false; }
+};
+}
+}
+</script>
+</body>
+</html>

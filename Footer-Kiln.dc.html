@@ -1,0 +1,929 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Footer · Kiln, scritta che si ingrossa e forme dietro</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+@font-face{font-family:"Aspekta";src:url("assets/ab6eacf3d025c34affbfc7bc610ade43.woff2") format("woff2");font-weight:50 1000;font-style:normal;font-display:swap}
+body{margin:0}
+.k-root{background:#ffffff;color:#111111;font-family:"Aspekta",system-ui,-apple-system,"Segoe UI",sans-serif;-webkit-font-smoothing:antialiased}
+:where(.k-root) a{color:inherit;text-decoration:none}
+:where(.k-root) a:hover{color:inherit}
+:where(.k-root) :where(p,h2,h3,ul){margin:0;padding:0;font-weight:inherit}
+:where(.k-root) ul{list-style:none}
+:where(.k-root) button{font:inherit;color:inherit;background:none;border:0;padding:0;margin:0;cursor:pointer}
+:where(.k-root) :where(a,button){touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+.k-root :is(a,button):focus-visible{outline:1px solid currentColor;outline-offset:3px}
+.k-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.k-g12{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:20px;padding-inline:16px}
+/* design system v5: etichette · testo piccolo · bottoni */
+.k-sl{font-size:13px;line-height:1.2;font-weight:550;letter-spacing:.03em;text-transform:uppercase}
+.k-tx{font-size:13px;line-height:1.3;font-weight:500;letter-spacing:-.01em}
+.k-lk,.k-bt{font-size:13px;line-height:1.2;font-weight:550;letter-spacing:.03em;text-transform:uppercase}
+
+.k-ft{position:relative;isolation:isolate;overflow:hidden;box-sizing:border-box;min-height:100vh;min-height:100svh;display:flex;flex-direction:column;background:var(--deep);color:var(--ink);transition:background-color .6s cubic-bezier(.22,.61,.36,1),color .6s cubic-bezier(.22,.61,.36,1)}
+.k-bg{position:absolute;inset:0;width:100%;height:100%;display:block;z-index:-1;pointer-events:none}
+.k-top{flex:none;padding:16px 0;color:var(--ink);opacity:var(--tx,1);transition:color .6s cubic-bezier(.22,.61,.36,1)}
+.k-ov{position:absolute;inset:0;width:100%;height:100%;display:block;pointer-events:none;opacity:var(--tx,1)}
+.k-zone{flex:1 1 0;min-height:110px}
+.k-wd,.k-bar{opacity:var(--tx,1);flex:none}
+.k-wd path,.k-wd text{transition:fill .6s cubic-bezier(.22,.61,.36,1)}
+html.k-nonav [data-k-nav]{opacity:0 !important;visibility:hidden !important;transition:opacity .3s,visibility .3s}
+.k-fk{padding:0 0 10px;box-sizing:border-box}
+.k-fk-a{display:block;width:100%;height:100vh;object-fit:cover;background:#ededea}
+.k-fk-h{padding-top:20px}
+.k-fk-h h2{grid-column:1 / span 6;color:#767676}
+.k-fk-t{padding:40px 16px 20px;font-size:25px;line-height:1.15;font-weight:450;letter-spacing:-.005em}
+.k-fk-r{display:flex;gap:10px;overflow:hidden;padding-left:10px}
+.k-fk-r img{flex:none;width:calc((100vw - 40px) / 3.1);aspect-ratio:3 / 2;object-fit:cover;background:#ededea}
+.k-np-l .lbl,.k-np-l .btn svg,.k-np-l .vr .k-bt,.k-np-l .vr .stage-ct{color:inherit !important}
+.k-np-d,.k-np-d .lbl,.k-np-d .np-t,.k-np-d .btn,.k-np-d .hk,.k-np-d .vr .k-bt,.k-np-d .vr .stage-ct{color:#f2f2f0 !important}
+.k-h1{font-size:45px;line-height:1.05;font-weight:450;letter-spacing:-.01em;max-width:13em;text-wrap:balance}
+.k-h2{font-size:25px;line-height:1.15;font-weight:450;letter-spacing:-.005em;max-width:16em}
+.k-lt{color:var(--mu);margin-top:16px;max-width:22em;font-size:16px;line-height:1.3;font-weight:500;letter-spacing:-.005em}
+.k-c1{grid-column:1 / span 6}
+.k-c7{grid-column:7 / span 2}
+.k-c10{grid-column:10 / span 3}
+.k-top ul{font-size:13px;line-height:1.2}
+.k-top li+li{margin-top:4px}
+.k-g12 h3{margin-bottom:8px;color:var(--mu)}
+.k-mu{color:var(--mu)}
+.k-lk{position:relative;display:inline-flex;align-items:baseline;gap:.5em;white-space:nowrap;isolation:isolate;padding:1px 4px;margin:0 -4px;transition:color .3s}
+.k-w-block .k-lk::before{content:"";position:absolute;inset:0;background:var(--ink);transform:scaleX(0);transform-origin:right;transition:transform .3s cubic-bezier(.22,.61,.36,1);z-index:-1}
+.k-w-block .k-lk:hover,.k-w-block .k-lk:focus-visible{color:var(--deep)}
+.k-w-block .k-lk:hover::before,.k-w-block .k-lk:focus-visible::before{transform:scaleX(1);transform-origin:left}
+.k-w-line .k-lk .ul,.k-bt .ul{background:linear-gradient(currentColor,currentColor) left bottom/0% 1px no-repeat;padding-bottom:1px;transition:background-size .6s cubic-bezier(.22,.61,.36,1)}
+.k-w-line .k-lk:hover .ul,.k-w-line .k-lk:focus-visible .ul,.k-bt:hover .ul,.k-bt:focus-visible .ul{background-size:100% 1px}
+.k-bt{flex:none;white-space:nowrap;display:inline-flex;align-items:baseline;gap:6px}
+/* icone v5 */
+.k-ft .ic{display:inline-flex;align-items:baseline;flex:none;order:9;font-size:1em;line-height:1;letter-spacing:0;color:var(--mu);transition:color .3s}
+.k-ft :is(a,button):is(:hover,:focus-visible) .ic{color:currentColor}
+.k-ft .ic>span{position:relative;display:inline-block;overflow:hidden;line-height:1}
+.k-ft .ic i{display:block;font-style:normal;transition:transform .3s cubic-bezier(.22,.61,.36,1)}
+.k-ft .ic i+i{position:absolute;inset:0}
+.k-ft .ic[data-i="ext"] i+i{transform:translate(-100%,100%)}
+.k-ft :is(a,button):is(:hover,:focus-visible) .ic[data-i="ext"] i:first-child{transform:translate(100%,-100%)}
+.k-ft :is(a,button):is(:hover,:focus-visible) .ic[data-i="ext"] i+i{transform:none}
+.k-ft .ic[data-i="down"] i+i{transform:translate(0,-100%)}
+.k-ft :is(a,button):is(:hover,:focus-visible) .ic[data-i="down"] i:first-child{transform:translate(0,100%)}
+.k-ft :is(a,button):is(:hover,:focus-visible) .ic[data-i="down"] i+i{transform:none}
+.k-ft .ic[data-i="top"] i+i{transform:translate(0,100%)}
+.k-ft :is(a,button):is(:hover,:focus-visible) .ic[data-i="top"] i:first-child{transform:translate(0,-100%)}
+.k-ft :is(a,button):is(:hover,:focus-visible) .ic[data-i="top"] i+i{transform:none}
+
+.k-wd{display:block;margin:0 16px;touch-action:pan-y;user-select:none;-webkit-user-select:none}
+.k-wd svg{display:block;width:100%;height:auto;overflow:visible;clip-path:inset(-2px -16px -2px -16px)}
+.k-wd text{font-family:"Aspekta",system-ui,sans-serif;text-anchor:middle}
+.k-wd g,.k-wd path,.k-wd text{transform-box:view-box;transform-origin:0 0}
+.k-bar{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:20px;align-items:baseline;margin:16px 16px 0;padding:12px 0 16px}
+.k-bar>:nth-child(1){grid-column:1 / span 6}
+.k-bar>:nth-child(2){grid-column:7 / span 2}
+.k-bar>:nth-child(3){grid-column:10 / span 1;white-space:nowrap}
+.k-bar>:nth-child(4){grid-column:11 / span 2;justify-self:end}
+.k-bar-line{border-top:1px solid var(--rule)}
+.k-bar-box{border:1px solid var(--ink);padding:10px 0;margin-bottom:16px}
+.k-bar-box>:nth-child(1){padding-left:12px}
+@media (max-width:1180px){
+.k-c10{grid-column:9 / span 4}
+.k-bar>:nth-child(3){grid-column:9 / span 2}
+}
+@media (max-width:960px){
+.k-c1{grid-column:1 / span 4}
+.k-c7{grid-column:5 / span 2}
+.k-c10{grid-column:7 / span 6}
+.k-bar>:nth-child(1){grid-column:1 / span 4}
+.k-bar>:nth-child(2){grid-column:5 / span 2;white-space:nowrap}
+.k-bar>:nth-child(3){grid-column:7 / span 3;justify-self:center}
+.k-bar>:nth-child(4){grid-column:10 / span 3}
+}
+@media (max-width:720px){
+.k-h1{font-size:32px}
+.k-c1{grid-column:1 / -1;margin-bottom:24px}
+.k-c7{display:none}
+.k-c10{grid-column:1 / -1}
+.k-lk{padding-block:4px}
+.k-bar>:nth-child(n){grid-column:span 6;justify-self:start}
+.k-bar>:nth-child(n+3){display:none}
+.k-top .k-c1 :is(.k-h1,.k-h2){font-size:var(--mf,25px);line-height:1.15}
+.k-airy .k-top{padding-bottom:0}
+.k-airy .k-c1{max-width:17em;margin-bottom:clamp(20px,5.2svh,48px)}
+.k-airy .k-c7{display:block;grid-column:1 / -1;margin-bottom:clamp(16px,3.4svh,32px)}
+.k-airy .k-zone{min-height:calc((100vw - 32px) / 66 * 15 + 28px)}
+}
+@media (prefers-reduced-motion:reduce){
+.k-ft,.k-lk,.k-lk::before,.k-ft .ic i,.k-lk .ul,.k-bt .ul{transition:none}
+}
+</style>
+</helmet>
+<div class="k-root" style="width: 100%; min-width: 0">
+<sc-if value="{{fake}}" hint-placeholder-val="{{ false }}"><div data-k-main="1" style="position: relative; z-index: 1; background-color: #ffffff">
+<section class="k-fk" aria-label="Fine di una pagina progetto">
+<img class="k-fk-a" src="assets/30b5fb98a757a6e9147064633279180a.webp" alt="">
+<div class="k-g12 k-fk-h"><h2 class="k-sl">Next project</h2></div><p class="k-fk-t">Non Sedia</p>
+<div class="k-fk-r"><img src="assets/a68d228d48391b84596b047763055778.webp" alt=""><img src="assets/f67739ab34468eebc4fb278226d95183.webp" alt=""><img src="assets/bd47de5e8d2fee6eac13e320634edeeb.webp" alt=""></div>
+</section>
+</div></sc-if>
+<footer class="{{ftCls}}" id="{{ftId}}" aria-label="Contact" ref="{{ftRef}}" style="{{ftStyle}}">
+<canvas class="k-bg" ref="{{bgRef}}" aria-hidden="true"></canvas>
+<div class="k-top" ref="{{tpRef}}" style="{{topStyle}}">
+<div class="k-g12">
+<div class="k-c1"><p class="{{hCls}}">Say hello,<br>the coffee’s on me.</p><p class="k-lt">Open to work with design studios, R&amp;D teams and community-led spaces.</p></div>
+<nav class="k-c7" aria-label="Pages"><h3 class="k-sl">Pages</h3><ul><li><a class="k-lk" href="./"><span class="ul">Home</span></a></li><li><a class="k-lk" href="./works.html"><span class="ul">Index</span></a></li><li><a class="k-lk" href="./about.html"><span class="ul">About</span></a></li></ul></nav>
+<div class="k-c10"><h3 class="k-sl">Contact</h3><ul><li><a class="k-lk" href="mailto:martamarino.design@gmail.com"><span class="ic" data-i="ext" aria-hidden="true"><span><i>↗</i><i>↗</i></span></span><span class="ul">martamarino.design@gmail.com</span></a></li><li><a class="k-lk" href="https://www.linkedin.com/in/marta-marino-401014255/" target="_blank" rel="noopener"><span class="ic" data-i="ext" aria-hidden="true"><span><i>↗</i><i>↗</i></span></span><span class="ul">LinkedIn</span></a></li><li><a class="k-lk" href="https://www.instagram.com/rtamarino.design/" target="_blank" rel="noopener"><span class="ic" data-i="ext" aria-hidden="true"><span><i>↗</i><i>↗</i></span></span><span class="ul">Instagram</span></a></li><li><a class="k-lk" href="./about.html"><span class="ic" data-i="down" aria-hidden="true"><span><i>↓</i><i>↓</i></span></span><span class="ul">Download CV</span></a></li></ul></div>
+</div>
+</div>
+<div class="k-zone" ref="{{znRef}}" aria-hidden="true"></div>
+<p class="k-sr">{{label}}</p>
+<div class="k-wd" ref="{{wdRef}}" aria-hidden="true">
+<svg viewBox="{{vb}}">
+<sc-for list="{{letters}}" as="l" hint-placeholder-count="12"><g transform="{{l.tr}}"><g ref="{{l.gRef}}"><path ref="{{l.pRef}}" d="{{l.d}}" fill="{{wordCol}}"></path><text ref="{{l.tRef}}" font-size="100" fill="{{wordCol}}">{{l.t}}</text></g></g></sc-for>
+</svg>
+</div>
+<canvas class="k-ov" ref="{{ovRef}}" aria-hidden="true"></canvas>
+<div class="{{barCls}}" ref="{{brRef}}"><p>© 2026 Marta Marino</p><p>Based in Milan, Italy</p><p>{{time}} ({{tz}})</p><button type="button" class="k-bt" onClick="{{toTop}}"><span class="ic" data-i="top" aria-hidden="true"><span><i>↑</i><i>↑</i></span></span><span class="ul">Back to top</span></button></div>
+</footer>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;prev&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:true,&quot;section&quot;:&quot;0 · Passaggio dalla pagina&quot;,&quot;label&quot;:&quot;Pagina finta sopra il footer&quot;},&quot;pass&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;Il bianco si scioglie in punti&quot;,&quot;Nasce bianco e prende colore&quot;,&quot;La pagina cambia colore prima&quot;,&quot;Stacco netto&quot;],&quot;default&quot;:&quot;Stacco netto&quot;,&quot;section&quot;:&quot;0 · Passaggio dalla pagina&quot;,&quot;label&quot;:&quot;Colore tra pagina e footer&quot;},&quot;stay&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;Fermo sotto la pagina (reference)&quot;,&quot;Scorre con la pagina&quot;],&quot;default&quot;:&quot;Fermo sotto la pagina (reference)&quot;,&quot;section&quot;:&quot;0 · Passaggio dalla pagina&quot;,&quot;label&quot;:&quot;Movimento del footer&quot;},&quot;line&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:true,&quot;section&quot;:&quot;0 · Passaggio dalla pagina&quot;,&quot;label&quot;:&quot;Riga sottile sul bordo della pagina&quot;},&quot;word&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;marta marino · Aspekta&quot;,&quot;marta marino · geometrica&quot;,&quot;Monogramma M—M&quot;,&quot;La mail&quot;],&quot;default&quot;:&quot;marta marino · Aspekta&quot;,&quot;section&quot;:&quot;1 · Scritta&quot;,&quot;label&quot;:&quot;Scritta&quot;},&quot;rest&quot;:{&quot;editor&quot;:&quot;range&quot;,&quot;min&quot;:100,&quot;max&quot;:900,&quot;step&quot;:25,&quot;default&quot;:450,&quot;section&quot;:&quot;1 · Scritta&quot;,&quot;label&quot;:&quot;Peso a riposo&quot;},&quot;track&quot;:{&quot;editor&quot;:&quot;range&quot;,&quot;min&quot;:-6,&quot;max&quot;:20,&quot;step&quot;:1,&quot;default&quot;:-2,&quot;section&quot;:&quot;1 · Scritta&quot;,&quot;label&quot;:&quot;Spazio tra le lettere&quot;},&quot;square&quot;:{&quot;editor&quot;:&quot;range&quot;,&quot;min&quot;:2,&quot;max&quot;:5,&quot;step&quot;:0.1,&quot;default&quot;:5,&quot;section&quot;:&quot;1 · Scritta&quot;,&quot;label&quot;:&quot;Geometrica: da tonda (2) a squadrata (5)&quot;},&quot;dot&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:true,&quot;section&quot;:&quot;1 · Scritta&quot;,&quot;label&quot;:&quot;Geometrica: punto sulla i&quot;},&quot;dim&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:false,&quot;section&quot;:&quot;2 · Forme dietro&quot;,&quot;label&quot;:&quot;Pattern di pallini sul fondo&quot;},&quot;shape&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;Simbolo enorme a punti&quot;,&quot;Quattro simboli a punti&quot;,&quot;Quattro cerchi a punti&quot;,&quot;Monogramma a punti&quot;,&quot;Disco e fascia a punti&quot;,&quot;Quattro cerchi&quot;,&quot;Monogramma M—M&quot;,&quot;Disco e fascia&quot;,&quot;Nessuna&quot;],&quot;default&quot;:&quot;Quattro simboli a punti&quot;,&quot;section&quot;:&quot;2 · Forme dietro&quot;,&quot;label&quot;:&quot;Forma&quot;},&quot;symDot&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;Fitti: stesso simbolo, puntini piccoli&quot;,&quot;Piccoli: simbolo rimpicciolito&quot;,&quot;Grandi (com’era)&quot;],&quot;default&quot;:&quot;Fitti: stesso simbolo, puntini piccoli&quot;,&quot;section&quot;:&quot;2 · Forme dietro&quot;,&quot;label&quot;:&quot;Puntini dei simboli&quot;},&quot;disp&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;A tutta larghezza&quot;,&quot;A sinistra, piccoli&quot;,&quot;A destra da (Pages), fino al margine&quot;,&quot;A destra da (Pages), più piccoli&quot;,&quot;A destra da (Pages), due per due&quot;],&quot;default&quot;:&quot;A tutta larghezza&quot;,&quot;section&quot;:&quot;2 · Forme dietro&quot;,&quot;label&quot;:&quot;Quattro simboli: posizione&quot;},&quot;posy&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;Appoggiati sopra la scritta&quot;,&quot;Subito sotto le colonne&quot;,&quot;Al centro dello spazio&quot;],&quot;default&quot;:&quot;Appoggiati sopra la scritta&quot;,&quot;section&quot;:&quot;2 · Forme dietro&quot;,&quot;label&quot;:&quot;Quattro simboli: altezza&quot;},&quot;sym&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;Freccia · Connection to place&quot;,&quot;Griglia · People’s agency&quot;,&quot;Asterisco · Design as learning&quot;,&quot;Cornice · Attention to the everyday&quot;],&quot;default&quot;:&quot;Cornice · Attention to the everyday&quot;,&quot;section&quot;:&quot;2 · Forme dietro&quot;,&quot;label&quot;:&quot;Simbolo (o da quale si parte)&quot;},&quot;symSize&quot;:{&quot;editor&quot;:&quot;range&quot;,&quot;min&quot;:30,&quot;max&quot;:110,&quot;step&quot;:5,&quot;default&quot;:55,&quot;section&quot;:&quot;2 · Forme dietro&quot;,&quot;label&quot;:&quot;Simbolo enorme: larghezza&quot;,&quot;unit&quot;:&quot;%&quot;},&quot;symPos&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;A destra&quot;,&quot;Al centro&quot;,&quot;A sinistra&quot;],&quot;default&quot;:&quot;Al centro&quot;,&quot;section&quot;:&quot;2 · Forme dietro&quot;,&quot;label&quot;:&quot;Simbolo enorme: posizione&quot;},&quot;cell&quot;:{&quot;editor&quot;:&quot;range&quot;,&quot;min&quot;:12,&quot;max&quot;:48,&quot;step&quot;:2,&quot;default&quot;:24,&quot;section&quot;:&quot;2 · Forme dietro&quot;,&quot;label&quot;:&quot;Cerchi, monogramma, disco a punti: distanza&quot;,&quot;unit&quot;:&quot;px&quot;},&quot;black&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:false,&quot;section&quot;:&quot;2 · Forme dietro&quot;,&quot;label&quot;:&quot;Disegno nero come sulle card (si spegne sotto la scritta)&quot;},&quot;safe&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:true,&quot;section&quot;:&quot;2 · Forme dietro&quot;,&quot;label&quot;:&quot;Punti spenti sotto i testi&quot;},&quot;comp&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;1&quot;,&quot;2&quot;,&quot;3&quot;,&quot;4&quot;],&quot;default&quot;:&quot;4&quot;,&quot;section&quot;:&quot;2 · Forme dietro&quot;,&quot;label&quot;:&quot;Cerchi, monogramma, disco: composizione&quot;},&quot;circ&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;Uno pieno, tre contorni&quot;,&quot;Tutti pieni&quot;],&quot;default&quot;:&quot;Uno pieno, tre contorni&quot;,&quot;section&quot;:&quot;2 · Forme dietro&quot;,&quot;label&quot;:&quot;Quattro cerchi (senza punti)&quot;},&quot;scheme&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;Card della Home · come il simbolo&quot;,&quot;Card · nero e verde&quot;,&quot;Card · arancio e rosa&quot;,&quot;Card · azzurro e arancio&quot;,&quot;Card · rosa e verde&quot;,&quot;Palco · Un abbinamento per valore&quot;,&quot;Palco · Nero sopra, colore sotto&quot;,&quot;Palco · Colore sopra, bianco sotto&quot;,&quot;Palco · Bianco sopra, nero sotto&quot;,&quot;Palco · Tutto colore&quot;,&quot;Palco · Colori incrociati&quot;,&quot;Palco · Grigio + colore&quot;,&quot;Palco · Nero sopra, bianco sotto&quot;,&quot;Palco · Grigio scuro sopra, bianco sotto&quot;,&quot;Palco · Bianco, tinte scure&quot;,&quot;Palco · Bianco, disegno nero e accenti&quot;,&quot;Progetto · Humans (magenta)&quot;,&quot;Progetto · Kiwipedia (verde)&quot;,&quot;Tono su tono chiaro&quot;,&quot;Tono su tono scuro&quot;,&quot;Scuro del design system&quot;,&quot;Chiaro del design system&quot;,&quot;Personalizzato (colori qui sotto)&quot;],&quot;default&quot;:&quot;Personalizzato (colori qui sotto)&quot;,&quot;section&quot;:&quot;3 · Tema colore&quot;,&quot;label&quot;:&quot;Tema&quot;},&quot;pal&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;Come il simbolo&quot;,&quot;Verde&quot;,&quot;Azzurro&quot;,&quot;Rosa&quot;,&quot;Arancio&quot;],&quot;default&quot;:&quot;Come il simbolo&quot;,&quot;section&quot;:&quot;3 · Tema colore&quot;,&quot;label&quot;:&quot;Colore (temi Palco, tono su tono, scuro e chiaro)&quot;},&quot;white&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:false,&quot;section&quot;:&quot;3 · Tema colore&quot;,&quot;label&quot;:&quot;Disegno bianco&quot;},&quot;accent&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:true,&quot;section&quot;:&quot;3 · Tema colore&quot;,&quot;label&quot;:&quot;Scritta colorata (sui fondi neri, scuro e chiaro)&quot;},&quot;cDeep&quot;:{&quot;editor&quot;:&quot;color&quot;,&quot;default&quot;:&quot;#ffffff&quot;,&quot;section&quot;:&quot;3 · Tema colore&quot;,&quot;label&quot;:&quot;Personalizzato: fondo&quot;},&quot;cMain&quot;:{&quot;editor&quot;:&quot;color&quot;,&quot;default&quot;:&quot;#ededea&quot;,&quot;section&quot;:&quot;3 · Tema colore&quot;,&quot;label&quot;:&quot;Personalizzato: disegno&quot;},&quot;cMid&quot;:{&quot;editor&quot;:&quot;color&quot;,&quot;default&quot;:&quot;#ededea&quot;,&quot;section&quot;:&quot;3 · Tema colore&quot;,&quot;label&quot;:&quot;Personalizzato: secondo colore del disegno&quot;},&quot;cInk&quot;:{&quot;editor&quot;:&quot;color&quot;,&quot;default&quot;:&quot;#1c1c1b&quot;,&quot;section&quot;:&quot;3 · Tema colore&quot;,&quot;label&quot;:&quot;Personalizzato: testi e scritta&quot;},&quot;grain&quot;:{&quot;editor&quot;:&quot;range&quot;,&quot;min&quot;:0,&quot;max&quot;:1,&quot;step&quot;:0.05,&quot;default&quot;:0.4,&quot;section&quot;:&quot;3 · Tema colore&quot;,&quot;label&quot;:&quot;Grana&quot;},&quot;give&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;Si adattano tutti e due&quot;,&quot;La scritta&quot;,&quot;I simboli&quot;],&quot;default&quot;:&quot;Si adattano tutti e due&quot;,&quot;section&quot;:&quot;4 · Impaginazione&quot;,&quot;label&quot;:&quot;Se lo schermo è basso, cosa cede&quot;},&quot;wmax&quot;:{&quot;editor&quot;:&quot;range&quot;,&quot;min&quot;:25,&quot;max&quot;:100,&quot;step&quot;:5,&quot;default&quot;:100,&quot;section&quot;:&quot;4 · Impaginazione&quot;,&quot;label&quot;:&quot;Scritta: larghezza massima&quot;,&quot;unit&quot;:&quot;%&quot;},&quot;size&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;H1 · 45&quot;,&quot;H2 · 25&quot;],&quot;default&quot;:&quot;H2 · 25&quot;,&quot;section&quot;:&quot;4 · Impaginazione&quot;,&quot;label&quot;:&quot;Misura della frase&quot;},&quot;bar&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;Riga sottile&quot;,&quot;Riquadro (reference)&quot;,&quot;Nessuna&quot;],&quot;default&quot;:&quot;Riga sottile&quot;,&quot;section&quot;:&quot;4 · Impaginazione&quot;,&quot;label&quot;:&quot;Barra in fondo&quot;},&quot;auto&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:true,&quot;section&quot;:&quot;5 · Movimento&quot;,&quot;label&quot;:&quot;Il simbolo cambia da solo&quot;},&quot;every&quot;:{&quot;editor&quot;:&quot;range&quot;,&quot;min&quot;:1,&quot;max&quot;:10,&quot;step&quot;:0.5,&quot;default&quot;:3.5,&quot;section&quot;:&quot;5 · Movimento&quot;,&quot;label&quot;:&quot;Ogni quanto cambia il simbolo&quot;,&quot;unit&quot;:&quot;s&quot;},&quot;symCol&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:true,&quot;section&quot;:&quot;5 · Movimento&quot;,&quot;label&quot;:&quot;Col simbolo cambia anche il colore&quot;},&quot;swell&quot;:{&quot;editor&quot;:&quot;range&quot;,&quot;min&quot;:0,&quot;max&quot;:500,&quot;step&quot;:25,&quot;default&quot;:300,&quot;section&quot;:&quot;5 · Movimento&quot;,&quot;label&quot;:&quot;Scritta: quanto si ingrossa al passaggio (0 = mai)&quot;},&quot;radius&quot;:{&quot;editor&quot;:&quot;range&quot;,&quot;min&quot;:4,&quot;max&quot;:30,&quot;step&quot;:1,&quot;default&quot;:7,&quot;section&quot;:&quot;5 · Movimento&quot;,&quot;label&quot;:&quot;Scritta: quante lettere si ingrossano insieme&quot;,&quot;unit&quot;:&quot;%&quot;},&quot;press&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:true,&quot;section&quot;:&quot;5 · Movimento&quot;,&quot;label&quot;:&quot;Le lettere si schiacciano al clic&quot;},&quot;rise&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:true,&quot;section&quot;:&quot;5 · Movimento&quot;,&quot;label&quot;:&quot;La scritta sale all’arrivo&quot;},&quot;lean&quot;:{&quot;editor&quot;:&quot;range&quot;,&quot;min&quot;:0,&quot;max&quot;:0.12,&quot;step&quot;:0.005,&quot;default&quot;:0.035,&quot;section&quot;:&quot;5 · Movimento&quot;,&quot;label&quot;:&quot;Quanto le forme seguono il cursore (senza punti)&quot;},&quot;turn&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:true,&quot;section&quot;:&quot;5 · Movimento&quot;,&quot;label&quot;:&quot;Clic sul fondo: nuova composizione (forme piene)&quot;},&quot;curOn&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:true,&quot;section&quot;:&quot;6 · Cursore&quot;,&quot;label&quot;:&quot;Il cursore illumina i punti&quot;},&quot;reach&quot;:{&quot;editor&quot;:&quot;range&quot;,&quot;min&quot;:30,&quot;max&quot;:320,&quot;step&quot;:10,&quot;default&quot;:30,&quot;section&quot;:&quot;6 · Cursore&quot;,&quot;label&quot;:&quot;Raggio&quot;,&quot;unit&quot;:&quot;px&quot;},&quot;curCol&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;Dal tema&quot;,&quot;Colori delle card, uno a ogni passaggio&quot;,&quot;Colori misti&quot;],&quot;default&quot;:&quot;Colori misti&quot;,&quot;section&quot;:&quot;6 · Cursore&quot;,&quot;label&quot;:&quot;Colore&quot;},&quot;dotSz&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;Fitti nella scritta, grandi sullo sfondo&quot;,&quot;Tutti come i simboli&quot;,&quot;Tutti piccoli&quot;],&quot;default&quot;:&quot;Tutti piccoli&quot;,&quot;section&quot;:&quot;6 · Cursore&quot;,&quot;label&quot;:&quot;Dimensione dei puntini colorati&quot;},&quot;curMono&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;Si accendono i punti dietro&quot;,&quot;Si colorano le lettere&quot;,&quot;Le lettere diventano punti&quot;,&quot;Niente&quot;],&quot;default&quot;:&quot;Le lettere diventano punti&quot;,&quot;section&quot;:&quot;6 · Cursore&quot;,&quot;label&quot;:&quot;Sopra la scritta&quot;},&quot;curBg&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;I punti compaiono solo lì&quot;,&quot;Solo i punti dei simboli&quot;],&quot;default&quot;:&quot;I punti compaiono solo lì&quot;,&quot;section&quot;:&quot;6 · Cursore&quot;,&quot;label&quot;:&quot;Senza pattern di pallini, sul fondo&quot;},&quot;link&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;Blocco pieno (reference)&quot;,&quot;Sottolineatura (design system)&quot;],&quot;default&quot;:&quot;Sottolineatura (design system)&quot;,&quot;section&quot;:&quot;5 · Movimento&quot;,&quot;label&quot;:&quot;Link al passaggio&quot;},&quot;$preview&quot;:{&quot;width&quot;:1440,&quot;height&quot;:900}}">
+class Component extends DCLogic {
+  /* valori ufficiali: uguali a quelli salvati nel pannello della tavola. Le pagine rileggono il file, quindi basta salvare qui */
+  _def() { return {"prev": true, "pass": "Stacco netto", "stay": "Fermo sotto la pagina (reference)", "word": "marta marino · Aspekta", "rest": 450, "track": -2, "square": 5, "dot": true, "dim": false, "shape": "Quattro simboli a punti", "symDot": "Fitti: stesso simbolo, puntini piccoli", "disp": "A tutta larghezza", "posy": "Appoggiati sopra la scritta", "sym": "Cornice · Attention to the everyday", "symSize": 55, "symPos": "Al centro", "cell": 24, "black": false, "safe": true, "comp": "4", "circ": "Uno pieno, tre contorni", "scheme": "Personalizzato (colori qui sotto)", "pal": "Come il simbolo", "white": false, "accent": true, "cDeep": "#ffffff", "cMain": "#ededea", "cMid": "#ededea", "cInk": "#1c1c1b", "grain": 0.4, "give": "Si adattano tutti e due", "wmax": 100, "size": "H2 · 25", "bar": "Riga sottile", "auto": true, "every": 3.5, "symCol": true, "swell": 300, "radius": 7, "press": true, "rise": true, "lean": 0.035, "turn": true, "curOn": true, "reach": 30, "curCol": "Colori misti", "dotSz": "Tutti piccoli", "curMono": "Le lettere diventano punti", "curBg": "I punti compaiono solo lì", "mLay": "Arioso: tutto a sinistra, simboli sopra la scritta", "mSize": 20, "mSym": "Quattro in fila, piccoli", "mCol": "Tutti e due", "mEvery": 2.5, "mWave": "Una lettera dopo l’altra", "mBold": 600, "link": "Sottolineatura (design system)", "line": true}; }
+  _p() {
+    const o = this._p0();
+    if (this._W && this._phone()) { o.curOn = false; o.swell = 0; o.press = false; o.auto = false; o.symCol = false; }
+    return o;
+  }
+  _p0() {
+    const P = this.props || {}, o = Object.assign({}, this._def(), P);
+    if (!P.embedded || !P.follow) return o;
+    /* la pagina segue la tavola Footer · Kiln: tutto da li', tranne cio' che resta suo */
+    const own = ['embedded', 'atEnd', 'follow', 'folTheme', 'folPass', 'nav', 'prev'].concat(P.folTheme ? [] : ['scheme', 'pal', 'white', 'accent', 'cDeep', 'cMain', 'cMid', 'cInk'], P.folPass ? [] : ['pass', 'stay', 'line'], P.tel ? ['tel', 'mSym', 'mLay', 'mSize', 'mCol', 'mEvery', 'mWave', 'mBold'] : []);
+    const L = Object.assign({}, this._def(), this._saved());
+    Object.keys(L).forEach((k) => { if (own.indexOf(k) < 0) o[k] = L[k]; });
+    if (!P.folTheme) o.tsym = P.sym;
+    return o;
+  }
+  /* fonte unica: i valori salvati nel pannello di questa tavola, gli stessi per tutte le pagine */
+  _saved() {
+    const g = (window.__dcRegistry || {})['Footer-Kiln'], m = g && g.propsMeta, o = {};
+    if (m) Object.keys(m).forEach((k) => { if (m[k] && m[k].default !== undefined) o[k] = m[k].default; });
+    return o;
+  }
+  _inPage() { const p = this._p(); return !!p.embedded || p.prev !== false; }
+  _cl(v, a, b) { return v < a ? a : v > b ? b : v; }
+
+  /* ---------- alfabeto geometrico (dalla reference, solo le lettere che servono) ---------- */
+  _area(p) { let a = 0; for (let i = 0; i < p.length; i++) { const q = p[(i + 1) % p.length]; a += p[i][0] * q[1] - q[0] * p[i][1]; } return a / 2; }
+  _ori(p, s) { return this._area(p) * s >= 0 ? p : p.slice().reverse(); }
+  _rect(a, b, c, d) { return this._ori([[a, b], [c, b], [c, d], [a, d]], 1); }
+  _diag(xa, ya, xb, yb, t) { return this._ori([[xa, ya], [xa + t, ya], [xb + t, yb], [xb, yb]], 1); }
+  _ring(x0, y0, x1, y1, V, h) {
+    const e = 2 / this._cl(Number(this._p().square) || 2.4, 2, 6);
+    const cx = (x0 + x1) / 2, cy = (y0 + y1) / 2, rx = (x1 - x0) / 2, ry = (y1 - y0) / 2;
+    const pt = (a, b, t) => { const c = Math.cos(t), s = Math.sin(t); return [cx + a * Math.sign(c) * Math.pow(Math.abs(c), e), cy + b * Math.sign(s) * Math.pow(Math.abs(s), e)]; };
+    const o = [], n = [];
+    for (let i = 0; i < 96; i++) { const t = i / 96 * Math.PI * 2; o.push(pt(rx, ry, t)); n.push(pt(Math.max(1, rx - V), Math.max(1, ry - h), t)); }
+    return [this._ori(o, 1), this._ori(n, -1)];
+  }
+  _keep(shape) {
+    const hs = Array.prototype.slice.call(arguments, 1);
+    const clip = (poly, hf) => {
+      const ax = hf[0], at = hf[1], sd = hf[2], out = [];
+      for (let i = 0; i < poly.length; i++) {
+        const a = poly[i], b = poly[(i + 1) % poly.length];
+        const ia = (a[ax] - at) * sd <= 0, ib = (b[ax] - at) * sd <= 0;
+        if (ia) out.push(a);
+        if (ia !== ib) { const u = (at - a[ax]) / (b[ax] - a[ax]); out.push([a[0] + (b[0] - a[0]) * u, a[1] + (b[1] - a[1]) * u]); }
+      }
+      return out;
+    };
+    return shape.map((p) => hs.reduce(clip, p)).filter((p) => p.length >= 3 && Math.abs(this._area(p)) > 1e-6);
+  }
+  _adv(ch) { return { a: 112, i: 30, m: 184, n: 112, o: 112, r: 84, t: 80, ' ': 46, M: 100, '—': 160 }[ch] || 0; }
+  _polys(ch, wt) {
+    const R = (a, b, c, d) => this._rect(a, b, c, d);
+    if (ch === 'M' || ch === '—') {
+      const s = Math.max(2, 4 + (wt - 100) / 50), t = s * 1.118;
+      if (ch === '—') return [R(0, 50 - s * 0.475, 160, 50 + s * 0.475)];
+      return [R(0, 0, s, 100), R(100 - s, 0, 100, 100), this._diag(0, 0, 50 - t / 2, 100, t), this._diag(100 - t, 0, 50 - t / 2, 100, t)];
+    }
+    const w = this._cl(0.4 + (wt - 100) / 800 * 1.2, 0.3, 1.6), V = 30 * w, h = 19 * (0.55 + 0.45 * w), B = 112, H = 100;
+    const ring = (a, b, c, d) => this._ring(a, b, c, d, V, h);
+    switch (ch) {
+      case 'a': return ring(0, 0, B, H).concat([R(B - V, 0, B, H)]);
+      case 'o': return ring(0, 0, B, H);
+      case 'i': return [R(15 - V / 2, 0, 15 + V / 2, H)].concat(this._p().dot !== false ? [R(15 - V / 2, -36, 15 + V / 2, -36 + Math.min(22, V * 0.8))] : []);
+      case 'n': return [R(0, 0, V, H)].concat(this._keep(ring(0, 0, B, H), [1, 50, 1]), [R(B - V, 50, B, H)]);
+      case 'm': return [R(0, 0, V, H)].concat(this._keep(ring(0, 0, 92 + V / 2, H), [1, 50, 1]), this._keep(ring(92 - V / 2, 0, 184, H), [1, 50, 1]), [R(92 - V / 2, 50, 92 + V / 2, H), R(184 - V, 50, 184, H)]);
+      case 'r': return [R(0, 0, V, H)].concat(this._keep(ring(0, 0, 108, H + 10), [1, 55, 1], [0, 84, 1]));
+      case 't': return [R(12, -28.8, 12 + V, 56), R(0, 0, 76, h)].concat(this._keep(ring(12, 12, 112, H), [1, 56, -1], [0, 80, 1]));
+    }
+    return [];
+  }
+  /* tracciato relativo a (centro, linea di base) */
+  _d(ch, wt) {
+    const c = this._adv(ch) / 2, n = (v) => Math.round(v * 10) / 10;
+    return this._polys(ch, wt).map((p) => 'M' + p.map((q) => n(q[0] - c) + ' ' + n(q[1] - 100)).join('L') + 'Z').join('');
+  }
+
+  _layKey() { const p = this._p(); return [p.word, p.rest, p.track, p.square, p.dot, this._font ? 1 : 0].join('|'); }
+  _lay() {
+    const key = this._layKey();
+    if (this._L && this._L.key === key) return this._L;
+    const p = this._p(), W = String(p.word), rest = Number(p.rest) || 500, tr = Number(p.track) || 0;
+    const mono = W.indexOf('Mono') === 0, geo = W.indexOf('geometrica') > 0, mail = W.indexOf('mail') >= 0;
+    const s = mono ? 'M—M' : mail ? 'martamarino.design@gmail.com' : 'marta marino';
+    const L = { key: key, ls: [], text: !mono && !geo, rest: rest, word: W };
+    let x = 0, up = 100, dn = 0;
+    if (L.text) {
+      const cx = (this._mc = this._mc || document.createElement('canvas')).getContext('2d');
+      const F = ' 100px "Aspekta", system-ui, sans-serif';
+      cx.font = '900' + F;
+      const b = cx.measureText(s);
+      up = b.actualBoundingBoxAscent + 1; dn = Math.max(1, b.actualBoundingBoxDescent) + 1;
+      cx.font = rest + F;
+      for (const ch of s) { const w = cx.measureText(ch).width; L.ls.push({ ch: ch, c: x + w / 2 }); x += w + tr; }
+      const f = cx.measureText(s[0]), e = cx.measureText(s[s.length - 1]);
+      const lb = -f.actualBoundingBoxLeft, rb = e.width - e.actualBoundingBoxRight;
+      L.ls.forEach((l) => { l.c -= lb; });
+      x -= lb + rb;
+    } else {
+      const g = (mono ? 16 : 10) + tr;
+      for (const ch of s) { const w = this._adv(ch); L.ls.push({ ch: ch, c: x + w / 2 }); x += w + g; }
+      up = mono ? 100 : p.dot !== false ? 136 : 128.8;
+    }
+    if (L.text) x -= tr; else x -= (mono ? 16 : 10) + tr;
+    L.w = Math.max(1, x); L.h = up + dn; L.base = up; L.s = s;
+    if (!this._L || this._L.word !== W) this._replay = !!this._L;
+    this._L = L;
+    this._k = L.ls.map(() => rest); this._kT = L.ls.map(() => rest);
+    return L;
+  }
+
+  /* ---------- simboli delle card (Home · Values), griglia 15 x 15: 0 spento, 1 tono intermedio, 2 pieno ---------- */
+  _IC() { return ["122111222111221222101222101222222101222101222111201121102111100020020020001100001121100001222001222100222122222212222221222001222100222100002121200001100020020020001111101121101111222101222101222222101222101222122111222111221", "022222222222222021111111111112002100000000012000210000000012000021000000012000002100000012000002100000012000021000000012000210001100012002100012210012021000120021012210001200002112210012000000212211120000000022222200000000000", "022222202222220202222000222202220000000000022220100000001022220010000010022220001000100022200000101000002011111111111110200000101000002220001000100022220010000010022220100000001022220000000000022202222000222202022222202222220", "001111111111100100222202222001120022202220021120010000010021121012212210121110221000122011102220000022201012210000012210102220000022201110221000122011121012212210121120010000010021100222202222001002222202222200011111111111110"]; }
+  _symStart(own) { const p = this._p(), s = String(own && p.tsym || p.sym); return s.indexOf('Griglia') === 0 ? 0 : s.indexOf('Asterisco') === 0 ? 2 : s.indexOf('Cornice') === 0 ? 3 : 1; }
+  _start0() { return this._st || 0; }
+  _rgb(h) { return [1, 3, 5].map((k) => parseInt(h.slice(k, k + 2), 16)); }
+  _mix(a, b, t) { const x = this._rgb(a), y = this._rgb(b); return '#' + x.map((v, i) => Math.round(v + (y[i] - v) * t).toString(16).padStart(2, '0')).join(''); }
+  _con(a, b) { const l = (h) => { const q = this._rgb(h).map((v) => { v /= 255; return v <= 0.03928 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4); }); return 0.2126 * q[0] + 0.7152 * q[1] + 0.0722 * q[2]; }; const x = l(a), y = l(b); return (Math.max(x, y) + 0.05) / (Math.min(x, y) + 0.05); }
+
+  /* ---------- colori ---------- */
+  _col() {
+    const p = this._p(), V = ['#86bd5c', '#c4d8e6', '#f0b3a1', '#e85d2e'], DK = ['#4f8a2c', '#4f7896', '#c0634a', '#c8461a'], s = String(p.scheme);
+    const K = '#111111', Wh = '#ffffff', LT = '#f2f2f0', G = '#1c1c1b', Y = '#767676';
+    const sy = (this._symStart(true) + (p.symCol ? (this._idx || 0) - (this._st || 0) : 0) + 8) % 4;
+    const pi = ['Verde', 'Azzurro', 'Rosa', 'Arancio'].indexOf(p.pal), i = pi < 0 ? [0, 3, 1, 2][sy] : pi;
+    const lt = { ink: K, mu: 'rgba(17,17,17,.72)', rule: 'rgba(17,17,17,.3)' }, dk = { ink: LT, mu: 'rgba(242,242,240,.8)', rule: 'rgba(242,242,240,.3)' };
+    const isD = (h) => h !== Y && this._con(h, Wh) > this._con(h, K), on = (h) => isD(h) ? dk : lt;
+    const card = [{ deep: K, main: V[0], mid: V[1] }, { deep: V[3], main: K, mid: V[2] }, { deep: V[1], main: K, mid: V[3] }, { deep: V[2], main: K, mid: V[0] }];
+    let c, q = -1;
+    if (s.indexOf('Card') === 0) q = s.indexOf('come il') > 0 ? sy : s.indexOf('nero') > 0 ? 0 : s.indexOf('arancio e') > 0 ? 1 : s.indexOf('azzurro') > 0 ? 2 : 3;
+    if (q >= 0) c = Object.assign({}, q ? lt : dk, card[q]);
+    else if (s.indexOf('Palco') === 0) {
+      const t = s.slice(8), x = V[i], x2 = V[(i + 2) % 4];
+      /* [fondo dei simboli, fondo dei testi in alto, disegno] */
+      const m = t.indexOf('Un abb') === 0 ? [[K, V[0], V[0]], [V[3], Wh, K], [V[1], K, K], [V[2], Y, K]][sy] : t.indexOf('Nero sopra, colore') === 0 ? [x, K, K] : t.indexOf('Colore sopra') === 0 ? [Wh, x, x] : t.indexOf('Bianco sopra') === 0 ? [K, Wh, x] : t.indexOf('Tutto') === 0 ? [x, x, K] : t.indexOf('Colori') === 0 ? [x, x2, K] : t.indexOf('Grigio +') === 0 ? [Y, x, x] : t.indexOf('Nero sopra, bianco') === 0 ? [Wh, K, x] : t.indexOf('Grigio scuro') === 0 ? [Wh, G, x] : t.indexOf('Bianco, tinte') === 0 ? [Wh, Wh, DK[i]] : [Wh, Wh, K];
+      let mid = DK[i];
+      if (t.indexOf('Bianco, dis') !== 0) for (let k = 1; k < 5; k++) { mid = V[(i + k) % 4]; if (m.indexOf(mid) < 0) break; }
+      c = Object.assign({ deep: m[0], main: m[2], mid: mid, top: m[1] === m[0] ? null : m[1] }, on(m[0]));
+    }
+    else if (s.indexOf('Progetto · Humans') === 0) c = Object.assign({ deep: '#ffc4e5', main: '#e5007d', mid: Wh }, lt);
+    else if (s.indexOf('Progetto · Kiwi') === 0) c = Object.assign({ deep: V[0], main: '#d3ecb9', mid: V[3] }, lt);
+    else if (s.indexOf('Tono su tono chiaro') === 0) c = Object.assign({ deep: ['#79b04f', '#b3cbdc', '#e9a18d', '#dd5325'][i], main: V[i], mid: this._mix(V[i], Wh, 0.45) }, lt);
+    else if (s.indexOf('Tono su tono scuro') === 0) c = Object.assign({ deep: ['#2f5a18', '#2f5069', '#893925', '#96320a'][i], main: ['#3f7622', '#426c8a', '#b05039', '#bd430f'][i], mid: ['#5a9a37', '#5b8cb0', '#cf6d54', '#e85d2e'][i], word: LT }, dk);
+    else if (s.indexOf('Person') === 0) { const h = (v, d) => /^#[0-9a-f]{6}$/i.test(String(v)) ? String(v).toLowerCase() : d, dp = h(p.cDeep, V[1]), ik = h(p.cInk, K); c = { deep: dp, main: h(p.cMain, K), mid: h(p.cMid, V[3]), ink: ik, word: ik, mu: dp === Wh ? Y : this._mix(ik, dp, 0.28), rule: this._mix(ik, dp, 0.7) }; }
+    else if (s.indexOf('Scuro') === 0) c = { deep: G, ink: LT, mu: '#8e8e8a', rule: 'rgba(242,242,240,.16)', main: '#3d3d3a', mid: '#5c5c58', word: V[i] };
+    else c = { deep: Wh, ink: K, mu: Y, rule: 'rgba(17,17,17,.16)', main: '#dcdcd9', mid: '#c6c6c2', word: V[i] };
+    if (p.white && c.deep !== Wh) c.main = Wh;
+    /* i simboli che passano dietro alla scritta: niente nero su nero */
+    if (this._dots() && this._kind() !== 'row' && !p.black && s.indexOf('Person') !== 0) {
+      if (c.main === K) c.main = c.deep === Wh ? '#dcdcd9' : Wh;
+      if (isD(c.deep) && V.indexOf(c.main) >= 0) c.main = DK[V.indexOf(c.main)];
+      if (isD(c.deep) && V.indexOf(c.mid) >= 0) c.mid = DK[V.indexOf(c.mid)];
+    } else if (!c.word && isD(c.deep)) c.word = c.main;
+    c.surf = this._dots() ? c.main : s.indexOf('Scuro') === 0 ? '#2b2b29' : s.indexOf('Chiaro') === 0 ? '#efefed' : c.mid;
+    const tp = c.top || c.deep, ot = c.top ? on(tp) : c;
+    c.tdeep = tp; c.tink = ot.ink; c.tmu = tp === Wh ? Y : ot.mu; c.light = c.deep === Wh;
+    if (!(p.accent && c.word)) c.word = c.ink;
+    c.dim = this._mix(c.deep, c.ink, this._kind() === 'sym' ? 0.07 : 0.1);
+    return c;
+  }
+
+  /* ---------- forme: ogni composizione e' una lista di numeri, cosi' si trasformano una nell'altra ---------- */
+  _dots() { return String(this._p().shape).indexOf('a punti') > 0; }
+  _kind() { const s = String(this._p().shape); if (s.indexOf('Simbolo') === 0) return 'sym'; if (s.indexOf('Quattro simboli') === 0) return 'row'; return s.indexOf('Disco') === 0 ? 'disc' : s.indexOf('Quattro cerchi') === 0 ? 'circ' : s.indexOf('Mono') === 0 ? 'mono' : 'none'; }
+  _comp(kind, i) {
+    /* x e raggi in frazioni della larghezza, y in frazioni dell'altezza */
+    if (kind === 'disc') return [[0.385, 0.5, 0.415, 0.755, 0.245], [0.615, 0.5, 0.415, 0, 0.245], [0.5, 1.04, 0.5, 0.5, 0], [1, 0, 0.6, 0, 0.3]][i];
+    if (kind === 'circ') return [
+      /* arco come nelle card · grande, tagliato in basso a sinistra · arco rovesciato · in fila, si toccano */
+      [0.125, 0.70, 0.112, 0.372, 0.34, 0.112, 0.628, 0.34, 0.112, 0.875, 0.70, 0.112, 0, 1, 0, 0],
+      [0.10, 1.00, 0.20, 0.46, 0.62, 0.20, 0.86, 0.36, 0.20, 1.22, 0.62, 0.20, 0, 0, 1, 0],
+      [0.125, 0.30, 0.112, 0.372, 0.66, 0.112, 0.628, 0.66, 0.112, 0.875, 0.30, 0.112, 0, 0, 0, 1],
+      [0.125, 0.5, 0.125, 0.375, 0.5, 0.125, 0.625, 0.5, 0.125, 0.875, 0.5, 0.125, 1, 0, 0, 0]][i];
+    /* monogramma: x, y, larghezza di una M (frazione della larghezza), tratto */
+    if (kind === 'mono') return [[-0.06, 0.02, 0.62, 18], [-1.42, -0.25, 0.60, 22], [0.012, 0.22, 0.249, 24], [-0.36, -0.55, 1.5, 12]][i];
+    return [];
+  }
+  _start() { return this._cl((parseInt(this._p().comp, 10) || 1) - 1, 0, 3); }
+
+  _paint() {
+    const L = this._L, k = this._k;
+    if (L && k) for (let i = 0; i < L.ls.length; i++) {
+      if (L.text) { const t = this._tx && this._tx[i]; if (t) t.style.fontWeight = String(Math.round(this._cl(k[i], 100, 900))); }
+      else { const e = this._pa && this._pa[i]; if (e) e.setAttribute('d', this._d(L.ls[i].ch, k[i])); }
+    }
+    this._paintBg();
+  }
+
+  _disp() { const s = String(this._p().disp); return s.indexOf('A sinistra') === 0 ? 1 : s.indexOf('due per due') > 0 ? 4 : s.indexOf('piccoli') > 0 ? 3 : s.indexOf('A destra') === 0 ? 2 : 0; }
+  _colX() { const f = this._ft.getBoundingClientRect(), c = this._tp.querySelector('nav').getBoundingClientRect(); return (c.left - f.left) * this._W / (f.width || 1); }
+  _zone() { const f = this._ft.getBoundingClientRect(), z = this._zn.getBoundingClientRect(), k = this._W / (f.width || 1); return { y: (z.top - f.top) * k, h: z.height * k }; }
+  /* tutto in un viewport: decide quanto e' grande la scritta */
+  _fit() {
+    const L = this._L, sv = this._wd && this._wd.firstElementChild, W = this._W, p = this._p(); if (!L || !sv || !W) return;
+    const max = (Number(p.wmax) || 100) / 100, nat = (W - 32) * L.h / L.w * max; let w = nat;
+    if (W >= 720) {
+      const vh = Math.max(480, window.innerHeight || 800), av = vh - this._tp.offsetHeight - this._brw.offsetHeight - 16 - (parseFloat(this._ft.style.paddingTop) || 0) - 6;
+      const o = this._disp(), hw = W - 16 - this._colX(), need = this._kind() !== 'row' ? 150 : o === 0 ? 15 * (W - 32) / 66 + 8 : o === 4 ? Math.min(hw, 440) + 24 : 15 * hw / 66 + 30, m = String(p.give);
+      if (m.indexOf('La scritta') === 0) w = Math.min(nat, av - need);
+      else if (m.indexOf('I simboli') === 0) w = Math.min(nat, av - 110);
+      else if (nat + need > av) w = nat * av / (nat + need);
+      w = Math.max(60, w);
+    }
+    sv.style.width = (w / nat * max * 100).toFixed(2) + '%';
+  }
+  /* quante volte dividere il passo dei simboli per avere puntini piccoli */
+  _split(g, q) {
+    const s = String(this._p().symDot), m = s.indexOf('Grandi') === 0 ? 1 : Math.max(1, Math.ceil(q / 11 - 0.02)), fit = s.indexOf('Piccoli') !== 0;
+    g.S = fit ? m : 1; g.step = 17 * m; g.p = q / m; g.at = g.at.map((k) => k * m); return g.S / m;
+  }
+  _grid() {
+    const p = this._p(), W = this._W, H = this._H, kd = this._ck, g = {};
+    if (kd === 'sym') {
+      const S = Math.max(240, (Number(p.symSize) || 70) / 100 * Math.max(W, 700)); g.p = S / 15; g.S = 1; if (String(p.symDot).indexOf('Fitti') === 0) g.S = Math.max(1, Math.ceil(g.p / 11 - 0.02));
+      const at = String(p.symPos); g.x = at.indexOf('Al centro') === 0 ? (W - S) / 2 : at.indexOf('A sinistra') === 0 ? -g.p : W - S + g.p; g.y = S > H ? (H - S) / 2 : 16;
+      if (S > H) g.y = -g.p * 0.5;
+      g.p /= g.S;
+    } else if (kd === 'row') {
+      const z = this._zone(), o = this._disp();
+      if (W < 720) {
+        const m = String(p.mSym), one = m.indexOf('Uno') === 0, row = m.indexOf('Quattro') === 0, nc = one ? 15 : row ? 66 : 32, nr = one || row ? 15 : 32, v = this._airy() ? '' : String(p.posy);
+        g.p = Math.min((W - 32) / nc, Math.max(60, z.h - 32) / nr); g.x = 16; g.two = !one && !row; g.one = one; g.at = one ? [0] : row ? [0, 17, 34, 51] : [0, 17];
+        const q0 = g.p, f = this._split(g, q0), bh = nr > 15 ? 17 * q0 + 15 * q0 * f : 15 * q0 * f;
+        g.y = v.indexOf('Subito') === 0 ? z.y + 8 : v.indexOf('Al centro') === 0 ? z.y + (z.h - bh) / 2 : z.y + z.h - bh - 16;
+      }
+      else {
+        const rt = o > 1, x0 = rt ? this._colX() : 16, w = W - 16 - x0, sq = o === 4, cells = sq ? 32 : 66;
+        let q = Math.min(w / cells, Math.max(60, z.h - 24) / (sq ? 32 : 15)) * (o === 1 ? 0.5 : o === 3 ? 0.65 : 1);
+        if (o === 0) { const n = Math.max(60, Math.ceil(w / q - 0.01)); q = w / n; g.at = [0, 1, 2, 3].map((k) => Math.round(k * (n - 15) / 3)); }
+        else g.at = sq ? [0, 17] : [0, 17, 34, 51];
+        const f = this._split(g, q), bh = sq ? 17 * q + 15 * q * f : 15 * q * f, v = String(p.posy);
+        g.x = x0; g.two = sq; g.y = v.indexOf('Subito') === 0 ? z.y + 8 : v.indexOf('Al centro') === 0 ? z.y + (z.h - bh) / 2 : z.y + z.h - bh - 16;
+      }
+    } else { g.p = Number(p.cell) || 22; g.p = (W - 32) / Math.max(6, Math.round((W - 32) / g.p)); g.x = 16; g.y = 16; }
+    g.c0 = Math.floor(-g.x / g.p) - 1; g.r0 = Math.floor(-g.y / g.p) - 1;
+    g.cols = Math.ceil(W / g.p) + 3; g.rows = Math.ceil(H / g.p) + 3;
+    return g;
+  }
+  /* quali punti sono accesi per la composizione i */
+  _cells(i) {
+    const G = this._G, n = G.cols * G.rows, out = new Uint8Array(n), IC = this._IC(), kd = this._ck, W = this._W, H = this._H, si = this._si = new Uint8Array(n);
+    let test = null;
+    if (kd === 'disc') { const s = this._comp('disc', i), R = s[2] * Math.min(W, H * 1.6); test = (x, y) => (x > s[3] * W && x < (s[3] + s[4]) * W) ? 1 : Math.hypot(x - s[0] * W, y - s[1] * H) < R ? 2 : 0; }
+    else if (kd === 'circ') { const s = this._comp('circ', i), u = Math.max(W, H * 0.9); test = (x, y) => { for (let q = 3; q >= 0; q--) if (Math.hypot(x - s[q * 3] * W, y - s[q * 3 + 1] * H) < s[q * 3 + 2] * u) return s[12 + q] ? 1 : 2; return 0; }; }
+    else if (kd === 'mono') {
+      const s = this._comp('mono', i), u = s[2] * W / 100, wt = 100 + (s[3] - 4) * 50, cx = (this._mc = this._mc || document.createElement('canvas')).getContext('2d');
+      const mk = (ch, dx) => { const P = new Path2D(); this._polys(ch, wt).forEach((pl) => { pl.forEach((v, j) => { const X = s[0] * W + (v[0] + dx) * u, Y = s[1] * H + v[1] * u; if (j) P.lineTo(X, Y); else P.moveTo(X, Y); }); P.closePath(); }); return P; };
+      const A = mk('M', 0), B = mk('M', 292), D = mk('\u2014', 116);
+      test = (x, y) => cx.isPointInPath(A, x, y) || cx.isPointInPath(B, x, y) ? 2 : cx.isPointInPath(D, x, y) ? 1 : 0;
+    }
+    for (let r = 0; r < G.rows; r++) for (let c = 0; c < G.cols; c++) {
+      const cc = c + G.c0, rr = r + G.r0; let v = 0;
+      if (kd === 'sym') { const x = Math.floor(cc / G.S), y = Math.floor(rr / G.S); if (x >= 0 && x < 15 && y >= 0 && y < 15) v = +IC[(this._symStart() + i - this._st + 8) % 4][y * 15 + x]; }
+      else if (kd === 'row') {
+        const row = G.two ? Math.floor(rr / G.step) : 0, ly = Math.floor((rr - row * G.step) / G.S);
+        if (row >= 0 && row < (G.two ? 2 : 1) && ly >= 0 && ly < 15) for (let q = 0; q < G.at.length; q++) { const lx = Math.floor((cc - G.at[q]) / G.S); if (lx >= 0 && lx < 15) { si[r * G.cols + c] = q + row * 2; v = +IC[(q + row * 2 + (G.one ? this._symStart() : 0) + i - this._st + 8) % 4][ly * 15 + lx]; break; } }
+      } else if (test) v = test(G.x + (cc + 0.5) * G.p, G.y + (rr + 0.5) * G.p);
+      out[r * G.cols + c] = v;
+    }
+    return out;
+  }
+  _regrid() {
+    this._fit();
+    if (!this._W || !this._dots()) { this._G = null; return; }
+    this._G = this._grid();
+    const n = this._G.cols * this._G.rows;
+    this._v = this._cells(this._idx || 0); this._vn = null; this._hv = new Float32Array(n);
+    this._mask();
+  }
+  /* i punti sotto i testi restano spenti, cosi' si legge sempre */
+  _mask() {
+    const G = this._G, p = this._p(); if (!G) return;
+    const m = new Uint8Array(G.cols * G.rows), f = this._ft.getBoundingClientRect(), z = this._W / (f.width || 1), c = this._col(), rs = [];
+    if (p.safe !== false) this._ft.querySelectorAll('p:not(.k-sr),h3,a,button').forEach((el) => { const rg = document.createRange(); rg.selectNodeContents(el); Array.prototype.forEach.call(rg.getClientRects(), (b) => { if (b.width > 1) rs.push(b); }); });
+    const wr = [this._wd.getBoundingClientRect()], fill = (rects, m) => {
+    const pad = G.p * 0.34 + 3;
+    rects.forEach((b) => {
+      const x0 = (b.left - f.left) * z - pad, x1 = (b.right - f.left) * z + pad, y0 = (b.top - f.top) * z - pad, y1 = (b.bottom - f.top) * z + pad;
+      for (let r = 0; r < G.rows; r++) { const y = G.y + (r + G.r0 + 0.5) * G.p; if (y < y0 || y > y1) continue; for (let q = 0; q < G.cols; q++) { const x = G.x + (q + G.c0 + 0.5) * G.p; if (x >= x0 && x <= x1) m[r * G.cols + q] = 1; } }
+    });
+    return m; };
+    this._mt = fill(rs, m); this._mw = fill(wr, new Uint8Array(m.length));
+    const clash = Math.min(this._con(c.word, c.main), this._con(c.word, c.mid)) < 1.9;
+    this._mk = this._mt.map((v, i) => v || (clash && this._mw[i]) ? 1 : 0);
+  }
+  _swap(i) {
+    this._idx = i;
+    if (!this._G) return;
+    this._vn = this._cells(i); this._vt = performance.now();
+    if (!this._vr || this._vr.length !== this._vn.length) this._vr = Float32Array.from(this._vn, () => Math.random());
+    if (this._reduced()) { this._v = this._vn; this._vn = null; }
+    if (this._p().symCol) this.forceUpdate();
+    this._dotLoop();
+  }
+  _dotLoop() {
+    if (this._dr || this._dead) return;
+    const step = (now) => {
+      this._dr = 0; if (this._dead) return;
+      const G = this._G, hov = this._p().curOn !== false; let busy = false;
+      if (G) {
+        if (this._levels()) busy = true;
+        if (this._vn) {
+          const a = (now - this._vt) / 700; let left = false;
+          for (let i = 0; i < this._v.length; i++) if (this._v[i] !== this._vn[i]) { if (this._vr[i] < a) this._v[i] = this._vn[i]; else left = true; }
+          if (!left) this._vn = null; else busy = true;
+        }
+        const R = Number(p0().reach) || 110, h = this._hv, P = hov && !this._small() ? this._P() : null;
+        for (let r = 0; r < G.rows; r++) for (let q = 0; q < G.cols; q++) {
+          const i = r * G.cols + q; let on = 0;
+          if (P) { const dx = G.x + (q + G.c0 + 0.5) * G.p - P[0], dy = G.y + (r + G.r0 + 0.5) * G.p - P[1]; on = dx * dx + dy * dy < Math.max(R, G.p * 0.9) ** 2 ? 1 : 0; }
+          if (h[i] === on) continue;
+          h[i] += (on - h[i]) * (on ? 0.2 : 0.05); if (Math.abs(on - h[i]) < 0.02) h[i] = on; busy = true;
+        }
+        if (this._small()) { if (this._fineStep(hov ? this._P() : null)) busy = true; }
+        this._paintBg();
+      }
+      if (this._over()) busy = true;
+      if (busy) this._dr = requestAnimationFrame(step);
+    };
+    const p0 = () => this._p();
+    this._dr = requestAnimationFrame(step);
+  }
+  /* ---------- cursore ---------- */
+  _phone() { return this._W < 720 || !!(this._hn && this._hn.matches); }
+  _P() { return this._pt || this._gp || null; }
+  /* passo dei puntini accesi dal cursore: come i simboli, oppure piu' fitto */
+  _fine(word) {
+    const G = this._G, m = String(this._p().dotSz), base = G ? G.p : 12;
+    if (m.indexOf('Tutti come') === 0) return base;
+    const sv = this._wd && this._wd.firstElementChild, tg = Math.min(12, sv ? sv.clientHeight / 14 || 12 : 12);
+    return base / Math.max(1, Math.round(base / Math.max(3.5, tg)));
+  }
+  _small() { return this._G && String(this._p().dotSz).indexOf('Tutti piccoli') === 0; }
+  /* sfondo a punti fitti sotto il cursore */
+  _fineStep(P) {
+    const G = this._G, u = this._fine(), n = Math.round(G.p / u), cols = G.cols * n, rows = G.rows * n, R = Math.max(12, Number(this._p().reach) || 110);
+    if (!this._fh || this._fh.length !== cols * rows) this._fh = new Float32Array(cols * rows);
+    const h = this._fh, x0 = G.x + G.c0 * G.p, y0 = G.y + G.r0 * G.p; let busy = false;
+    for (let r = 0; r < rows; r++) for (let q = 0; q < cols; q++) {
+      const i = r * cols + q; let on = 0;
+      if (P) { const dx = x0 + (q + 0.5) * u - P[0], dy = y0 + (r + 0.5) * u - P[1]; on = dx * dx + dy * dy < R * R ? 1 : 0; }
+      if (h[i] === on) continue; h[i] += (on - h[i]) * (on ? 0.25 : 0.05); if (Math.abs(on - h[i]) < 0.02) h[i] = on; busy = true;
+    }
+    return busy;
+  }
+  _finePaint(g, c, inSym, back) {
+    const G = this._G, h = this._fh; if (!h) return;
+    const u = this._fine(), n = Math.round(G.p / u), cols = G.cols * n; if (h.length !== cols * G.rows * n) return;
+    const x0 = G.x + G.c0 * G.p, y0 = G.y + G.r0 * G.p, mix = String(this._p().curCol).indexOf('Colori misti') === 0;
+    for (let i = 0; i < h.length; i++) {
+      if (h[i] <= 0) continue;
+      const q = i % cols, r = (i - q) / cols, k = Math.floor(r / n) * G.cols + Math.floor(q / n), v = this._mk[k] ? 0 : this._v[k];
+      if (this._mt[k] || (inSym ? v === 0 : v > 0) || (!back && this._mw[k])) continue;
+      g.globalAlpha = h[i]; g.fillStyle = this._cur1(c, mix ? i : 0, !!this._mw[k]); g.beginPath(); g.arc(x0 + (q + 0.5) * u, y0 + (r + 0.5) * u, u * 0.36, 0, 7); g.fill();
+    }
+    g.globalAlpha = 1;
+  }
+  /* ---------- telefono: un simbolo alla volta si colora, la scritta prende peso scorrendo ---------- */
+  _airy() { return String(this._p().mLay).indexOf('Arioso') === 0; }
+  _colMode() { const m = String(this._p().mCol); return !this._phone() || this._ck !== 'row' || m === 'Mai' ? '' : m.indexOf('Tutti') === 0 ? 'both' : m.indexOf('Scorrendo') === 0 ? 'scroll' : 'auto'; }
+  _light(k) {
+    if (this._lit === k) return; this._lit = k;
+    if (this._G && this._G.one && k >= 0) { this._sT = [1, 1, 1, 1]; const i = (this._st + k) % 4; if (i !== this._idx) this._swap(i); }
+    else this._sT = [0, 1, 2, 3].map((q) => q === k ? 1 : 0);
+    this._dotLoop();
+  }
+  _turnLoop() {
+    const m = this._colMode(), key = m + '|' + this._p().mEvery; if (key === this._ck2) return; this._ck2 = key; clearInterval(this._ci2);
+    if (!m) { this._light(-1); return; }
+    if (m === 'scroll') { this._lit = undefined; this._byScroll(); return; }
+    if (this._lit === undefined || this._lit < 0) this._light(m === 'auto' ? 0 : -1);
+    this._ci2 = setInterval(() => { if (this._vis && !document.hidden && !this._reduced() && (m === 'auto' || this._s >= 0.98)) this._light(((this._lit === undefined ? -1 : this._lit) + 1) % 4); }, Math.max(1, Number(this._p().mEvery) || 2.5) * 1000);
+  }
+  _byScroll() { const m = this._colMode(), s = this._s; if ((m === 'scroll' || m === 'both') && (m === 'scroll' || s < 0.98)) this._light(s < 0.3 ? -1 : Math.min(3, Math.floor((s - 0.3) / 0.65 * 4))); }
+  _levels() {
+    const a = this._sl = this._sl || [0, 0, 0, 0], b = this._sT || [0, 0, 0, 0]; let busy = false;
+    for (let q = 0; q < 4; q++) if (a[q] !== b[q]) { a[q] = this._reduced() ? b[q] : a[q] < b[q] ? Math.min(b[q], a[q] + 0.03) : Math.max(b[q], a[q] - 0.03); busy = true; }
+    return busy;
+  }
+  _grow() {
+    const L = this._L; if (!L || !this._kT) return;
+    const p = this._p(), t = this._cl(((this._s === undefined ? 1 : this._s) - 0.35) / 0.6, 0, 1), n = L.ls.length, end = Number(p.mBold) || L.rest, wv = String(p.mWave).indexOf('Una') === 0;
+    this._kT = L.ls.map((l, i) => L.rest + (end - L.rest) * (wv ? this._cl(t * (n + 3) / 4 - i / 4, 0, 1) : t)); this._kick();
+  }
+  /* il colore si muove da solo (versione di prima) */
+  _ghost(x, y) {
+    this._gp = [x, y]; const w = this._wd.getBoundingClientRect(), f = this._ft.getBoundingClientRect(), z = f.width / this._W;
+    const cy = f.top + y * z; this._lens(cy > w.top - 20 && cy < w.bottom + 10 ? { clientX: f.left + x * z } : null); this._dotLoop();
+  }
+  _ghostOff() { if (!this._gp) return; this._gp = null; this._lens(null); this._dotLoop(); }
+  _wander() {
+    const p = this._p(); if (this._dead || !this._phone() || p.curOn === false || p.mAuto === false || this._reduced() || !this._vis || this._s < 0.9 || this._pt || this._gp || document.hidden) return;
+    const t0 = performance.now(), D = 4200, W = this._W, w = this._wd.getBoundingClientRect(), f = this._ft.getBoundingClientRect(), yw = (w.top + w.height * 0.6 - f.top) * W / f.width, up = this._H * (0.3 + Math.random() * 0.25), dir = Math.random() < 0.5 ? 1 : -1, my = this._gid = (this._gid || 0) + 1;
+    const st = (t) => {
+      if (this._dead || this._gid !== my || this._pt) return; const k = (t - t0) / D; if (k >= 1) { this._ghostOff(); return; }
+      const e = (1 - Math.cos(k * Math.PI)) / 2, x = dir > 0 ? e : 1 - e; this._ghost(16 + x * (W - 32), up + (yw - up) * Math.min(1, Math.sin(k * Math.PI) * 1.25)); requestAnimationFrame(st);
+    };
+    requestAnimationFrame(st);
+  }
+  _swipe(s, was) {
+    const p = this._p(); if (!this._phone() || p.curOn === false || p.mScroll === false || this._reduced() || this._pt || was === undefined || s === was || s < 0.3) return;
+    this._gid = (this._gid || 0) + 1; const w = this._wd.getBoundingClientRect(), f = this._ft.getBoundingClientRect(), W = this._W;
+    this._ghost(16 + this._cl((s - 0.35) / 0.6, 0, 1) * (W - 32), (w.top + w.height * 0.6 - f.top) * W / f.width);
+    clearTimeout(this._gt); this._gt = setTimeout(() => { if (!this._dead) this._ghostOff(); }, 350);
+  }
+  _pick(list, c, txt) { for (let k = 0; k < list.length; k++) if (this._con(list[k], c.deep) > 1.18 && (!txt || this._con(list[k], c.word) > 1.5)) return list[k]; return list[0]; }
+  /* colore del cursore per il punto n; txt = deve staccare anche dalla scritta */
+  _cur1(c, n, txt) {
+    const V = ['#86bd5c', '#c4d8e6', '#f0b3a1', '#e85d2e'], m = String(this._p().curCol);
+    if (m.indexOf('Dal tema') === 0) return this._pick([c.mid, c.main, this._mix(c.deep, c.ink, 0.35)], c, txt);
+    const ok = V.filter((v) => this._con(v, c.deep) > 1.12 || v !== c.deep).filter((v) => v !== c.deep);
+    return m.indexOf('Colori misti') === 0 ? ok[Math.floor(Math.abs(Math.sin(n * 12.9898 + 4.1) * 43758.5453)) % ok.length] : ok[(this._cn || 0) % ok.length];
+  }
+  _mixc(c, n) { const V = ['#86bd5c', '#c4d8e6', '#f0b3a1', '#e85d2e'].filter((v) => v !== c.deep); return V[Math.floor(Math.abs(Math.sin(n * 12.9898 + 4.1) * 43758.5453)) % V.length]; }
+  _mono() { const p = this._p(), m = String(p.curMono); return p.curOn === false ? '' : m.indexOf('Si colorano') === 0 ? 'tint' : m.indexOf('Le lettere') === 0 ? 'dots' : m.indexOf('Si accendono') === 0 ? 'back' : ''; }
+  /* disegna la scritta (peso attuale) su un canvas, in coordinate del footer */
+  _word(g, col) {
+    const L = this._L, f = this._ft.getBoundingClientRect(), b = this._wd.firstElementChild.getBoundingClientRect(), z = this._W / (f.width || 1), k = b.width * z / L.w;
+    g.save(); g.translate((b.left - f.left) * z, (b.top - f.top) * z); g.scale(k, k); g.fillStyle = col; g.textAlign = 'center';
+    L.ls.forEach((l, i) => {
+      if (L.text) { g.font = Math.round(this._cl(this._k[i], 100, 900)) + ' 100px "Aspekta", system-ui, sans-serif'; g.fillText(l.ch, l.c, L.base); }
+      else { g.save(); g.translate(l.c, L.base); g.fill(new Path2D(this._d(l.ch, this._k[i]))); g.restore(); }
+    });
+    g.restore();
+  }
+  _over() {
+    const cv = this._ov, W = this._W, H = this._H; if (!cv || !W || !this._L) return false;
+    const md = this._mono(), R = Math.max(20, Number(this._p().reach) || 110), P = this._P(), snap = this._reduced(), D = this._dpr;
+    if (cv.width !== this._bg.width || cv.height !== this._bg.height) { cv.width = this._bg.width; cv.height = this._bg.height; this._od = false; }
+    const g = cv.getContext('2d'), clr = () => { if (this._od) { g.setTransform(1, 0, 0, 1, 0, 0); g.clearRect(0, 0, cv.width, cv.height); this._od = false; } };
+    if (md !== 'tint' && md !== 'dots') { clr(); return false; }
+    const c = this._col(), f = this._ft.getBoundingClientRect(), b = this._wd.getBoundingClientRect(), z = W / (f.width || 1), top = (b.top - f.top) * z - 4, bot = (b.bottom - f.top) * z + 4;
+    const G = this._G, u = this._fine(true), x0 = (G ? G.x : 16) % u - u, gy = G ? G.y : 16, y0 = gy + Math.floor((top - gy) / u) * u, cols = Math.ceil(W / u) + 2, rows = Math.ceil((bot - y0) / u) + 1, n = cols * rows;
+    if (!this._ow || this._ow.length !== n) this._ow = new Float32Array(n);
+    const h = this._ow; let busy = false, any = false;
+    for (let r = 0; r < rows; r++) for (let q = 0; q < cols; q++) {
+      const i = r * cols + q; let on = 0;
+      if (P) { const dx = x0 + (q + 0.5) * u - P[0], dy = y0 + (r + 0.5) * u - P[1]; on = dx * dx + dy * dy < R * R ? 1 : 0; }
+      if (h[i] !== on) { h[i] += (on - h[i]) * (snap ? 1 : on ? 0.3 : 0.06); if (Math.abs(on - h[i]) < 0.03) h[i] = on; busy = true; }
+      if (h[i] > 0) any = true;
+    }
+    clr(); if (!any) return busy;
+    this._od = true;
+    if (md === 'tint') {
+      g.setTransform(D, 0, 0, D, 0, 0); g.globalCompositeOperation = 'source-over';
+      const mix = String(this._p().curCol).indexOf('Colori misti') === 0;
+      for (let r = 0; r < rows; r++) for (let q = 0; q < cols; q++) { const i = r * cols + q; if (h[i] <= 0) continue; g.globalAlpha = h[i]; g.fillStyle = this._cur1(c, mix ? i : 0, true); g.fillRect(x0 + q * u - 0.3, y0 + r * u - 0.3, u + 0.6, u + 0.6); }
+      g.globalAlpha = 1;
+      const t = this._tc = this._tc || document.createElement('canvas'); if (t.width !== cv.width || t.height !== cv.height) { t.width = cv.width; t.height = cv.height; }
+      const o = t.getContext('2d'); o.setTransform(1, 0, 0, 1, 0, 0); o.clearRect(0, 0, t.width, t.height); o.setTransform(D, 0, 0, D, 0, 0); this._word(o, '#000');
+      g.globalCompositeOperation = 'destination-in'; g.setTransform(1, 0, 0, 1, 0, 0); g.drawImage(t, 0, 0); g.globalCompositeOperation = 'source-over';
+      return busy;
+    }
+    /* lettere -> punti: copertura di ogni cella, letta da una copia piccola della scritta */
+    const m = this._sc3 = this._sc3 || document.createElement('canvas'), S = 3; m.width = cols * S; m.height = rows * S;
+    const o = m.getContext('2d', { willReadFrequently: true }); o.setTransform(S / u, 0, 0, S / u, -x0 * S / u, -y0 * S / u); this._word(o, '#000');
+    const im = o.getImageData(0, 0, m.width, m.height).data;
+    g.setTransform(D, 0, 0, D, 0, 0); g.save(); g.beginPath();
+    for (let r = 0; r < rows; r++) for (let q = 0; q < cols; q++) if (h[r * cols + q] > 0.5) g.rect(x0 + q * u - 0.3, y0 + r * u - 0.3, u + 0.6, u + 0.6);
+    g.clip(); g.setTransform(1, 0, 0, 1, 0, 0); g.drawImage(this._bg, 0, 0); g.setTransform(D, 0, 0, D, 0, 0);
+    const th = String(this._p().curCol).indexOf('Dal tema') === 0;
+    for (let r = 0; r < rows; r++) for (let q = 0; q < cols; q++) {
+      const i = r * cols + q; if (h[i] <= 0.5) continue;
+      let a = 0; for (let y = 0; y < S; y++) for (let x = 0; x < S; x++) a += im[((r * S + y) * m.width + q * S + x) * 4 + 3];
+      if (a / (S * S * 255) < (G && u >= G.p * 0.99 && u > 9 ? 0.3 : 0.42)) continue;
+      g.fillStyle = th ? c.word : this._cur1(c, i, false); g.beginPath(); g.arc(x0 + (q + 0.5) * u, y0 + (r + 0.5) * u, u * 0.36, 0, 7); g.fill();
+    }
+    g.restore(); return busy;
+  }
+  _auto() {
+    const p = this._p(), on = this._dots() && p.auto !== false, key = on + '|' + p.every;
+    if (key === this._ak) return; this._ak = key; clearInterval(this._ai);
+    if (on) this._ai = setInterval(() => { if (this._vis && !this._reduced() && !document.hidden) this._swap(((this._idx || 0) + 1) % 4); }, Math.max(1, Number(p.every) || 3) * 1000);
+  }
+  _paintDots(g, c) {
+    const G = this._G, p = this._p(), rad = G.p * 0.36, P = [new Path2D(), new Path2D(), new Path2D()], glow = [], dim = p.dim !== false, back = this._mono() === 'back';
+    const lv = this._colMode() ? this._sl : null, MX = {};
+    if (lv && (!this._rc || this._rc.length !== G.cols * G.rows)) this._rc = Float32Array.from({ length: G.cols * G.rows }, () => Math.random());
+    const inSym = !dim && String(p.curBg).indexOf('Solo') === 0;
+    for (let r = 0; r < G.rows; r++) for (let q = 0; q < G.cols; q++) {
+      const i = r * G.cols + q, x = G.x + (q + G.c0 + 0.5) * G.p, y = G.y + (r + G.r0 + 0.5) * G.p, v = this._mk[i] ? 0 : this._v[i];
+      if (v && lv && this._rc[i] < lv[this._si[i]]) { const col = this._mixc(c, i); const Q = MX[col] = MX[col] || new Path2D(); Q.moveTo(x + rad, y); Q.arc(x, y, rad, 0, 7); continue; }
+      P[v].moveTo(x + rad, y); P[v].arc(x, y, rad, 0, 7);
+      if (this._hv[i] > 0 && !this._mt[i] && (inSym ? v > 0 : v === 0) && (back || !this._mw[i])) glow.push(x, y, this._hv[i], i);
+    }
+    if (dim) { g.fillStyle = c.dim; g.fill(P[0]); }
+    g.fillStyle = c.mid; g.fill(P[1]); g.fillStyle = c.main; g.fill(P[2]);
+    Object.keys(MX).forEach((k) => { g.fillStyle = k; g.fill(MX[k]); });
+    const mix = String(p.curCol).indexOf('Colori misti') === 0, c0 = this._cur1(c, 0, false), c1 = this._cur1(c, 0, true);
+    for (let k = 0; k < glow.length; k += 4) { const i = glow[k + 3]; g.fillStyle = mix ? this._cur1(c, i, false) : this._mw[i] ? c1 : c0; g.globalAlpha = glow[k + 2]; g.beginPath(); g.arc(glow[k], glow[k + 1], rad, 0, 7); g.fill(); }
+    g.globalAlpha = 1; if (this._small()) this._finePaint(g, c, inSym, back);
+  }
+
+  _paintBg() {
+    const cv = this._bg; if (!cv || !this._W) return;
+    const g = cv.getContext('2d'), W = this._W, H = this._H, c = this._col(), s = this._cur || [], kd = this._ck, p = this._p();
+    const lx = this._ln[0] * (Number(p.lean) || 0) * W, ly = this._ln[1] * (Number(p.lean) || 0) * W;
+    g.setTransform(this._dpr, 0, 0, this._dpr, 0, 0);
+    g.globalAlpha = 1; g.globalCompositeOperation = 'source-over';
+    g.fillStyle = c.deep; g.fillRect(0, 0, W, H);
+    g.fillStyle = c.surf; g.strokeStyle = c.surf;
+    if (this._G) this._paintDots(g, c);
+    else if (kd === 'disc') {
+      g.beginPath(); g.arc(s[0] * W + lx, s[1] * H + ly, Math.max(0, s[2] * Math.min(W, H * 1.6)), 0, 7); g.fill();
+      g.fillRect(s[3] * W, 0, Math.max(0, s[4] * W), H);
+    } else if (kd === 'circ') {
+      const all = String(p.circ).indexOf('Tutti') === 0;
+      g.lineWidth = 2;
+      for (let i = 0; i < 4; i++) {
+        const dp = 0.55 + i * 0.3;
+        g.beginPath(); g.arc(s[i * 3] * W + lx * dp, s[i * 3 + 1] * H + ly * dp, Math.max(0, s[i * 3 + 2] * Math.max(W, H * 0.9) - 1), 0, 7);
+        g.globalAlpha = 1; g.stroke();
+        g.globalAlpha = all ? 1 : this._cl(s[12 + i], 0, 1); g.fill();
+      }
+      g.globalAlpha = 1;
+    } else if (kd === 'mono') {
+      const u = s[2] * W / 100, wt = 100 + (s[3] - 4) * 50;
+      g.beginPath();
+      [['M', 0], ['—', 116], ['M', 292]].forEach((q) => this._polys(q[0], wt).forEach((pl) => {
+        pl.forEach((v, j) => { const X = s[0] * W + lx + (v[0] + q[1]) * u, Y = s[1] * H + ly + v[1] * u; if (j) g.lineTo(X, Y); else g.moveTo(X, Y); });
+        g.closePath();
+      }));
+      g.fill();
+    }
+    if (c.top) { g.fillStyle = c.top; g.fillRect(0, 0, W, this._zone().y); }
+    this._veil(g, W, H);
+    const gr = this._cl(Number(p.grain) || 0, 0, 1) * (this._plain ? 0 : 1);
+    if (gr > 0) {
+      if (!this._tile) {
+        const t = document.createElement('canvas'); t.width = t.height = 256;
+        const tc = t.getContext('2d'), id = tc.createImageData(256, 256);
+        for (let q = 0; q < id.data.length; q += 4) { id.data[q] = id.data[q + 1] = id.data[q + 2] = Math.random() * 255; id.data[q + 3] = Math.random() < 0.5 ? 0 : 255; }
+        tc.putImageData(id, 0, 0); this._tile = t;
+      }
+      const pt = g.createPattern(this._tile, 'repeat');
+      if (pt) { g.globalAlpha = gr * (c.light ? 0.05 : 0.14); g.globalCompositeOperation = c.light ? 'multiply' : 'overlay'; g.fillStyle = pt; g.fillRect(0, 0, W, H); }
+      g.globalAlpha = 1; g.globalCompositeOperation = 'source-over';
+    }
+  }
+
+  /* ---------- passaggio dalla pagina (solo quando il footer e' dentro una pagina) ---------- */
+  _pass() { const p = this._p(), s = String(p.pass); return !this._inPage() ? '' : s.indexOf('Il bianco') === 0 ? 'melt' : s.indexOf('Nasce') === 0 ? 'born' : s.indexOf('La pagina') === 0 ? 'page' : ''; }
+  _still() { return String(this._p().stay).indexOf('Fermo') === 0; }
+  _veil(g, W, H) {
+    const m = this._pass(); this._plain = false;
+    if (m !== 'melt' && m !== 'born') return;
+    const G = this._G, n = G ? Math.max(1, Math.round(G.p / 24)) : 1, u = G ? G.p / n : 24;
+    const x0 = (G ? G.x : 16) % u - u, y0 = (G ? G.y : 16) % u - u, cols = Math.ceil(W / u) + 3, rows = Math.ceil(H / u) + 3;
+    if (m === 'born') {
+      const a = this._bn || 0; if (a >= 1) return;
+      if (!this._rnd || this._rnd.length < cols * rows) this._rnd = Float32Array.from({ length: cols * rows }, () => Math.random());
+      const P = new Path2D(); g.fillStyle = '#ffffff';
+      for (let r = 0; r < rows; r++) for (let k = 0; k < cols; k++) {
+        if (this._rnd[r * cols + k] < a) continue;
+        const x = x0 + k * u, y = y0 + r * u; g.fillRect(x - 0.5, y - 0.5, u + 1, u + 1);
+        P.moveTo(x + u * 0.86, y + u / 2); P.arc(x + u / 2, y + u / 2, u * 0.36, 0, 7);
+      }
+      if (this._p().dim !== false) { g.fillStyle = '#f1f1ef'; g.fill(P); } this._plain = a <= 0; return;
+    }
+    const s = this._s; if (s >= 1) return;
+    const v = this._vc = this._vc || document.createElement('canvas');
+    if (v.width !== this._bg.width || v.height !== this._bg.height) { v.width = this._bg.width; v.height = this._bg.height; }
+    const o = v.getContext('2d'), b = this._still() ? (1 - s) * H : 0, up = Math.max(0, (s - 0.5) / 0.45) * 1.15;
+    o.setTransform(this._dpr, 0, 0, this._dpr, 0, 0); o.globalCompositeOperation = 'source-over';
+    o.fillStyle = '#ffffff'; o.fillRect(0, 0, W, H); o.globalCompositeOperation = 'destination-out'; o.beginPath();
+    for (let r = 0; r < rows; r++) {
+      const y = y0 + (r + 0.5) * u, t = this._cl((y - b) / (0.4 * H) + up, 0, 1); if (t <= 0.02) continue;
+      if (t >= 1) { o.rect(0, y - u / 2 - 0.5, W, u + 1); continue; }
+      for (let k = 0; k < cols; k++) { const x = x0 + (k + 0.5) * u, R = t * u * 0.72; o.moveTo(x + R, y); o.arc(x, y, R, 0, 7); }
+    }
+    o.fill(); g.setTransform(1, 0, 0, 1, 0, 0); g.drawImage(v, 0, 0); g.setTransform(this._dpr, 0, 0, this._dpr, 0, 0);
+  }
+  _born(on) {
+    if (this._bOn === on) return; this._bOn = on; this.forceUpdate();
+    const a0 = this._bn || 0, a1 = on ? 1 : 0, t0 = performance.now(), D = this._reduced() ? 1 : 900;
+    cancelAnimationFrame(this._bf);
+    const f = (t) => { if (this._dead) return; const k = this._cl((t - t0) / D, 0, 1); this._bn = a0 + (a1 - a0) * k; this._paintBg(); if (k < 1) this._bf = requestAnimationFrame(f); };
+    this._bf = requestAnimationFrame(f);
+  }
+  _host() {
+    const em = this._p().embedded, M = this._mn = this._inPage() ? document.querySelector('[data-k-main]') : null, F = em ? document.querySelector('[data-k-foot]') : this._ft;
+    if (!M || !F) { this._s = 1; this._mn = null; this._vis = true; if (!em) { this._ft.style.position = ''; this._ft.style.setProperty('--tx', '1'); } return; }
+    F.style.position = this._still() ? 'sticky' : 'relative'; F.style.bottom = this._still() ? '0px' : ''; F.style.zIndex = '0';
+    M.style.borderBottom = this._p().line ? '1px solid ' + this._col().rule : '';
+  }
+  _scroll() {
+    const M = this._mn; if (!M || this._dead || !this._H) return;
+    const vh = window.innerHeight || 800, e = M.getBoundingClientRect().bottom, s = this._cl((vh - e) / Math.min(this._H, vh), 0, 1), m = this._pass(), was = this._s;
+    this._s = s; this._vis = s > 0.02; if (this._phone() && s !== was) { this._grow(); this._byScroll(); }
+    if (s > 0.4 && !this._risen) { this._risen = true; if (this._p().rise !== false) this._rise(); }
+    document.documentElement.classList.toggle('k-nonav', s > 0.82 && String(this._p().nav).indexOf('Resta') !== 0);
+    this._ft.style.setProperty('--tx', m === 'melt' ? String(this._cl((s - 0.6) / 0.3, 0, 1)) : '1');
+    if (m === 'born') { if (s > 0.9) this._born(true); else if (s < 0.45) this._born(false); }
+    if (m === 'melt' && (s !== was || this._sm !== m)) this._paintBg();
+    const c = this._col(), t = m === 'page' ? this._cl(1 - (e - vh) / vh / 0.6, 0, 1) : 0, tk = t + c.tdeep;
+    if (tk !== this._pk) {
+      this._pk = tk; const col = t > 0 ? this._mix('#ffffff', c.tdeep, t) : '#ffffff'; M.style.backgroundColor = col;
+      document.querySelectorAll('[data-k-np]').forEach((n) => {
+        const w = n.querySelector('.vr');
+        [n, w].forEach((x) => { if (!x) return; if (t > 0) x.style.setProperty('background-color', col, 'important'); else x.style.removeProperty('background-color'); });
+        n.classList.toggle('k-np-l', t > 0.3); n.classList.toggle('k-np-d', t > 0.45 && c.tink !== '#111111');
+      });
+    }
+    this._sm = m;
+  }
+
+  _reduced() { return !!(this._mq && this._mq.matches); }
+
+  _kick() {
+    if (this._raf || this._dead) return;
+    this._last = 0;
+    const step = (now) => {
+      this._raf = 0;
+      if (this._dead) return;
+      const dt = this._last ? Math.min(0.1, (now - this._last) / 1000) : 1 / 60;
+      this._last = now;
+      const snap = this._reduced(), f = (r) => snap ? 0 : Math.pow(1 - r, dt * 60);
+      let bs = false, bw = false;
+      const ease = (a, b, r, eps) => { let any = false; for (let i = 0; i < a.length; i++) { if (a[i] === b[i]) continue; const n = b[i] + (a[i] - b[i]) * f(r); a[i] = Math.abs(n - b[i]) < eps ? b[i] : n; any = true; } return any; };
+      if (this._cur) bs = ease(this._cur, this._tgt, 0.075, 1e-4);
+      bs = ease(this._ln, snap ? [0, 0] : this._lnT, 0.075, 1e-3) || bs;
+      if (this._k) bw = ease(this._k, this._kT, 0.16, 0.5);
+      if (bw) this._paint(); else if (bs) this._paintBg();
+      if (bs || bw) this._raf = requestAnimationFrame(step);
+    };
+    this._raf = requestAnimationFrame(step);
+  }
+
+  _sync() {
+    const p = this._p(), kd = this._kind(), st = this._start();
+    if (this._ck !== kd || this._st !== st) {
+      const same = this._ck === kd;
+      this._ck = kd; this._st = st; this._idx = st;
+      this._tgt = this._comp(kd, st);
+      if (!same || !this._cur) this._cur = this._tgt.slice();
+    }
+    this._host();
+    const dk = [p.disp, p.posy, p.curMono, p.mSym, p.dotSz, p.symDot, p.mCol, p.mLay, p.mSize, this._phone(), p.give, p.wmax, p.bar, p.nav, p.size, p.white, p.cDeep, p.cMain, p.cMid, p.cInk, p.pass, p.stay, p.shape, p.sym, p.symSize, p.symPos, p.cell, p.comp, p.scheme, p.pal, p.safe, p.black, p.symCol, p.word, p.accent, this._font].join('|');
+    if (dk !== this._dk) { this._dk = dk; this._regrid(); }
+    this._auto(); this._turnLoop(); if (this._phone()) this._grow(); this._dotLoop(); this._pk = null; this._scroll();
+    this._paint(); this._kick();
+    if (this._replay) { this._replay = false; if (p.rise !== false) this._rise(); }
+  }
+
+  _rise() {
+    if (this._reduced() || !this._L) return;
+    const n = this._L.ls.length, gap = Math.min(70, 700 / n);
+    for (let i = 0; i < n; i++) {
+      const g = this._gs && this._gs[i];
+      if (g && g.animate) g.animate([{ transform: 'translateY(' + (this._L.h * 1.1) + 'px)' }, { transform: 'translateY(0px)' }], { duration: 900, delay: 80 + i * gap, easing: 'cubic-bezier(.22,.61,.36,1)', fill: 'backwards' });
+    }
+  }
+
+  _lens(ev) {
+    const L = this._L, p = this._p(); if (!L) return;
+    if (this._phone()) { this._grow(); return; }
+    if (!ev) { this._kT = L.ls.map(() => L.rest); this._kick(); return; }
+    const b = this._wd.firstElementChild.getBoundingClientRect(), x = (ev.clientX - b.left) / b.width * L.w, r = Math.max(0.01, (Number(p.radius) || 11) / 100) * L.w;
+    this._kT = L.ls.map((l) => { const d = (l.c - x) / r; return Math.min(L.text ? 900 : 1000, L.rest + (Number(p.swell) || 0) * Math.exp(-d * d)); });
+    this._kick();
+  }
+
+  _press(ev) {
+    const L = this._L; if (!L || this._p().press === false) return;
+    const b = this._wd.firstElementChild.getBoundingClientRect(), x = (ev.clientX - b.left) / b.width * L.w;
+    let i = 0; L.ls.forEach((l, j) => { if (Math.abs(l.c - x) < Math.abs(L.ls[i].c - x)) i = j; });
+    this._k[i] = Math.min(L.text ? 900 : 1000, this._k[i] + 350); this._kick();
+    const el = L.text ? this._tx[i] : this._pa[i];
+    if (el && el.animate && !this._reduced()) el.animate([{ transform: 'scale(1,1)' }, { transform: 'scale(1.05,.78)', offset: 0.25 }, { transform: 'scale(.98,1.04)', offset: 0.6 }, { transform: 'scale(1,1)' }], { duration: 600, easing: 'cubic-bezier(.22,.61,.36,1)' });
+  }
+
+  _size() {
+    const r = this._ft.getBoundingClientRect(), z = this._ft.offsetWidth ? 1 : 0;
+    if (!z) return;
+    this._W = Math.max(1, this._ft.offsetWidth); this._H = Math.max(1, this._ft.offsetHeight);
+    this._dpr = Math.min(window.devicePixelRatio || 1, 2);
+    this._bg.width = Math.round(this._W * this._dpr); this._bg.height = Math.round(this._H * this._dpr);
+    if (this._ck) { this._regrid(); this._auto(); this._turnLoop(); }
+    this._paintBg();
+  }
+
+  componentDidMount() {
+    this._ln = [0, 0]; this._lnT = [0, 0];
+    this._mq = window.matchMedia ? window.matchMedia('(prefers-reduced-motion: reduce)') : null;
+    const ft = this._ft, wd = this._wd;
+    this._ro = new ResizeObserver(() => { if (!this._dead) this._size(); });
+    this._ro.observe(ft);
+    this._size(); this._sync();
+    ft.addEventListener('pointermove', (e) => {
+      if (e.pointerType === 'touch') return;
+      const r = ft.getBoundingClientRect();
+      this._lnT = [(e.clientX - r.left) / r.width * 2 - 1, (e.clientY - r.top) / r.height * 2 - 1];
+      const nw = performance.now(); if (!this._pt || nw - (this._pl || 0) > 1500) this._cn = ((this._cn || 0) + 1) % 12; this._pl = nw;
+      { this._pt = [(e.clientX - r.left) / r.width * this._W, (e.clientY - r.top) / r.height * this._H]; this._dotLoop(); }
+      this._kick();
+    });
+    this._hn = window.matchMedia ? window.matchMedia('(hover: none)') : null;
+    const tch = (e) => {
+      const p = this._p(), t = e.touches && e.touches[0]; if (!t || p.mTouch === false || p.curOn === false) return;
+      const r = ft.getBoundingClientRect(); if (e.type === 'touchstart') this._cn = ((this._cn || 0) + 1) % 12;
+      this._gid = (this._gid || 0) + 1; this._gp = null; this._pt = [(t.clientX - r.left) / r.width * this._W, (t.clientY - r.top) / r.height * this._H];
+      const w = wd.getBoundingClientRect(); this._lens(t.clientY > w.top - 10 && t.clientY < w.bottom + 10 ? t : null); this._dotLoop();
+    };
+    const tend = () => { this._pt = null; this._lens(null); this._dotLoop(); };
+    ft.addEventListener('touchstart', tch, { passive: true }); ft.addEventListener('touchmove', tch, { passive: true }); ft.addEventListener('touchend', tend); ft.addEventListener('touchcancel', tend);
+    this._wt = setInterval(() => this._wander(), 7000); setTimeout(() => this._wander(), 1800);
+    ft.addEventListener('pointerleave', () => { this._lnT = [0, 0]; this._pt = null; this._dotLoop(); this._kick(); });
+    ft.addEventListener('click', (e) => {
+      const p = this._p();
+      if (e.target.closest('a,button,.k-wd')) return;
+      if (window.getSelection && String(window.getSelection())) return;
+      if (this._G) return;
+      if (p.turn !== false && this._ck !== 'none') { this._idx = (this._idx + 1) % 4; this._tgt = this._comp(this._ck, this._idx); this._kick(); }
+    });
+    wd.addEventListener('pointermove', (e) => { if (e.pointerType !== 'touch') this._lens(e); });
+    wd.addEventListener('pointerleave', (e) => { if (e.pointerType !== 'touch') this._lens(null); });
+    wd.addEventListener('click', (e) => this._press(e));
+    this._vis = true; { this._sc = () => { if (!this._sr) this._sr = requestAnimationFrame(() => { this._sr = 0; this._scroll(); }); }; document.addEventListener('scroll', this._sc, { capture: true, passive: true }); window.addEventListener('resize', this._sc); }
+    if (!this._p().embedded || this.props.atEnd) {
+      /* la tavola si apre gia' sul footer: si scorre in su per vedere il passaggio */
+      const end = () => { if (!this._dead && !this._usr && this._mn) window.scrollTo(0, document.documentElement.scrollHeight); };
+      const us = () => { this._usr = true; }; ['wheel', 'touchstart', 'pointerdown', 'keydown'].forEach((k) => window.addEventListener(k, us, { once: true, passive: true }));
+      end(); setTimeout(end, 150); setTimeout(end, 800);
+      if (!this._mn && this._p().rise !== false) this._rise();
+    }
+    this._iv = setInterval(() => { const t = this._time(); if (t !== this._tm) this.forceUpdate(); }, 5000);
+    if (document.fonts && document.fonts.load) document.fonts.load('500 100px "Aspekta"').then(() => { if (!this._dead) { this._font = true; this.forceUpdate(); } }).catch(() => {});
+  }
+  componentDidUpdate() { this._sync(); }
+  componentWillUnmount() {
+    this._dead = true; cancelAnimationFrame(this._raf); clearInterval(this._iv); clearInterval(this._wt); clearInterval(this._ci2); clearTimeout(this._gt); clearInterval(this._ai); cancelAnimationFrame(this._dr);
+    if (this._io2) this._io2.disconnect();
+    if (this._sc) { document.removeEventListener('scroll', this._sc, { capture: true }); window.removeEventListener('resize', this._sc); } document.documentElement.classList.remove('k-nonav');
+    if (this._ro) this._ro.disconnect();
+    if (this._io) this._io.disconnect();
+  }
+
+  _time() { try { return new Date().toLocaleTimeString('en-GB', { timeZone: 'Europe/Rome', hour: '2-digit', minute: '2-digit' }); } catch (e) { return ''; } }
+  _tz() { try { const h = (z) => +new Date().toLocaleString('en-GB', { timeZone: z, hour: '2-digit', hour12: false }) % 24; return (h('Europe/Rome') - h('UTC') + 24) % 24 === 2 ? 'CEST' : 'CET'; } catch (e) { return 'CET'; } }
+  _ref(store, i) {
+    const m = this._rm = this._rm || {}, k = store + i;
+    return m[k] || (m[k] = (el) => { (this[store] = this[store] || [])[i] = el; });
+  }
+
+  renderVals() {
+    const p = this._p(), L = this._lay(), c = this._col(), bar = String(p.bar);
+    this._tm = this._time();
+    this._r1 = this._r1 || ((e) => { this._ft = e; });
+    this._r2 = this._r2 || ((e) => { this._bg = e; });
+    this._r3 = this._r3 || ((e) => { this._wd = e; });
+    this._tt = this._tt || (() => window.scrollTo({ top: 0, behavior: this._reduced() ? 'auto' : 'smooth' }));
+    this._r4 = this._r4 || ((e) => { this._zn = e; });
+    this._r5 = this._r5 || ((e) => { this._tp = e; });
+    this._r7 = this._r7 || ((e) => { this._ov = e; });
+    this._r6 = this._r6 || ((e) => { this._brw = e; });
+    const wh = this._pass() === 'born' && !this._bOn, K = '#111111';
+    return {
+      fake: !p.embedded && p.prev !== false,
+      ftId: p.embedded ? 'footer' : 'contact',
+      ftCls: 'k-ft ' + (String(p.link).indexOf('Blocco') === 0 ? 'k-w-block' : 'k-w-line') + (this._kind() === 'row' ? ' k-isrow' : '') + (this._airy() ? ' k-airy' : ''),
+      ftStyle: '--mf: ' + (Number(p.mSize) || 20) + 'px; --deep: ' + c.deep + '; --ink: ' + (wh ? K : c.ink) + '; --mu: ' + (wh ? '#767676' : c.mu) + '; --rule: ' + (wh ? 'rgba(17,17,17,.16)' : c.rule) + '; padding-top: ' + (p.embedded && String(p.nav).indexOf('Resta') === 0 ? 45 : 0) + 'px',
+      topStyle: '--deep: ' + c.tdeep + '; --ink: ' + (wh ? K : c.tink) + '; --mu: ' + (wh ? '#767676' : c.tmu),
+      hCls: (String(p.size).indexOf('H1') === 0 ? 'k-h1' : 'k-h2'),
+      barCls: 'k-bar k-tx ' + (bar.indexOf('Riquadro') === 0 ? 'k-bar-box' : bar === 'Nessuna' ? '' : 'k-bar-line'),
+      ftRef: this._r1, bgRef: this._r2, wdRef: this._r3, znRef: this._r4, tpRef: this._r5, brRef: this._r6, ovRef: this._r7, toTop: this._tt, time: this._tm, tz: this._tz(),
+      label: L.s === 'M—M' ? 'Marta Marino' : L.s, wordCol: wh ? K : c.word, vb: '0 0 ' + L.w.toFixed(1) + ' ' + L.h.toFixed(1),
+      letters: L.ls.map((l, i) => ({ tr: 'translate(' + l.c.toFixed(2) + ' ' + L.base.toFixed(2) + ')', d: L.text ? '' : this._d(l.ch, L.rest), t: L.text ? l.ch : '', gRef: this._ref('_gs', i), pRef: this._ref('_pa', i), tRef: this._ref('_tx', i) }))
+    };
+  }
+}
+</script>
+</body>
+</html>

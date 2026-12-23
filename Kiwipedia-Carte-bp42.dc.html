@@ -1,0 +1,218 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Kiwipedia · carte (cerchio)</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+@font-face{font-family:"Aspekta";src:url("assets/ab6eacf3d025c34affbfc7bc610ade43.woff2") format("woff2");font-weight:50 1000;font-style:normal;font-display:swap}
+body{margin:0;background:#fff;font-family:"Aspekta",system-ui,-apple-system,"Segoe UI",sans-serif;color:#111}
+.cl{position:relative;width:100%;aspect-ratio:16/9;overflow:hidden;perspective:1800px}
+.cc{position:absolute;left:var(--x);top:var(--y);width:calc(var(--w) * var(--sz,1));aspect-ratio:1404/2042;transform:translate(-50%,-50%) rotate(var(--r));transition:left .9s cubic-bezier(.2,.8,.2,1),top .9s cubic-bezier(.2,.8,.2,1),transform .9s cubic-bezier(.2,.8,.2,1);z-index:var(--z,1)}
+.cc-m{position:absolute;inset:0;transition:transform .55s cubic-bezier(.34,1.6,.64,1),opacity .25s ease}
+.cc-in{position:absolute;inset:0;transform-style:preserve-3d;transition:transform .8s cubic-bezier(.4,.1,.2,1)}
+.cc.flip .cc-in{transform:rotateY(180deg)}
+.cc-in img{position:absolute;inset:0;width:100%;height:100%;display:block;backface-visibility:hidden;-webkit-backface-visibility:hidden;user-select:none;-webkit-user-drag:none}
+.cc-in img.cc-b{transform:rotateY(180deg)}
+.cl.m-app.i-pop .cc:not(.on) .cc-m{opacity:0;transform:scale(.3) rotate(-22deg)}
+.cl.m-app.i-fade .cc .cc-m{transition:opacity .9s ease}
+.cl.m-app.i-fade .cc:not(.on) .cc-m{opacity:0}
+.cl.m-app.i-drop .cc .cc-m{transition:transform .7s cubic-bezier(.3,1.45,.6,1),opacity .3s ease}
+.cl.m-app.i-drop .cc:not(.on) .cc-m{opacity:0;transform:translateY(-45%) rotate(-10deg)}
+.cl.m-spr .cc:not(.on){left:50%;top:50%;transform:translate(-50%,-50%) rotate(var(--pr))}
+.cl.out .cc .cc-m{transition:opacity .45s ease,transform .45s ease}
+.cl.hov .cc{cursor:pointer}
+.bar{display:flex;align-items:center;justify-content:space-between;gap:16px;height:80px;padding:0 16px;box-sizing:border-box;font-size:13px;font-weight:500}
+.bar p{margin:0;color:#767676}
+.btn{display:inline-flex;align-items:center;gap:6px;border:0;background:none;padding:10px 0;min-height:44px;font:inherit;font-weight:600;color:#111;cursor:pointer}
+.btn svg{width:12px;height:12px;color:#767676}
+.btn:hover .ul{text-decoration:underline}
+
+/* cerchio: mazzo di retri, carte che escono, scritta finale */
+.cl.ring .cc{transition:left var(--exd,.8s) cubic-bezier(.2,.8,.2,1),top var(--exd,.8s) cubic-bezier(.2,.8,.2,1),transform var(--exd,.8s) cubic-bezier(.2,.8,.2,1),opacity .2s ease}
+.cl.ring .cc:not(.on){left:50%;top:50%;transform:translate(-50%,calc(-50% - var(--k,0) * 1px)) rotate(calc(var(--pr) * .35))}
+.cl.ring.st-tri .cc:not(.on){opacity:0}
+.stk-c{position:absolute;left:50%;top:50%;width:calc(12.5% * var(--sz,1));aspect-ratio:1404/2042;transform:translate(-50%,-50%);z-index:60;opacity:0;transition:opacity .3s ease;pointer-events:none}
+.stk-c img{position:absolute;inset:0;width:100%;height:100%;display:block}
+.stk-c .s1{transform:translate(-7%,2%) rotate(-9deg)}.stk-c .s2{transform:translate(6%,1%) rotate(7deg)}.stk-c .s3{transform:rotate(-1deg)}
+.ring-t{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);margin:0;z-index:60;color:#767676;font-family:"Aspekta",system-ui,-apple-system,"Segoe UI",sans-serif;font-size:19px;line-height:1.1;font-weight:500;letter-spacing:.02em;text-transform:uppercase;white-space:nowrap;opacity:0;transition:opacity .4s ease;pointer-events:none}
+.cl:not(.ring) .stk-c,.cl:not(.ring) .ring-t{display:none}
+.cl.ring.st-tri.stk .stk-c{opacity:1}
+.cl.ring.tx.done .ring-t{opacity:1}
+@media (prefers-reduced-motion:reduce){.cc,.cc-m,.cc-in{transition:none !important}}
+</style>
+</helmet>
+<div style="width: 100%">
+<div class="{{clCls}}" ref="{{labRef}}" style="{{clSt}}" role="img" aria-label="Kiwipedia quiz, character and challenge cards, fronts and colour-coded backs, on a dark surface">
+<sc-for list="{{cards}}" as="c" hint-placeholder-count="12"><div class="cc" style="{{c.st}}" data-i="{{c.i}}"><div class="cc-m"><div class="cc-in"><img class="cc-a" src="{{c.a}}" alt="" draggable="false"><img class="cc-b" src="{{c.b}}" alt="" draggable="false"></div></div></div></sc-for>
+<div class="stk-c" aria-hidden="true"><img class="s1" src="{{stkY}}" alt=""><img class="s2" src="{{stkR}}" alt=""><img class="s3" src="{{stkG}}" alt=""></div>
+<div class="ring-t" aria-hidden="true">27 cards, 3 colours</div>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;cmp&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;Come l'immagine attuale&quot;,&quot;Ventaglio&quot;,&quot;Tre mazzi per colore&quot;,&quot;In fila&quot;,&quot;Cerchio&quot;],&quot;default&quot;:&quot;Cerchio&quot;,&quot;section&quot;:&quot;Composizione&quot;,&quot;label&quot;:&quot;Disposizione&quot;},&quot;size&quot;:{&quot;editor&quot;:&quot;range&quot;,&quot;min&quot;:70,&quot;max&quot;:140,&quot;step&quot;:5,&quot;unit&quot;:&quot;%&quot;,&quot;default&quot;:100,&quot;section&quot;:&quot;Composizione&quot;,&quot;label&quot;:&quot;Misura delle carte&quot;},&quot;bg&quot;:{&quot;editor&quot;:&quot;color&quot;,&quot;options&quot;:[&quot;#141414&quot;,&quot;#000000&quot;,&quot;#1f1d1a&quot;],&quot;default&quot;:&quot;#1c1c1b&quot;,&quot;section&quot;:&quot;Composizione&quot;,&quot;label&quot;:&quot;Fondo&quot;},&quot;mov&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;Compaiono una alla volta&quot;,&quot;Si sparpagliano dalla pila&quot;,&quot;Si girano fronte/retro&quot;,&quot;Ferme&quot;],&quot;default&quot;:&quot;Si sparpagliano dalla pila&quot;,&quot;section&quot;:&quot;Movimento&quot;,&quot;label&quot;:&quot;Movimento&quot;},&quot;inn&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;Pop come un adesivo&quot;,&quot;Dissolvenza morbida&quot;,&quot;Cadono dall'alto&quot;],&quot;default&quot;:&quot;Pop come un adesivo&quot;,&quot;section&quot;:&quot;Movimento&quot;,&quot;label&quot;:&quot;Entrata (se compaiono)&quot;},&quot;when&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;In loop&quot;,&quot;Una volta&quot;],&quot;default&quot;:&quot;In loop&quot;,&quot;section&quot;:&quot;Movimento&quot;,&quot;label&quot;:&quot;Quando&quot;},&quot;gap&quot;:{&quot;editor&quot;:&quot;range&quot;,&quot;min&quot;:0.1,&quot;max&quot;:1.2,&quot;step&quot;:0.05,&quot;unit&quot;:&quot;s&quot;,&quot;default&quot;:0.25,&quot;section&quot;:&quot;Movimento&quot;,&quot;label&quot;:&quot;Tempo tra una carta e l'altra&quot;},&quot;hold&quot;:{&quot;editor&quot;:&quot;range&quot;,&quot;min&quot;:1,&quot;max&quot;:8,&quot;step&quot;:0.5,&quot;unit&quot;:&quot;s&quot;,&quot;default&quot;:1.5,&quot;section&quot;:&quot;Movimento&quot;,&quot;label&quot;:&quot;Pausa prima di ricominciare&quot;},&quot;hover&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:false,&quot;section&quot;:&quot;Movimento&quot;,&quot;label&quot;:&quot;Si girano al passaggio del mouse&quot;},&quot;fanOpen&quot;:{&quot;editor&quot;:&quot;range&quot;,&quot;min&quot;:20,&quot;max&quot;:150,&quot;step&quot;:2,&quot;unit&quot;:&quot;°&quot;,&quot;default&quot;:124,&quot;section&quot;:&quot;Ventaglio&quot;,&quot;label&quot;:&quot;Apertura&quot;},&quot;fanCurve&quot;:{&quot;editor&quot;:&quot;range&quot;,&quot;min&quot;:0,&quot;max&quot;:100,&quot;step&quot;:1,&quot;default&quot;:100,&quot;section&quot;:&quot;Ventaglio&quot;,&quot;label&quot;:&quot;Curvatura (0 = piatto)&quot;},&quot;ringOr&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;A raggiera&quot;,&quot;Lungo il bordo&quot;,&quot;Tutte dritte&quot;],&quot;default&quot;:&quot;Lungo il bordo&quot;,&quot;section&quot;:&quot;Cerchio&quot;,&quot;label&quot;:&quot;Orientamento&quot;},&quot;ringD&quot;:{&quot;editor&quot;:&quot;range&quot;,&quot;min&quot;:60,&quot;max&quot;:170,&quot;step&quot;:5,&quot;unit&quot;:&quot;%&quot;,&quot;default&quot;:115,&quot;section&quot;:&quot;Cerchio&quot;,&quot;label&quot;:&quot;Diametro (% dell'altezza)&quot;},&quot;ringStack&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;Tre retri sfalsati (giallo, rosso, verde)&quot;,&quot;Mazzo alto che si consuma&quot;],&quot;default&quot;:&quot;Mazzo alto che si consuma&quot;,&quot;section&quot;:&quot;Cerchio&quot;,&quot;label&quot;:&quot;Mazzo al centro&quot;},&quot;ringDeal&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;Una alla volta (si girano in volo)&quot;,&quot;Tutte insieme&quot;,&quot;Con lo scroll&quot;],&quot;default&quot;:&quot;Una alla volta (si girano in volo)&quot;,&quot;section&quot;:&quot;Cerchio&quot;,&quot;label&quot;:&quot;Come escono le carte&quot;},&quot;ringGap&quot;:{&quot;editor&quot;:&quot;range&quot;,&quot;min&quot;:0.03,&quot;max&quot;:0.3,&quot;step&quot;:0.01,&quot;unit&quot;:&quot;s&quot;,&quot;default&quot;:0.08,&quot;section&quot;:&quot;Cerchio&quot;,&quot;label&quot;:&quot;Tempo tra una carta e l'altra (una alla volta)&quot;},&quot;ringExp&quot;:{&quot;editor&quot;:&quot;range&quot;,&quot;min&quot;:0.3,&quot;max&quot;:2,&quot;step&quot;:0.1,&quot;unit&quot;:&quot;s&quot;,&quot;default&quot;:0.5,&quot;section&quot;:&quot;Cerchio&quot;,&quot;label&quot;:&quot;Durata del volo&quot;},&quot;ringPre&quot;:{&quot;editor&quot;:&quot;range&quot;,&quot;min&quot;:0,&quot;max&quot;:4,&quot;step&quot;:0.25,&quot;unit&quot;:&quot;s&quot;,&quot;default&quot;:1.5,&quot;section&quot;:&quot;Cerchio&quot;,&quot;label&quot;:&quot;Mazzo fermo prima di aprirsi&quot;},&quot;ringText&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:true,&quot;section&quot;:&quot;Cerchio&quot;,&quot;label&quot;:&quot;Finito il mazzo compare «27 cards, 3 colours»&quot;},&quot;ringLoop&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;Prima sparisce la scritta, poi le carte tornano nel mazzo&quot;,&quot;Scritta e carte insieme&quot;],&quot;default&quot;:&quot;Scritta e carte insieme&quot;,&quot;section&quot;:&quot;Cerchio&quot;,&quot;label&quot;:&quot;Quando ricomincia&quot;},&quot;$preview&quot;:{&quot;width&quot;:1280,&quot;height&quot;:720}}">
+const STK = {"y": "assets/3be3dcf83870afa890db2ec766937298.webp", "r": "assets/0f406b5fe1478093497c9328626776f2.webp", "g": "assets/97d04ac5dccf042221414e1d3cf5f7c2.webp"};
+const DEF = {"cmp": "Cerchio", "size": 100, "bg": "#1c1c1b", "mov": "Si sparpagliano dalla pila", "inn": "Pop come un adesivo", "when": "In loop", "gap": 0.25, "hold": 1.5, "hover": false, "fanOpen": 124, "fanCurve": 100, "ringOr": "Lungo il bordo", "ringD": 115, "ringStack": "Mazzo alto che si consuma", "ringDeal": "Una alla volta (si girano in volo)", "ringGap": 0.08, "ringExp": 0.5, "ringPre": 1.5, "ringText": true, "ringLoop": "Scritta e carte insieme", "ratio": "16:9"};
+const COMP = {"A": [{"a": "assets/50ae2189ad5f7682d098be17439b557f.webp", "b": "assets/676476742158a788ff42147af555f2ed.webp", "x": 14, "y": 24, "w": 19, "r": 8}, {"a": "assets/84a94a22be0e7d9e24020013a710e024.webp", "b": "assets/97d04ac5dccf042221414e1d3cf5f7c2.webp", "x": 28, "y": 22, "w": 19, "r": -24}, {"a": "assets/97d04ac5dccf042221414e1d3cf5f7c2.webp", "b": "assets/604660d38e8139fe0fc6a9d451350386.webp", "x": 56.5, "y": 16, "w": 19, "r": -5}, {"a": "assets/7da3113253bd6a3fc7c189a6ed4aa459.webp", "b": "assets/6f581ffe0a7c46b704ea5b2a653c4290.webp", "x": 47.5, "y": 44, "w": 19, "r": 72}, {"a": "assets/604660d38e8139fe0fc6a9d451350386.webp", "b": "assets/97d04ac5dccf042221414e1d3cf5f7c2.webp", "x": 78.5, "y": 31, "w": 19, "r": 21}, {"a": "assets/3be3dcf83870afa890db2ec766937298.webp", "b": "assets/0755d17064aafcc9f20d1fda27bf13c6.webp", "x": 92, "y": 18, "w": 19, "r": 20}, {"a": "assets/3ee4822add2fb9bae99386fdf2bc1edf.webp", "b": "assets/a41353e241deac8ff56eb5630ce52e5a.webp", "x": 7, "y": 84, "w": 19, "r": -32}, {"a": "assets/0755d17064aafcc9f20d1fda27bf13c6.webp", "b": "assets/3be3dcf83870afa890db2ec766937298.webp", "x": 20, "y": 68, "w": 19, "r": -3}, {"a": "assets/3ff6fa8fca7f677cfb18b9c9a0df4d45.webp", "b": "assets/0f406b5fe1478093497c9328626776f2.webp", "x": 39.5, "y": 84, "w": 19, "r": 16}, {"a": "assets/6b5974f7bf7fce9d7a3117ceccd62c6a.webp", "b": "assets/6355c9f57753ca53edc2486bab608e03.webp", "x": 57.5, "y": 82, "w": 19, "r": -30}, {"a": "assets/89811e4cb010365b883cb60626218f67.webp", "b": "assets/71373d01418718fcad7dd27bfc6c06c3.webp", "x": 68, "y": 69, "w": 19, "r": -5}, {"a": "assets/6355c9f57753ca53edc2486bab608e03.webp", "b": "assets/6b5974f7bf7fce9d7a3117ceccd62c6a.webp", "x": 88.5, "y": 75, "w": 19, "r": -38}], "B": [{"a": "assets/84a94a22be0e7d9e24020013a710e024.webp", "b": "assets/97d04ac5dccf042221414e1d3cf5f7c2.webp", "x": 13.1, "y": 84.4, "w": 17, "r": -36}, {"a": "assets/50ae2189ad5f7682d098be17439b557f.webp", "b": "assets/676476742158a788ff42147af555f2ed.webp", "x": 21.5, "y": 75.2, "w": 17, "r": -27}, {"a": "assets/0755d17064aafcc9f20d1fda27bf13c6.webp", "b": "assets/3be3dcf83870afa890db2ec766937298.webp", "x": 30.6, "y": 68.5, "w": 17, "r": -18}, {"a": "assets/7da3113253bd6a3fc7c189a6ed4aa459.webp", "b": "assets/6f581ffe0a7c46b704ea5b2a653c4290.webp", "x": 40.2, "y": 64.4, "w": 17, "r": -9}, {"a": "assets/3ff6fa8fca7f677cfb18b9c9a0df4d45.webp", "b": "assets/0f406b5fe1478093497c9328626776f2.webp", "x": 50.0, "y": 63.0, "w": 17, "r": 0}, {"a": "assets/71373d01418718fcad7dd27bfc6c06c3.webp", "b": "assets/89811e4cb010365b883cb60626218f67.webp", "x": 59.8, "y": 64.4, "w": 17, "r": 9}, {"a": "assets/604660d38e8139fe0fc6a9d451350386.webp", "b": "assets/97d04ac5dccf042221414e1d3cf5f7c2.webp", "x": 69.4, "y": 68.5, "w": 17, "r": 18}, {"a": "assets/6b5974f7bf7fce9d7a3117ceccd62c6a.webp", "b": "assets/6355c9f57753ca53edc2486bab608e03.webp", "x": 78.5, "y": 75.2, "w": 17, "r": 27}, {"a": "assets/a41353e241deac8ff56eb5630ce52e5a.webp", "b": "assets/3ee4822add2fb9bae99386fdf2bc1edf.webp", "x": 86.9, "y": 84.4, "w": 17, "r": 36}], "C": [{"a": "assets/50ae2189ad5f7682d098be17439b557f.webp", "b": "assets/676476742158a788ff42147af555f2ed.webp", "x": 19.5, "y": 52, "w": 19, "r": -9}, {"a": "assets/97d04ac5dccf042221414e1d3cf5f7c2.webp", "b": "assets/604660d38e8139fe0fc6a9d451350386.webp", "x": 24, "y": 50, "w": 19, "r": 7}, {"a": "assets/84a94a22be0e7d9e24020013a710e024.webp", "b": "assets/97d04ac5dccf042221414e1d3cf5f7c2.webp", "x": 22, "y": 53, "w": 19, "r": -1}, {"a": "assets/7da3113253bd6a3fc7c189a6ed4aa459.webp", "b": "assets/6f581ffe0a7c46b704ea5b2a653c4290.webp", "x": 47.5, "y": 52, "w": 19, "r": -9}, {"a": "assets/71373d01418718fcad7dd27bfc6c06c3.webp", "b": "assets/89811e4cb010365b883cb60626218f67.webp", "x": 52, "y": 50, "w": 19, "r": 7}, {"a": "assets/0755d17064aafcc9f20d1fda27bf13c6.webp", "b": "assets/3be3dcf83870afa890db2ec766937298.webp", "x": 50, "y": 53, "w": 19, "r": -1}, {"a": "assets/6b5974f7bf7fce9d7a3117ceccd62c6a.webp", "b": "assets/6355c9f57753ca53edc2486bab608e03.webp", "x": 75.5, "y": 52, "w": 19, "r": -9}, {"a": "assets/3ee4822add2fb9bae99386fdf2bc1edf.webp", "b": "assets/a41353e241deac8ff56eb5630ce52e5a.webp", "x": 80, "y": 50, "w": 19, "r": 7}, {"a": "assets/3ff6fa8fca7f677cfb18b9c9a0df4d45.webp", "b": "assets/0f406b5fe1478093497c9328626776f2.webp", "x": 78, "y": 53, "w": 19, "r": -1}], "D": [{"a": "assets/84a94a22be0e7d9e24020013a710e024.webp", "b": "assets/97d04ac5dccf042221414e1d3cf5f7c2.webp", "x": 10, "y": 52, "w": 14.5, "r": -4}, {"a": "assets/3be3dcf83870afa890db2ec766937298.webp", "b": "assets/0755d17064aafcc9f20d1fda27bf13c6.webp", "x": 26, "y": 52, "w": 14.5, "r": 3}, {"a": "assets/3ff6fa8fca7f677cfb18b9c9a0df4d45.webp", "b": "assets/0f406b5fe1478093497c9328626776f2.webp", "x": 42, "y": 52, "w": 14.5, "r": -2}, {"a": "assets/50ae2189ad5f7682d098be17439b557f.webp", "b": "assets/676476742158a788ff42147af555f2ed.webp", "x": 58, "y": 52, "w": 14.5, "r": 4}, {"a": "assets/89811e4cb010365b883cb60626218f67.webp", "b": "assets/71373d01418718fcad7dd27bfc6c06c3.webp", "x": 74, "y": 52, "w": 14.5, "r": -3}, {"a": "assets/3ee4822add2fb9bae99386fdf2bc1edf.webp", "b": "assets/a41353e241deac8ff56eb5630ce52e5a.webp", "x": 90, "y": 52, "w": 14.5, "r": 2}], "E": [{"a": "assets/84a94a22be0e7d9e24020013a710e024.webp", "b": "assets/97d04ac5dccf042221414e1d3cf5f7c2.webp", "t": 0, "w": 12.5}, {"a": "assets/0755d17064aafcc9f20d1fda27bf13c6.webp", "b": "assets/3be3dcf83870afa890db2ec766937298.webp", "t": 20, "w": 12.5}, {"a": "assets/3ff6fa8fca7f677cfb18b9c9a0df4d45.webp", "b": "assets/0f406b5fe1478093497c9328626776f2.webp", "t": 40, "w": 12.5}, {"a": "assets/a49d1e7b020c8d9d3737dfc3428eb69d.webp", "b": "assets/f98347a0760d3eeccf5d85dd84c06c44.webp", "t": 60, "w": 12.5}, {"a": "assets/efa5fae218fb0dada1709619e85690a1.webp", "b": "assets/601b56ee218f564805391227997de9fe.webp", "t": 80, "w": 12.5}, {"a": "assets/b490bba11ce0e7a8ecede6f2bf67efac.webp", "b": "assets/f8f6b36797e0e1f0918faa769597e0b5.webp", "t": 100, "w": 12.5}, {"a": "assets/676476742158a788ff42147af555f2ed.webp", "b": "assets/50ae2189ad5f7682d098be17439b557f.webp", "t": 120, "w": 12.5}, {"a": "assets/6f581ffe0a7c46b704ea5b2a653c4290.webp", "b": "assets/7da3113253bd6a3fc7c189a6ed4aa459.webp", "t": 140, "w": 12.5}, {"a": "assets/6355c9f57753ca53edc2486bab608e03.webp", "b": "assets/6b5974f7bf7fce9d7a3117ceccd62c6a.webp", "t": 160, "w": 12.5}, {"a": "assets/952ac2b803e550d978d12bf9aab2189d.webp", "b": "assets/0dd9f66a9b4c6b6c3d9284a3dcb93f1d.webp", "t": 180, "w": 12.5}, {"a": "assets/07424742c2551afd96c5632082bffcfd.webp", "b": "assets/87efa750edb289d37528fd4a4673d562.webp", "t": 200, "w": 12.5}, {"a": "assets/0529077c1a833567add261c98929c843.webp", "b": "assets/475d9102eaa53f9ecf83c5a48500bb50.webp", "t": 220, "w": 12.5}, {"a": "assets/604660d38e8139fe0fc6a9d451350386.webp", "b": "assets/159f983ac47558e9b41cd35f3eccc29d.webp", "t": 240, "w": 12.5}, {"a": "assets/89811e4cb010365b883cb60626218f67.webp", "b": "assets/71373d01418718fcad7dd27bfc6c06c3.webp", "t": 260, "w": 12.5}, {"a": "assets/a41353e241deac8ff56eb5630ce52e5a.webp", "b": "assets/3ee4822add2fb9bae99386fdf2bc1edf.webp", "t": 280, "w": 12.5}, {"a": "assets/5a2597ef68a0a235a3a94ba33fe5f8b2.webp", "b": "assets/159f983ac47558e9b41cd35f3eccc29d.webp", "t": 300, "w": 12.5}, {"a": "assets/5d6717b8508d7ff66e5228a905bcf70f.webp", "b": "assets/fa10db08758a8be9f9ac2a2ce9376b8e.webp", "t": 320, "w": 12.5}, {"a": "assets/21d07052d076a35e5ed78444ac7628b3.webp", "b": "assets/edd15f36b24d79dcbf2c16037b5ab443.webp", "t": 340, "w": 12.5}]};
+class Component extends DCLogic {
+constructor(props) {
+super(props);
+this._labRef = (el) => { this._lab = el; };
+this._pmove = (e) => { if (!this._lab || !this._lab.classList.contains("r-scr")) return; const b = this._lab.getBoundingClientRect(); const p = Math.max(0, Math.min(1, (e.clientY - b.top) / b.height * 1.25 - 0.1)); this._setP(p); };
+this._onScroll = () => { if (!this._lab || !this._lab.classList.contains("r-scr")) return; const b = this._lab.getBoundingClientRect(); const vh = window.innerHeight || 800; if (b.height < vh * 0.95) { const p = Math.max(0, Math.min(1, (vh * 0.9 - b.top) / (b.height * 0.9))); this._setP(p); } };
+this._t = [];
+this._key = "";
+this._replay = () => this._start();
+this._over = (e) => {
+if (!(this._p().hover ?? false)) return;
+const c = e.target && e.target.closest ? e.target.closest(".cc") : null;
+if (!c) { this._lastHover = null; return; }
+if (c === this._lastHover) return;
+this._lastHover = c; c.classList.toggle("flip");
+};
+this._leave = () => { this._lastHover = null; };
+}
+componentDidMount() {
+if (this._lab) { this._lab.addEventListener("pointerover", this._over); this._lab.addEventListener("pointerleave", this._leave); this._lab.addEventListener("pointermove", this._pmove); }
+window.addEventListener("scroll", this._onScroll, { passive: true });
+this._seen = false;
+if (this._lab) { this._collapse(); this._lab.classList.add("stk"); }
+const go = () => { if (this._seen) return; this._seen = true; this._start(); };
+try { this._io = new IntersectionObserver((es) => { es.forEach((e) => { if (e.isIntersecting) go(); }); }, { threshold: 0.35 }); if (this._lab) this._io.observe(this._lab); } catch (e) { setTimeout(go, 60); }
+}
+componentDidUpdate() {
+const k = [this._p().cmp, this._p().mov, this._p().inn, this._p().when, this._p().gap, this._p().hold, this._p().ringStack, this._p().ringDeal, this._p().ringPre, this._p().ringGap, this._p().ringExp, this._p().ringLoop, this._p().ringOr].join("|");
+if (k !== this._key && this._seen) setTimeout(() => this._start(), 30);
+}
+componentWillUnmount() {
+this._clear();
+if (this._io) this._io.disconnect();
+if (this._lab) { this._lab.removeEventListener("pointerover", this._over); this._lab.removeEventListener("pointerleave", this._leave); this._lab.removeEventListener("pointermove", this._pmove); }
+window.removeEventListener("scroll", this._onScroll);
+}
+_p() { return Object.assign({}, DEF, this.props || {}); }
+_clear() { this._t.forEach((t) => clearTimeout(t)); this._t = []; }
+_later(fn, ms) { this._t.push(setTimeout(fn, ms)); }
+_els() { return this._lab ? Array.from(this._lab.querySelectorAll(".cc")) : []; }
+_shuf(n) { const a = Array.from({ length: n }, (_, i) => i); for (let i = n - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); const t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
+_mode() { const m = String(this._p().mov ?? "Compaiono"); return m.indexOf("Compaiono") === 0 ? "app" : m.indexOf("Si sparpagliano") === 0 ? "spr" : m.indexOf("Si girano") === 0 ? "flip" : "still"; }
+_isTri() { return String(this._p().ringStack ?? "Tre").indexOf("Tre") === 0; }
+_setP(p) {
+const L = this._lab; if (!L) return; const els = this._els(); const n = els.length;
+const k = Math.min(n, Math.floor(p * (n + 1)));
+els.forEach((e, j) => { const dealt = (n - 1 - j) < k; e.classList.toggle("on", dealt); e.classList.toggle("flip", !dealt); });
+L.classList.toggle("stk", k < n); L.classList.toggle("done", k >= n);
+}
+_collapse() { const L = this._lab; this._els().forEach((e) => { e.classList.add("flip"); e.classList.remove("on"); }); }
+_ring() {
+const L = this._lab; if (!L) return;
+const els = this._els(); const n = els.length;
+const rm = (() => { try { return window.matchMedia("(prefers-reduced-motion: reduce)").matches; } catch (e) { return false; } })();
+const deal = String(this._p().ringDeal ?? "Una alla volta");
+const loop = String(this._p().when ?? "In loop").indexOf("loop") > -1;
+const hold = (Number(this._p().hold ?? 3) || 3) * 1000;
+const pre = (Number(this._p().ringPre ?? 1.5) || 0) * 1000;
+const exd = (Number(this._p().ringExp ?? 0.8) || 0.8) * 1000;
+const gap = (Number(this._p().ringGap ?? 0.08) || 0.08) * 1000;
+const textFirst = String(this._p().ringLoop ?? "Prima").indexOf("Prima") === 0;
+L.classList.remove("done"); this._collapse(); L.classList.add("stk");
+if (rm) { els.forEach((e) => { e.classList.add("on"); e.classList.remove("flip"); }); L.classList.remove("stk"); L.classList.add("done"); return; }
+if (deal.indexOf("scroll") > -1) { this._setP(0); this._onScroll(); return; }
+const one = deal.indexOf("Una") === 0;
+const run = () => {
+L.classList.remove("done"); L.classList.add("stk");
+this._later(() => {
+let end;
+if (one) {
+for (let k = 0; k < n; k++) this._later(() => { const e = els[n - 1 - k]; if (e) { e.classList.add("on"); e.classList.remove("flip"); } if (k === n - 1) L.classList.remove("stk"); }, k * gap);
+end = (n - 1) * gap + exd;
+} else {
+els.forEach((e, i) => this._later(() => { e.classList.add("on"); e.classList.remove("flip"); }, i * 10));
+this._later(() => L.classList.remove("stk"), 120);
+end = exd + 10 * n;
+}
+this._later(() => L.classList.add("done"), end);
+if (loop) this._later(() => {
+L.classList.remove("done");
+if (textFirst) this._later(() => { this._collapse(); this._later(run, exd + 150); }, 450);
+else { this._collapse(); this._later(run, exd + 150); }
+}, end + hold);
+}, pre);
+};
+run();
+}
+_start() {
+this._clear();
+this._key = [this._p().cmp, this._p().mov, this._p().inn, this._p().when, this._p().gap, this._p().hold, this._p().ringStack, this._p().ringDeal, this._p().ringPre, this._p().ringGap, this._p().ringExp, this._p().ringLoop, this._p().ringOr].join("|");
+if (String(this._p().cmp ?? "").indexOf("Cerchio") === 0) { this._ring(); return; }
+const L = this._lab; if (!L) return;
+const els = this._els(); const mode = this._mode();
+const rm = (() => { try { return window.matchMedia("(prefers-reduced-motion: reduce)").matches; } catch (e) { return false; } })();
+L.classList.remove("out");
+els.forEach((e) => { e.classList.remove("flip"); e.classList.remove("on"); });
+if (mode === "still" || rm) { els.forEach((e) => e.classList.add("on")); return; }
+const gap = (Number(this._p().gap ?? 0.25) || 0.25) * 1000;
+const hold = (Number(this._p().hold ?? 3) || 3) * 1000;
+const loop = String(this._p().when ?? "In loop").indexOf("loop") > -1;
+if (mode === "flip") {
+els.forEach((e) => e.classList.add("on"));
+const ord = this._shuf(els.length); let k = 0;
+const step = () => {
+const e = els[ord[k % els.length]]; if (e) e.classList.toggle("flip");
+k++;
+if (!loop && k >= els.length * 2) return;
+if (loop && k % els.length === 0) { this._later(step, hold); return; }
+this._later(step, Math.max(250, gap * 2.5));
+};
+this._later(step, 500);
+return;
+}
+const run = () => {
+L.classList.remove("out");
+const ord = this._shuf(els.length);
+ord.forEach((idx, k) => this._later(() => { const e = els[idx]; if (e) e.classList.add("on"); }, 250 + k * gap));
+if (loop) this._later(() => {
+L.classList.add("out");
+els.forEach((e) => { e.classList.remove("on"); e.classList.remove("flip"); });
+this._later(run, mode === "spr" ? 1100 : 700);
+}, 250 + els.length * gap + hold);
+};
+this._later(run, 200);
+}
+renderVals() {
+const p = this._p();
+const cm = String(p.cmp ?? "Come"); const key = cm.indexOf("Cerchio") === 0 ? "E" : cm.indexOf("Ventaglio") === 0 ? "B" : cm.indexOf("Tre mazzi") === 0 ? "C" : cm.indexOf("In fila") === 0 ? "D" : "A";
+const sz = (Number(p.size ?? 100) || 100) / 100;
+let list = COMP[key];
+if (key === "E") {
+const rt = String(p.ratio ?? "16:9").split(":").map(Number); const hw = (rt[1] || 9) / (rt[0] || 16);
+const R = (Number(p.ringD ?? 115) || 115) / 2, ori = String(p.ringOr ?? "A raggiera");
+list = list.map((c) => { const t = c.t * Math.PI / 180; const r = ori.indexOf("bordo") > -1 ? c.t + 90 : ori.indexOf("dritte") > -1 ? 0 : c.t; return Object.assign({}, c, { x: Math.round((50 + R * Math.sin(t) * hw) * 10) / 10, y: Math.round((50 - R * Math.cos(t)) * 10) / 10, r: Math.round((((r + 180) % 360 + 360) % 360 - 180) * 10) / 10 }); });
+}
+if (key === "B") {
+const n = list.length, open = Number(p.fanOpen ?? 72) || 0, curve = Math.max(0, Math.min(100, Number(p.fanCurve ?? 85)));
+const R = 60 + (100 - curve) * 3.4;
+const pts = list.map((c, i) => { const a = n > 1 ? -open / 2 + i * open / (n - 1) : 0; const r = a * Math.PI / 180; return { c, a, x: 50 + R * Math.sin(r) * 0.5625, y: -R * Math.cos(r) }; });
+const ys = pts.map((q) => q.y); const mid = (Math.min.apply(null, ys) + Math.max.apply(null, ys)) / 2;
+list = pts.map((q) => Object.assign({}, q.c, { x: Math.round(q.x * 10) / 10, y: Math.round((50 + q.y - mid) * 10) / 10, r: Math.round(q.a * 10) / 10 }));
+}
+const cards = list.map((c, i) => ({
+i: String(i), a: c.a, b: c.b,
+st: "--x: " + c.x + "%; --y: " + c.y + "%; --w: " + c.w + "%; --r: " + c.r + "deg; --pr: " + (((i * 37) % 13) - 6) + "deg; --z: " + (i + 1) + "; --k: " + (key === "E" ? (i * 0.9).toFixed(1) : 0) + "; --sz: " + sz,
+}));
+const m = this._mode();
+const inn = String(p.inn ?? "Pop");
+const isRing = key === "E";
+const rd = String(p.ringDeal ?? "Una");
+const ringCls = isRing ? " ring" + (String(p.ringStack ?? "Tre").indexOf("Tre") === 0 ? " st-tri" : "") + (rd.indexOf("scroll") > -1 ? " r-scr" : "") + ((p.ringText ?? true) ? " tx" : "") : "";
+const clCls = "cl" + (isRing ? "" : m === "app" ? " m-app" : m === "spr" ? " m-spr" : "") + (inn.indexOf("Dissolvenza") === 0 ? " i-fade" : inn.indexOf("Cadono") === 0 ? " i-drop" : " i-pop") + ((p.hover ?? false) ? " hov" : "") + ringCls;
+return { cards, clCls, labRef: this._labRef, bg: p.bg ?? "#141414", replay: this._replay, stkY: STK.y, stkR: STK.r, stkG: STK.g, clSt: "aspect-ratio: " + String(p.ratio ?? "16:9").replace(":", " / ") + "; background: " + (p.bg ?? "#141414") + "; --sz: " + sz + "; --exd: " + (Number(p.ringExp ?? 0.8) || 0.8) + "s" };
+}
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,1164 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Values · fronte e retro (componente)</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+@font-face{font-family:"Aspekta";src:url("assets/ab6eacf3d025c34affbfc7bc610ade43.woff2") format("woff2");font-weight:50 1000;font-style:normal;font-display:swap}
+
+/* design system «Marta Marino — Experimental»: bianco, nero #111, grigio #767676, righe 16%, margini 16, gutter 20, angoli vivi, curva unica */
+.vr{--bg:#ffffff;--fg:#111111;--mu:#767676;--dim:rgba(17,17,17,.2);--dim2:rgba(17,17,17,.08);--rule:rgba(17,17,17,.16);--crule:rgba(17,17,17,.16);--ez:cubic-bezier(.22,.61,.36,1);--M:16px;background:var(--bg);color:var(--fg);font-family:"Aspekta",system-ui,-apple-system,"Segoe UI",sans-serif;font-weight:400;-webkit-font-smoothing:antialiased;overflow-x:clip}
+.vr.dk{--bg:#1c1c1b;--fg:#f2f2f0;--mu:#8e8e8a;--dim:rgba(242,242,240,.22);--dim2:rgba(242,242,240,.08);--rule:rgba(242,242,240,.16);--crule:rgba(242,242,240,.24)}
+.vr *{box-sizing:border-box}
+:where(.vr) :where(p,.vr h1,.vr h2,.vr h3){margin:0;font-weight:inherit}
+.vr :focus-visible{outline:2px solid currentColor;outline-offset:3px}
+.vr .g12{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:20px}
+.vr .lb{font-size:13px;line-height:1.2;font-weight:550;letter-spacing:.03em;text-transform:uppercase;color:var(--mu)}
+.vr .lb.ink{color:var(--fg)}
+.vr .btn{display:inline-flex;gap:6px;font:inherit;font-size:13px;line-height:1.2;font-weight:600;letter-spacing:.03em;text-transform:uppercase;background:none;border:0;padding:0;margin:0;color:var(--fg);cursor:pointer;min-height:28px;align-items:center}
+.vr .btn svg{width:10px;height:10px;flex-shrink:0;color:var(--mu);transition:transform .3s var(--ez)}
+.vr .btn:hover svg{transform:translate(2px,-1px)}
+.vr .btn.sel{color:var(--mu);cursor:default}
+.vr .btn.sel svg{display:none}
+
+/* annotazioni (non fanno parte del sito) */
+.vr .rl{position:absolute;left:0;right:0;top:0;height:1px;background:var(--rule);transform-origin:left center;transition:transform .6s var(--ez)}
+.vr.ln-draw .ob:not(.in) .rl{transform:scaleX(0)}
+
+/* ── griglia delle varianti ── */
+.vr .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+
+/* ── palco ── */
+.vr .sx{position:relative;padding:0 var(--M)}
+.vr .stage-wrap{position:relative;height:var(--wrap);margin:0 calc(var(--M) * -1)}
+.vr .stage{position:sticky;top:0;height:100vh;overflow:hidden}
+.vr .lane{position:absolute;inset:0}
+.vr .lane.p3{perspective:var(--persp,1400px);perspective-origin:50% 50%}
+.vr .card{position:absolute;left:50%;top:50%;width:var(--cw);height:var(--chh);margin-left:calc(var(--cw) / -2);margin-top:calc(var(--chh) / -2);container-type:size;rotate:var(--r,0deg);will-change:transform;transition:transform .6s var(--ez),rotate .6s var(--ez)}
+.vr .card.live{transition:none}
+.vr .card.up{transform:translateY(-18px);rotate:0deg}
+.vr .card:not(.top):not(.live):not(.fl):hover{transform:translateY(-6px)}
+.vr .card .shade{position:absolute;inset:0;z-index:6;background:#111;pointer-events:none;opacity:var(--sh,0)}
+.vr .c-hit{position:absolute;inset:0;z-index:7;display:block;width:100%;height:100%;background:transparent;border:0;padding:0;margin:0;cursor:pointer;color:inherit}
+.vr .cy{position:absolute;inset:0;pointer-events:none;transform-style:preserve-3d}
+.vr .cy-pos{position:absolute;transform-style:preserve-3d}
+.vr .cy-fade{position:absolute;inset:0;z-index:150;pointer-events:none}
+.vr .card.hx{transform-origin:100% 50%}
+.vr .arc-txt{position:absolute;left:50%;transform:translateX(-50%);z-index:150;display:flex;flex-direction:column;align-items:center;gap:8px;text-align:center;pointer-events:none}
+.vr .arc-num{font-variant-numeric:tabular-nums}
+.vr .card.dsh{filter:drop-shadow(0 22px 28px rgba(17,17,17,.16))}
+.vr .dots{position:absolute;left:50%;bottom:52px;transform:translateX(-50%);z-index:160;display:flex;gap:2px}
+.vr .dot{width:24px;height:28px;display:grid;place-items:center;background:none;border:0;padding:0;cursor:pointer}
+.vr .dot span{display:block;width:6px;height:6px;border-radius:50%;background:var(--mu);opacity:.45;transition:width .3s var(--ez),opacity .3s var(--ez),border-radius .3s var(--ez)}
+.vr .dot.on span{width:18px;border-radius:3px;opacity:1;background:var(--fg)}
+.vr .cy-tile{position:absolute;inset:0;transform-style:preserve-3d;will-change:transform;visibility:hidden}
+.vr .cy-sl{position:absolute;top:0;height:100%;overflow:hidden;backface-visibility:hidden}
+.vr .cy-in{position:absolute;top:0;container-type:size}
+.vr .cy-tile .zb-f{opacity:var(--tx,1)}
+/* in fondo allo schermo: etichetta, conteggio, invito (come la galleria di About) */
+.vr .sbar{position:absolute;left:var(--M);right:var(--M);bottom:16px;z-index:420;pointer-events:none}
+.vr .sbar.sab{display:grid;grid-template-columns:1fr auto 1fr;align-items:baseline}
+.vr .sbar.sab .bl-c{justify-self:end}
+.vr .sbar.col{display:flex;flex-direction:column;align-items:center;gap:6px;text-align:center}
+.vr .sbar.row{display:flex;justify-content:center;align-items:baseline;gap:20px}
+.vr .sbar:not(.sab) span:empty{display:none}
+.vr .bl-n{font-variant-numeric:tabular-nums}
+/* card aperta: va al centro, si allarga e si gira */
+.vr .scrim{position:absolute;inset:0;z-index:400;display:block;width:100%;height:100%;border:0;padding:0;margin:0;background:transparent;cursor:default;opacity:0;transition:opacity var(--fd,.7s) var(--ez)}
+.vr .scrim.in{opacity:1}
+.vr .scrim.dim{background:rgba(255,255,255,.72)}
+.vr.dk .scrim.dim{background:rgba(28,28,27,.72)}
+.vr .scrim.blur{-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);background:rgba(255,255,255,.2)}
+.vr.dk .scrim.blur{background:rgba(28,28,27,.2)}
+.vr .fx{position:absolute;z-index:410;container-type:size;transform-origin:50% 50%;transition:transform var(--fd,.7s) var(--ez)}
+.vr .card.fxh .fc{visibility:hidden}
+.vr .bt{position:fixed;left:0;top:0;z-index:300;pointer-events:none;width:92px;height:92px;margin:-46px 0 0 -46px;border-radius:50%;background:#fff;mix-blend-mode:difference;color:#000;display:grid;place-items:center;text-align:center;font-size:11px;line-height:1.1;font-weight:600;letter-spacing:.03em;text-transform:uppercase;padding:0 12px;opacity:0;scale:.6;transition:opacity .3s var(--ez),scale .3s var(--ez)}
+.vr .bt.on{opacity:1;scale:1}
+
+/* ── la card fronte/retro (stessa per griglia e palco) ── */
+.vr .fc{--u:calc(100cqmin / 280);--P:calc(var(--u) * 16);position:absolute;inset:0;perspective:calc(var(--u) * 900);font-family:"Aspekta",system-ui,sans-serif;font-weight:500;color:#111111;pointer-events:none}
+.vr .fc-in{position:absolute;inset:0;transform-style:preserve-3d;transition:transform var(--fd,.7s) var(--ez)}
+.vr .fc-f,.vr .fc-b{position:absolute;inset:0;overflow:hidden;backface-visibility:hidden;-webkit-backface-visibility:hidden}
+.vr .fc-b{transform:rotateY(180deg);background:var(--bk);color:var(--tk)}
+.vr .fc.m-turn.on .fc-in{transform:rotateY(180deg)}
+.vr .fc.m-lift.on .fc-in{transform:translateZ(calc(var(--u) * 80)) rotateY(180deg)}
+.vr .fc.m-lift.on .fc-b{box-shadow:0 30px 50px -24px rgba(17,17,17,.45)}
+.vr .card.dsh .fc-f,.vr .card.dsh .fc-b{box-shadow:0 18px 40px -18px rgba(17,17,17,.35),0 2px 6px rgba(17,17,17,.08)}
+.vr .ww.l-top .za{box-shadow:inset 0 -1px 0 rgba(17,17,17,.16)}
+.vr .ww.l-side .za{box-shadow:inset -1px 0 0 rgba(17,17,17,.16)}
+.vr .hw .fc-f,.vr .hw .fc-b{outline:1px solid var(--crule);outline-offset:-1px}
+/* zone */
+.vr .za{position:absolute;overflow:hidden;background:var(--a)}
+.vr .zb{position:absolute;color:var(--tb)}
+.vr .zb-f,.vr .zb-b{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden}
+.vr .zb-f{background:var(--b)}
+.vr .zb-b{display:none;background:var(--bk);color:var(--tk)}
+.vr .l-top .za{left:0;right:0;top:0;height:var(--sp)}
+.vr .l-top .zb{left:0;right:0;top:var(--sp);bottom:0}
+.vr .l-side .za{left:0;top:0;bottom:0;width:var(--sp)}
+.vr .l-side .zb{top:0;right:0;bottom:0;left:var(--sp)}
+.vr .l-over .za,.vr .l-under .za{inset:0}
+.vr .l-over .zb{left:0;right:0;top:0;height:34%;color:var(--ta)}
+.vr .l-under .zb{left:0;right:0;bottom:0;height:34%;color:var(--ta)}
+.vr .l-over .zb-f,.vr .l-under .zb-f{background:transparent}
+/* illustrazione */
+.vr .ill{position:absolute;left:calc(var(--u) * 14);top:calc(var(--u) * 14);width:calc(100% - var(--u) * 28);height:calc(100% - var(--u) * 28);overflow:visible;transform:scale(var(--isc,1))}
+.vr .l-over .ill{top:32%;height:calc(68% - var(--u) * 14)}
+.vr .l-under .ill{height:calc(66% - var(--u) * 14)}
+/* testi del fronte */
+.vr .fc .num,.vr .fc .cue{position:absolute;top:var(--P);font-size:calc(var(--u) * 11);line-height:1.2;font-weight:550;letter-spacing:.03em;text-transform:uppercase;opacity:.62;white-space:nowrap}
+.vr .fc .num{left:var(--P)}
+.vr .fc .cue{right:var(--P)}
+.vr .nn .zb-f .num{display:none}
+.vr .ttl{position:absolute;left:var(--P);right:var(--P);bottom:calc(var(--P) - var(--u) * 2);font-size:calc(var(--u) * var(--ts));font-weight:var(--tw);line-height:1;letter-spacing:-.02em;text-wrap:balance}
+.vr .c-low .ttl{text-transform:lowercase}
+.vr .c-up .ttl{text-transform:uppercase;letter-spacing:0;line-height:1.04}
+.vr .cn{display:none;position:absolute;width:calc(var(--u) * 8);height:calc(var(--u) * 8);border:0 solid currentColor;opacity:.55}
+.vr .crn .cn{display:block}
+.vr .crn .zb-f{--P:calc(var(--u) * 22)}
+.vr .cn.c1{left:calc(var(--u) * 9);top:calc(var(--u) * 9);border-left-width:1px;border-top-width:1px}
+.vr .cn.c2{right:calc(var(--u) * 9);top:calc(var(--u) * 9);border-right-width:1px;border-top-width:1px}
+.vr .cn.c3{left:calc(var(--u) * 9);bottom:calc(var(--u) * 9);border-left-width:1px;border-bottom-width:1px}
+.vr .cn.c4{right:calc(var(--u) * 9);bottom:calc(var(--u) * 9);border-right-width:1px;border-bottom-width:1px}
+/* biglietto: tratteggio e tacche */
+.vr .perf,.vr .nt{display:none;position:absolute;pointer-events:none}
+.vr .perf{z-index:4;border:0 dashed var(--pf)}
+.vr .tk.l-top .perf{display:block;left:calc(var(--u) * 12);right:calc(var(--u) * 12);top:var(--sp);height:0;border-top-width:1px}
+.vr .tk.l-side .perf{display:block;top:calc(var(--u) * 12);bottom:calc(var(--u) * 12);left:var(--sp);width:0;border-left-width:1px}
+.vr .nt{z-index:5;width:calc(var(--u) * 16);height:calc(var(--u) * 16);border-radius:50%;background:var(--bg)}
+.vr .tk.l-top .nt{display:block;top:calc(var(--sp) - var(--u) * 8)}
+.vr .tk.l-top .nt.n1{left:calc(var(--u) * -8)}
+.vr .tk.l-top .nt.n2{right:calc(var(--u) * -8)}
+.vr .tk.l-side .nt{display:block;left:calc(var(--sp) - var(--u) * 8)}
+.vr .tk.l-side .nt.n1{top:calc(var(--u) * -8)}
+.vr .tk.l-side .nt.n2{bottom:calc(var(--u) * -8)}
+/* retro */
+.vr .bh{position:absolute;left:var(--P);right:var(--P);top:calc(var(--P) + var(--u) * 22);font-size:calc(var(--u) * 15);line-height:1.1;font-weight:550;letter-spacing:-.01em}
+.vr .bx{position:absolute;left:var(--P);right:var(--P);bottom:var(--P);margin:0;font-size:calc(var(--u) * var(--bs,14.5));line-height:1.32;font-weight:500;letter-spacing:-.01em;text-wrap:pretty}
+.vr .zb-b .bh{top:var(--P);left:calc(var(--P) + var(--u) * 34);font-size:calc(var(--u) * 11);line-height:1.2;letter-spacing:.03em;text-transform:uppercase;opacity:.62}
+.vr .zb-b .bx{font-size:calc(var(--u) * var(--bs,14.5) * .86)}
+/* titolo del retro grande come sul fronte (tweak) */
+.vr .btl .fc-b .bh{font-size:calc(var(--u) * var(--ts));font-weight:var(--tw);line-height:1;letter-spacing:-.02em;text-wrap:balance}
+.vr .btl .zb-b .bh{left:var(--P);top:calc(var(--P) + var(--u) * 20);font-size:calc(var(--u) * var(--ts) * .8);font-weight:var(--tw);line-height:1;letter-spacing:-.02em;text-transform:none;opacity:1}
+.vr .btl.c-low .fc-b .bh,.vr .btl.c-low .zb-b .bh{text-transform:lowercase}
+.vr .btl.c-up .fc-b .bh,.vr .btl.c-up .zb-b .bh{text-transform:uppercase;letter-spacing:0}
+/* si piega lungo il tratteggio: la parte del titolo è un lembo con il testo dietro */
+.vr .fc.m-fold .fc-b{display:none}
+.vr .fc.m-fold .fc-f{overflow:visible;transform-style:preserve-3d}
+.vr .fc.m-fold .za{z-index:1}
+.vr .fc.m-fold .zb{z-index:3;transform-style:preserve-3d;transition:transform var(--fd,.7s) var(--ez)}
+.vr .fc.m-fold .zb-b{display:block}
+.vr .fc.m-fold.l-top .zb{transform-origin:50% 0}
+.vr .fc.m-fold.l-top .zb-b{transform:rotateX(180deg)}
+.vr .fc.m-fold.l-top.on .zb{transform:rotateX(180deg)}
+.vr .fc.m-fold.l-side .zb{transform-origin:0 50%}
+.vr .fc.m-fold.l-side .zb-b{transform:rotateY(180deg)}
+.vr .fc.m-fold.l-side.on .zb{transform:rotateY(-180deg)}
+
+body[data-dc-editor-on]:not([data-dc-editor-tool="interact"]) .vr .rl{transform:none !important}
+@media (prefers-reduced-motion:reduce){.vr *{transition:none !important}.vr .rl{transform:none !important}}
+
+@media (max-width:760px){
+.vr .stage-wrap{height:auto !important;margin:0}
+.vr .stage{position:relative;height:auto;overflow:visible;padding:96px 0 48px}
+.vr .lane{position:relative;inset:auto;transform:none !important}
+.vr .card{position:relative;left:auto;top:auto;margin:0 auto 16px;width:100%;height:auto;aspect-ratio:var(--car);translate:none !important;rotate:none !important;transform:none !important;opacity:1 !important;visibility:visible !important}
+.vr.cv .card{max-width:340px}
+}
+
+/* Home · Values fronte e retro: la sezione resta a tutta larghezza; niente riga di chiusura */
+.vr.fvx{min-height:0;background:transparent}
+.vr.fvx .sx{padding:0}
+.vr.fvx .stage-wrap{margin:0}
+.vr .fv-miss{position:absolute;left:var(--M);top:16px;z-index:430;text-transform:none;letter-spacing:-.01em;pointer-events:none}
+</style>
+</helmet>
+<div class="{{rootCls}}" ref="{{rootRef}}" style="width: 100%; min-height: 100%; --cw: {{cw}}; --chh: {{chh}}; --wrap: {{wrap}}; --car: {{car}};">
+
+<svg width="0" height="0" style="position: absolute;" aria-hidden="true" focusable="false"><defs><symbol id="i-dm-1" viewBox="0 0 200 200"><path style="fill:var(--id)" d="M18 7.7a5.1 5.1 0 1 0 10.2 0a5.1 5.1 0 1 0 -10.2 0M33.4 7.7a5.1 5.1 0 1 0 10.2 0a5.1 5.1 0 1 0 -10.2 0M48.8 7.7a5.1 5.1 0 1 0 10.2 0a5.1 5.1 0 1 0 -10.2 0M64.2 7.7a5.1 5.1 0 1 0 10.2 0a5.1 5.1 0 1 0 -10.2 0M79.5 7.7a5.1 5.1 0 1 0 10.2 0a5.1 5.1 0 1 0 -10.2 0M110.3 7.7a5.1 5.1 0 1 0 10.2 0a5.1 5.1 0 1 0 -10.2 0M125.7 7.7a5.1 5.1 0 1 0 10.2 0a5.1 5.1 0 1 0 -10.2 0M141.1 7.7a5.1 5.1 0 1 0 10.2 0a5.1 5.1 0 1 0 -10.2 0M156.5 7.7a5.1 5.1 0 1 0 10.2 0a5.1 5.1 0 1 0 -10.2 0M171.8 7.7a5.1 5.1 0 1 0 10.2 0a5.1 5.1 0 1 0 -10.2 0M2.6 23.1a5.1 5.1 0 1 0 10.2 0a5.1 5.1 0 1 0 -10.2 0M33.4 23.1a5.1 5.1 0 1 0 10.2 0a5.1 5.1 0 1 0 -10.2 0M48.8 23.1a5.1 5.1 0 1 0 10.2 0a5.1 5.1 0 1 0 -10.2 0M64.2 23.1a5.1 5.1 0 1 0 10.2 0a5.1 5.1 0 1 0 -10.2 0M79.5 23.1a5.1 5.1 0 1 0 10.2 0a5.1 5.1 0 1 0 -10.2 0M110.3 23.1a5.1 5.1 0 1 0 10.2 0a5.1 5.1 0 1 0 -10.2 0M125.7 23.1a5.1 5.1 0 1 0 10.2 0a5.1 5.1 0 1 0 -10.2 0M141.1 23.1a5.1 5.1 0 1 0 10.2 0a5.1 5.1 0 1 0 -10.2 0M156.5 23.1a5.1 5.1 0 1 0 10.2 0a5.1 5.1 0 1 0 -10.2 0M187.2 23.1a5.1 5.1 0 1 0 10.2 0a5.1 5.1 0 1 0 -10.2 0M2.6 38.5a5.1 5.1 0 1 0 10.2 0a5.1 5.1 0 1 0 -10.2 0M18 38.5a5.1 5.1 0 1 0 10.2 0a5.1 5.1 0 1 0 -10.2 0M48.8 38.5a5.1 5.1 0 1 0 10.2 0a5.1 5.1 0 1 0 -10.2 0M64.2 38.5a5.1 5.1 0 1 0 10.2 0a5.1 5.1 0 1 0 -10.2 0M79.5 38.5a5.1 5.1 0 1 0 10.2 0a5.1 5.1 0 1 0 -10.2 0M110.3 38.5a5.1 5.1 0 1 0 10.2 0a5.1 5.1 0 1 0 -10.2 0M125.7 38.5a5.1 5.1 0 1 0 10.2 0a5.1 5.1 0 1 0 -10.2 0M141.1 38.5a5.1 5.1 0 1 0 10.2 0a5.1 5.1 0 1 0 -10.2 0M171.8 38.5a5.1 5.1 0 1 0 10.2 0a5.1 5.1 0 1 0 -10.2 0M187.2 38.5a5.1 5.1 0 1 0 10.2 0a5.1 5.1 0 1 0 -10.2 0M2.6 53.8a5.1 5.1 0 1 0 10.2 0a5.1 5.1 0 1 0 -10.2 0M18 53.8a5.1 5.1 0 1 0 10.2 0a5.1 5.1 0 1 0 -10.2 0M33.4 53.8a5.1 5.1 0 1 0 10.2 0a5.1 5.1 0 1 0 -10.2 0M64.2 53.8a5.1 5.1 0 1 0 10.2 0a5.1 5.1 0 1 0 -10.2 0M79.5 53.8a5.1 5.1 0 1 0 10.2 0a5.1 5.1 0 1 0 -10.2 0M110.3 53.8a5.1 5.1 0 1 0 10.2 0a5.1 5.1 0 1 0 -10.2 0M125.7 53.8a5.1 5.1 0 1 0 10.2 0a5.1 5.1 0 1 0 -10.2 0M156.5 53.8a5.1 5.1 0 1 0 10.2 0a5.1 5.1 0 1 0 -10.2 0M171.8 53.8a5.1 5.1 0 1 0 10.2 0a5.1 5.1 0 1 0 -10.2 0M187.2 53.8a5.1 5.1 0 1 0 10.2 0a5.1 5.1 0 1 0 -10.2 0M2.6 69.2a5.1 5.1 0 1 0 10.2 0a5.1 5.1 0 1 0 -10.2 0M18 69.2a5.1 5.1 0 1 0 10.2 0a5.1 5.1 0 1 0 -10.2 0M33.4 69.2a5.1 5.1 0 1 0 10.2 0a5.1 5.1 0 1 0 -10.2 0M48.8 69.2a5.1 5.1 0 1 0 10.2 0a5.1 5.1 0 1 0 -10.2 0M79.5 69.2a5.1 5.1 0 1 0 10.2 0a5.1 5.1 0 1 0 -10.2 0M94.9 69.2a5.1 5.1 0 1 0 10.2 0a5.1 5.1 0 1 0 -10.2 0M110.3 69.2a5.1 5.1 0 1 0 10.2 0a5.1 5.1 0 1 0 -10.2 0M141.1 69.2a5.1 5.1 0 1 0 10.2 0a5.1 5.1 0 1 0 -10.2 0M156.5 69.2a5.1 5.1 0 1 0 10.2 0a5.1 5.1 0 1 0 -10.2 0M171.8 69.2a5.1 5.1 0 1 0 10.2 0a5.1 5.1 0 1 0 -10.2 0M187.2 69.2a5.1 5.1 0 1 0 10.2 0a5.1 5.1 0 1 0 -10.2 0M2.6 84.6a5.1 5.1 0 1 0 10.2 0a5.1 5.1 0 1 0 -10.2 0M18 84.6a5.1 5.1 0 1 0 10.2 0a5.1 5.1 0 1 0 -10.2 0M33.4 84.6a5.1 5.1 0 1 0 10.2 0a5.1 5.1 0 1 0 -10.2 0M48.8 84.6a5.1 5.1 0 1 0 10.2 0a5.1 5.1 0 1 0 -10.2 0M64.2 84.6a5.1 5.1 0 1 0 10.2 0a5.1 5.1 0 1 0 -10.2 0M125.7 84.6a5.1 5.1 0 1 0 10.2 0a5.1 5.1 0 1 0 -10.2 0M141.1 84.6a5.1 5.1 0 1 0 10.2 0a5.1 5.1 0 1 0 -10.2 0M156.5 84.6a5.1 5.1 0 1 0 10.2 0a5.1 5.1 0 1 0 -10.2 0M171.8 84.6a5.1 5.1 0 1 0 10.2 0a5.1 5.1 0 1 0 -10.2 0M187.2 84.6a5.1 5.1 0 1 0 10.2 0a5.1 5.1 0 1 0 -10.2 0M64.2 100a5.1 5.1 0 1 0 10.2 0a5.1 5.1 0 1 0 -10.2 0M125.7 100a5.1 5.1 0 1 0 10.2 0a5.1 5.1 0 1 0 -10.2 0M2.6 115.4a5.1 5.1 0 1 0 10.2 0a5.1 5.1 0 1 0 -10.2 0M18 115.4a5.1 5.1 0 1 0 10.2 0a5.1 5.1 0 1 0 -10.2 0M33.4 115.4a5.1 5.1 0 1 0 10.2 0a5.1 5.1 0 1 0 -10.2 0M48.8 115.4a5.1 5.1 0 1 0 10.2 0a5.1 5.1 0 1 0 -10.2 0M64.2 115.4a5.1 5.1 0 1 0 10.2 0a5.1 5.1 0 1 0 -10.2 0M125.7 115.4a5.1 5.1 0 1 0 10.2 0a5.1 5.1 0 1 0 -10.2 0M141.1 115.4a5.1 5.1 0 1 0 10.2 0a5.1 5.1 0 1 0 -10.2 0M156.5 115.4a5.1 5.1 0 1 0 10.2 0a5.1 5.1 0 1 0 -10.2 0M171.8 115.4a5.1 5.1 0 1 0 10.2 0a5.1 5.1 0 1 0 -10.2 0M187.2 115.4a5.1 5.1 0 1 0 10.2 0a5.1 5.1 0 1 0 -10.2 0M2.6 130.8a5.1 5.1 0 1 0 10.2 0a5.1 5.1 0 1 0 -10.2 0M18 130.8a5.1 5.1 0 1 0 10.2 0a5.1 5.1 0 1 0 -10.2 0M33.4 130.8a5.1 5.1 0 1 0 10.2 0a5.1 5.1 0 1 0 -10.2 0M48.8 130.8a5.1 5.1 0 1 0 10.2 0a5.1 5.1 0 1 0 -10.2 0M79.5 130.8a5.1 5.1 0 1 0 10.2 0a5.1 5.1 0 1 0 -10.2 0M94.9 130.8a5.1 5.1 0 1 0 10.2 0a5.1 5.1 0 1 0 -10.2 0M110.3 130.8a5.1 5.1 0 1 0 10.2 0a5.1 5.1 0 1 0 -10.2 0M141.1 130.8a5.1 5.1 0 1 0 10.2 0a5.1 5.1 0 1 0 -10.2 0M156.5 130.8a5.1 5.1 0 1 0 10.2 0a5.1 5.1 0 1 0 -10.2 0M171.8 130.8a5.1 5.1 0 1 0 10.2 0a5.1 5.1 0 1 0 -10.2 0M187.2 130.8a5.1 5.1 0 1 0 10.2 0a5.1 5.1 0 1 0 -10.2 0M2.6 146.2a5.1 5.1 0 1 0 10.2 0a5.1 5.1 0 1 0 -10.2 0M18 146.2a5.1 5.1 0 1 0 10.2 0a5.1 5.1 0 1 0 -10.2 0M33.4 146.2a5.1 5.1 0 1 0 10.2 0a5.1 5.1 0 1 0 -10.2 0M64.2 146.2a5.1 5.1 0 1 0 10.2 0a5.1 5.1 0 1 0 -10.2 0M79.5 146.2a5.1 5.1 0 1 0 10.2 0a5.1 5.1 0 1 0 -10.2 0M110.3 146.2a5.1 5.1 0 1 0 10.2 0a5.1 5.1 0 1 0 -10.2 0M125.7 146.2a5.1 5.1 0 1 0 10.2 0a5.1 5.1 0 1 0 -10.2 0M156.5 146.2a5.1 5.1 0 1 0 10.2 0a5.1 5.1 0 1 0 -10.2 0M171.8 146.2a5.1 5.1 0 1 0 10.2 0a5.1 5.1 0 1 0 -10.2 0M187.2 146.2a5.1 5.1 0 1 0 10.2 0a5.1 5.1 0 1 0 -10.2 0M2.6 161.5a5.1 5.1 0 1 0 10.2 0a5.1 5.1 0 1 0 -10.2 0M18 161.5a5.1 5.1 0 1 0 10.2 0a5.1 5.1 0 1 0 -10.2 0M48.8 161.5a5.1 5.1 0 1 0 10.2 0a5.1 5.1 0 1 0 -10.2 0M64.2 161.5a5.1 5.1 0 1 0 10.2 0a5.1 5.1 0 1 0 -10.2 0M79.5 161.5a5.1 5.1 0 1 0 10.2 0a5.1 5.1 0 1 0 -10.2 0M110.3 161.5a5.1 5.1 0 1 0 10.2 0a5.1 5.1 0 1 0 -10.2 0M125.7 161.5a5.1 5.1 0 1 0 10.2 0a5.1 5.1 0 1 0 -10.2 0M141.1 161.5a5.1 5.1 0 1 0 10.2 0a5.1 5.1 0 1 0 -10.2 0M171.8 161.5a5.1 5.1 0 1 0 10.2 0a5.1 5.1 0 1 0 -10.2 0M187.2 161.5a5.1 5.1 0 1 0 10.2 0a5.1 5.1 0 1 0 -10.2 0M2.6 176.9a5.1 5.1 0 1 0 10.2 0a5.1 5.1 0 1 0 -10.2 0M33.4 176.9a5.1 5.1 0 1 0 10.2 0a5.1 5.1 0 1 0 -10.2 0M48.8 176.9a5.1 5.1 0 1 0 10.2 0a5.1 5.1 0 1 0 -10.2 0M64.2 176.9a5.1 5.1 0 1 0 10.2 0a5.1 5.1 0 1 0 -10.2 0M79.5 176.9a5.1 5.1 0 1 0 10.2 0a5.1 5.1 0 1 0 -10.2 0M110.3 176.9a5.1 5.1 0 1 0 10.2 0a5.1 5.1 0 1 0 -10.2 0M125.7 176.9a5.1 5.1 0 1 0 10.2 0a5.1 5.1 0 1 0 -10.2 0M141.1 176.9a5.1 5.1 0 1 0 10.2 0a5.1 5.1 0 1 0 -10.2 0M156.5 176.9a5.1 5.1 0 1 0 10.2 0a5.1 5.1 0 1 0 -10.2 0M187.2 176.9a5.1 5.1 0 1 0 10.2 0a5.1 5.1 0 1 0 -10.2 0M18 192.3a5.1 5.1 0 1 0 10.2 0a5.1 5.1 0 1 0 -10.2 0M33.4 192.3a5.1 5.1 0 1 0 10.2 0a5.1 5.1 0 1 0 -10.2 0M48.8 192.3a5.1 5.1 0 1 0 10.2 0a5.1 5.1 0 1 0 -10.2 0M64.2 192.3a5.1 5.1 0 1 0 10.2 0a5.1 5.1 0 1 0 -10.2 0M79.5 192.3a5.1 5.1 0 1 0 10.2 0a5.1 5.1 0 1 0 -10.2 0M110.3 192.3a5.1 5.1 0 1 0 10.2 0a5.1 5.1 0 1 0 -10.2 0M125.7 192.3a5.1 5.1 0 1 0 10.2 0a5.1 5.1 0 1 0 -10.2 0M141.1 192.3a5.1 5.1 0 1 0 10.2 0a5.1 5.1 0 1 0 -10.2 0M156.5 192.3a5.1 5.1 0 1 0 10.2 0a5.1 5.1 0 1 0 -10.2 0M171.8 192.3a5.1 5.1 0 1 0 10.2 0a5.1 5.1 0 1 0 -10.2 0"></path><path style="fill:var(--ia)" d="M2 7.7a5.7 5.7 0 1 0 11.4 0a5.7 5.7 0 1 0 -11.4 0M94.3 7.7a5.7 5.7 0 1 0 11.4 0a5.7 5.7 0 1 0 -11.4 0M186.6 7.7a5.7 5.7 0 1 0 11.4 0a5.7 5.7 0 1 0 -11.4 0M17.4 23.1a5.7 5.7 0 1 0 11.4 0a5.7 5.7 0 1 0 -11.4 0M171.2 23.1a5.7 5.7 0 1 0 11.4 0a5.7 5.7 0 1 0 -11.4 0M32.8 38.5a5.7 5.7 0 1 0 11.4 0a5.7 5.7 0 1 0 -11.4 0M155.8 38.5a5.7 5.7 0 1 0 11.4 0a5.7 5.7 0 1 0 -11.4 0M2 100a5.7 5.7 0 1 0 11.4 0a5.7 5.7 0 1 0 -11.4 0M186.6 100a5.7 5.7 0 1 0 11.4 0a5.7 5.7 0 1 0 -11.4 0M32.8 161.5a5.7 5.7 0 1 0 11.4 0a5.7 5.7 0 1 0 -11.4 0M155.8 161.5a5.7 5.7 0 1 0 11.4 0a5.7 5.7 0 1 0 -11.4 0M17.4 176.9a5.7 5.7 0 1 0 11.4 0a5.7 5.7 0 1 0 -11.4 0M171.2 176.9a5.7 5.7 0 1 0 11.4 0a5.7 5.7 0 1 0 -11.4 0M2 192.3a5.7 5.7 0 1 0 11.4 0a5.7 5.7 0 1 0 -11.4 0M94.3 192.3a5.7 5.7 0 1 0 11.4 0a5.7 5.7 0 1 0 -11.4 0M186.6 192.3a5.7 5.7 0 1 0 11.4 0a5.7 5.7 0 1 0 -11.4 0"></path><path style="fill:var(--ia)" d="M94.3 23.1a5.7 5.7 0 1 0 11.4 0a5.7 5.7 0 1 0 -11.4 0M94.3 38.5a5.7 5.7 0 1 0 11.4 0a5.7 5.7 0 1 0 -11.4 0M48.2 53.8a5.7 5.7 0 1 0 11.4 0a5.7 5.7 0 1 0 -11.4 0M140.5 53.8a5.7 5.7 0 1 0 11.4 0a5.7 5.7 0 1 0 -11.4 0M17.4 100a5.7 5.7 0 1 0 11.4 0a5.7 5.7 0 1 0 -11.4 0M32.8 100a5.7 5.7 0 1 0 11.4 0a5.7 5.7 0 1 0 -11.4 0M155.8 100a5.7 5.7 0 1 0 11.4 0a5.7 5.7 0 1 0 -11.4 0M171.2 100a5.7 5.7 0 1 0 11.4 0a5.7 5.7 0 1 0 -11.4 0M48.2 146.2a5.7 5.7 0 1 0 11.4 0a5.7 5.7 0 1 0 -11.4 0M140.5 146.2a5.7 5.7 0 1 0 11.4 0a5.7 5.7 0 1 0 -11.4 0M94.3 161.5a5.7 5.7 0 1 0 11.4 0a5.7 5.7 0 1 0 -11.4 0M94.3 176.9a5.7 5.7 0 1 0 11.4 0a5.7 5.7 0 1 0 -11.4 0"></path><path style="fill:var(--ia)" d="M94.3 53.8a5.7 5.7 0 1 0 11.4 0a5.7 5.7 0 1 0 -11.4 0M63.5 69.2a5.7 5.7 0 1 0 11.4 0a5.7 5.7 0 1 0 -11.4 0M125.1 69.2a5.7 5.7 0 1 0 11.4 0a5.7 5.7 0 1 0 -11.4 0M78.9 84.6a5.7 5.7 0 1 0 11.4 0a5.7 5.7 0 1 0 -11.4 0M94.3 84.6a5.7 5.7 0 1 0 11.4 0a5.7 5.7 0 1 0 -11.4 0M109.7 84.6a5.7 5.7 0 1 0 11.4 0a5.7 5.7 0 1 0 -11.4 0M48.2 100a5.7 5.7 0 1 0 11.4 0a5.7 5.7 0 1 0 -11.4 0M78.9 100a5.7 5.7 0 1 0 11.4 0a5.7 5.7 0 1 0 -11.4 0M94.3 100a5.7 5.7 0 1 0 11.4 0a5.7 5.7 0 1 0 -11.4 0M109.7 100a5.7 5.7 0 1 0 11.4 0a5.7 5.7 0 1 0 -11.4 0M140.5 100a5.7 5.7 0 1 0 11.4 0a5.7 5.7 0 1 0 -11.4 0M78.9 115.4a5.7 5.7 0 1 0 11.4 0a5.7 5.7 0 1 0 -11.4 0M94.3 115.4a5.7 5.7 0 1 0 11.4 0a5.7 5.7 0 1 0 -11.4 0M109.7 115.4a5.7 5.7 0 1 0 11.4 0a5.7 5.7 0 1 0 -11.4 0M63.5 130.8a5.7 5.7 0 1 0 11.4 0a5.7 5.7 0 1 0 -11.4 0M125.1 130.8a5.7 5.7 0 1 0 11.4 0a5.7 5.7 0 1 0 -11.4 0M94.3 146.2a5.7 5.7 0 1 0 11.4 0a5.7 5.7 0 1 0 -11.4 0"></path></symbol>
+<symbol id="i-dm-1-a" viewBox="0 0 200 200"><path style="fill:var(--id)" d="M18 7.7a5.1 5.1 0 1 0 10.2 0a5.1 5.1 0 1 0 -10.2 0M33.4 7.7a5.1 5.1 0 1 0 10.2 0a5.1 5.1 0 1 0 -10.2 0M48.8 7.7a5.1 5.1 0 1 0 10.2 0a5.1 5.1 0 1 0 -10.2 0M64.2 7.7a5.1 5.1 0 1 0 10.2 0a5.1 5.1 0 1 0 -10.2 0M79.5 7.7a5.1 5.1 0 1 0 10.2 0a5.1 5.1 0 1 0 -10.2 0M110.3 7.7a5.1 5.1 0 1 0 10.2 0a5.1 5.1 0 1 0 -10.2 0M125.7 7.7a5.1 5.1 0 1 0 10.2 0a5.1 5.1 0 1 0 -10.2 0M141.1 7.7a5.1 5.1 0 1 0 10.2 0a5.1 5.1 0 1 0 -10.2 0M156.5 7.7a5.1 5.1 0 1 0 10.2 0a5.1 5.1 0 1 0 -10.2 0M171.8 7.7a5.1 5.1 0 1 0 10.2 0a5.1 5.1 0 1 0 -10.2 0M2.6 23.1a5.1 5.1 0 1 0 10.2 0a5.1 5.1 0 1 0 -10.2 0M33.4 23.1a5.1 5.1 0 1 0 10.2 0a5.1 5.1 0 1 0 -10.2 0M48.8 23.1a5.1 5.1 0 1 0 10.2 0a5.1 5.1 0 1 0 -10.2 0M64.2 23.1a5.1 5.1 0 1 0 10.2 0a5.1 5.1 0 1 0 -10.2 0M79.5 23.1a5.1 5.1 0 1 0 10.2 0a5.1 5.1 0 1 0 -10.2 0M110.3 23.1a5.1 5.1 0 1 0 10.2 0a5.1 5.1 0 1 0 -10.2 0M125.7 23.1a5.1 5.1 0 1 0 10.2 0a5.1 5.1 0 1 0 -10.2 0M141.1 23.1a5.1 5.1 0 1 0 10.2 0a5.1 5.1 0 1 0 -10.2 0M156.5 23.1a5.1 5.1 0 1 0 10.2 0a5.1 5.1 0 1 0 -10.2 0M187.2 23.1a5.1 5.1 0 1 0 10.2 0a5.1 5.1 0 1 0 -10.2 0M2.6 38.5a5.1 5.1 0 1 0 10.2 0a5.1 5.1 0 1 0 -10.2 0M18 38.5a5.1 5.1 0 1 0 10.2 0a5.1 5.1 0 1 0 -10.2 0M48.8 38.5a5.1 5.1 0 1 0 10.2 0a5.1 5.1 0 1 0 -10.2 0M64.2 38.5a5.1 5.1 0 1 0 10.2 0a5.1 5.1 0 1 0 -10.2 0M79.5 38.5a5.1 5.1 0 1 0 10.2 0a5.1 5.1 0 1 0 -10.2 0M110.3 38.5a5.1 5.1 0 1 0 10.2 0a5.1 5.1 0 1 0 -10.2 0M125.7 38.5a5.1 5.1 0 1 0 10.2 0a5.1 5.1 0 1 0 -10.2 0M141.1 38.5a5.1 5.1 0 1 0 10.2 0a5.1 5.1 0 1 0 -10.2 0M171.8 38.5a5.1 5.1 0 1 0 10.2 0a5.1 5.1 0 1 0 -10.2 0M187.2 38.5a5.1 5.1 0 1 0 10.2 0a5.1 5.1 0 1 0 -10.2 0M2.6 53.8a5.1 5.1 0 1 0 10.2 0a5.1 5.1 0 1 0 -10.2 0M18 53.8a5.1 5.1 0 1 0 10.2 0a5.1 5.1 0 1 0 -10.2 0M33.4 53.8a5.1 5.1 0 1 0 10.2 0a5.1 5.1 0 1 0 -10.2 0M64.2 53.8a5.1 5.1 0 1 0 10.2 0a5.1 5.1 0 1 0 -10.2 0M79.5 53.8a5.1 5.1 0 1 0 10.2 0a5.1 5.1 0 1 0 -10.2 0M110.3 53.8a5.1 5.1 0 1 0 10.2 0a5.1 5.1 0 1 0 -10.2 0M125.7 53.8a5.1 5.1 0 1 0 10.2 0a5.1 5.1 0 1 0 -10.2 0M156.5 53.8a5.1 5.1 0 1 0 10.2 0a5.1 5.1 0 1 0 -10.2 0M171.8 53.8a5.1 5.1 0 1 0 10.2 0a5.1 5.1 0 1 0 -10.2 0M187.2 53.8a5.1 5.1 0 1 0 10.2 0a5.1 5.1 0 1 0 -10.2 0M2.6 69.2a5.1 5.1 0 1 0 10.2 0a5.1 5.1 0 1 0 -10.2 0M18 69.2a5.1 5.1 0 1 0 10.2 0a5.1 5.1 0 1 0 -10.2 0M33.4 69.2a5.1 5.1 0 1 0 10.2 0a5.1 5.1 0 1 0 -10.2 0M48.8 69.2a5.1 5.1 0 1 0 10.2 0a5.1 5.1 0 1 0 -10.2 0M79.5 69.2a5.1 5.1 0 1 0 10.2 0a5.1 5.1 0 1 0 -10.2 0M94.9 69.2a5.1 5.1 0 1 0 10.2 0a5.1 5.1 0 1 0 -10.2 0M110.3 69.2a5.1 5.1 0 1 0 10.2 0a5.1 5.1 0 1 0 -10.2 0M141.1 69.2a5.1 5.1 0 1 0 10.2 0a5.1 5.1 0 1 0 -10.2 0M156.5 69.2a5.1 5.1 0 1 0 10.2 0a5.1 5.1 0 1 0 -10.2 0M171.8 69.2a5.1 5.1 0 1 0 10.2 0a5.1 5.1 0 1 0 -10.2 0M187.2 69.2a5.1 5.1 0 1 0 10.2 0a5.1 5.1 0 1 0 -10.2 0M2.6 84.6a5.1 5.1 0 1 0 10.2 0a5.1 5.1 0 1 0 -10.2 0M18 84.6a5.1 5.1 0 1 0 10.2 0a5.1 5.1 0 1 0 -10.2 0M33.4 84.6a5.1 5.1 0 1 0 10.2 0a5.1 5.1 0 1 0 -10.2 0M48.8 84.6a5.1 5.1 0 1 0 10.2 0a5.1 5.1 0 1 0 -10.2 0M64.2 84.6a5.1 5.1 0 1 0 10.2 0a5.1 5.1 0 1 0 -10.2 0M125.7 84.6a5.1 5.1 0 1 0 10.2 0a5.1 5.1 0 1 0 -10.2 0M141.1 84.6a5.1 5.1 0 1 0 10.2 0a5.1 5.1 0 1 0 -10.2 0M156.5 84.6a5.1 5.1 0 1 0 10.2 0a5.1 5.1 0 1 0 -10.2 0M171.8 84.6a5.1 5.1 0 1 0 10.2 0a5.1 5.1 0 1 0 -10.2 0M187.2 84.6a5.1 5.1 0 1 0 10.2 0a5.1 5.1 0 1 0 -10.2 0M64.2 100a5.1 5.1 0 1 0 10.2 0a5.1 5.1 0 1 0 -10.2 0M125.7 100a5.1 5.1 0 1 0 10.2 0a5.1 5.1 0 1 0 -10.2 0M2.6 115.4a5.1 5.1 0 1 0 10.2 0a5.1 5.1 0 1 0 -10.2 0M18 115.4a5.1 5.1 0 1 0 10.2 0a5.1 5.1 0 1 0 -10.2 0M33.4 115.4a5.1 5.1 0 1 0 10.2 0a5.1 5.1 0 1 0 -10.2 0M48.8 115.4a5.1 5.1 0 1 0 10.2 0a5.1 5.1 0 1 0 -10.2 0M64.2 115.4a5.1 5.1 0 1 0 10.2 0a5.1 5.1 0 1 0 -10.2 0M125.7 115.4a5.1 5.1 0 1 0 10.2 0a5.1 5.1 0 1 0 -10.2 0M141.1 115.4a5.1 5.1 0 1 0 10.2 0a5.1 5.1 0 1 0 -10.2 0M156.5 115.4a5.1 5.1 0 1 0 10.2 0a5.1 5.1 0 1 0 -10.2 0M171.8 115.4a5.1 5.1 0 1 0 10.2 0a5.1 5.1 0 1 0 -10.2 0M187.2 115.4a5.1 5.1 0 1 0 10.2 0a5.1 5.1 0 1 0 -10.2 0M2.6 130.8a5.1 5.1 0 1 0 10.2 0a5.1 5.1 0 1 0 -10.2 0M18 130.8a5.1 5.1 0 1 0 10.2 0a5.1 5.1 0 1 0 -10.2 0M33.4 130.8a5.1 5.1 0 1 0 10.2 0a5.1 5.1 0 1 0 -10.2 0M48.8 130.8a5.1 5.1 0 1 0 10.2 0a5.1 5.1 0 1 0 -10.2 0M79.5 130.8a5.1 5.1 0 1 0 10.2 0a5.1 5.1 0 1 0 -10.2 0M94.9 130.8a5.1 5.1 0 1 0 10.2 0a5.1 5.1 0 1 0 -10.2 0M110.3 130.8a5.1 5.1 0 1 0 10.2 0a5.1 5.1 0 1 0 -10.2 0M141.1 130.8a5.1 5.1 0 1 0 10.2 0a5.1 5.1 0 1 0 -10.2 0M156.5 130.8a5.1 5.1 0 1 0 10.2 0a5.1 5.1 0 1 0 -10.2 0M171.8 130.8a5.1 5.1 0 1 0 10.2 0a5.1 5.1 0 1 0 -10.2 0M187.2 130.8a5.1 5.1 0 1 0 10.2 0a5.1 5.1 0 1 0 -10.2 0M2.6 146.2a5.1 5.1 0 1 0 10.2 0a5.1 5.1 0 1 0 -10.2 0M18 146.2a5.1 5.1 0 1 0 10.2 0a5.1 5.1 0 1 0 -10.2 0M33.4 146.2a5.1 5.1 0 1 0 10.2 0a5.1 5.1 0 1 0 -10.2 0M64.2 146.2a5.1 5.1 0 1 0 10.2 0a5.1 5.1 0 1 0 -10.2 0M79.5 146.2a5.1 5.1 0 1 0 10.2 0a5.1 5.1 0 1 0 -10.2 0M110.3 146.2a5.1 5.1 0 1 0 10.2 0a5.1 5.1 0 1 0 -10.2 0M125.7 146.2a5.1 5.1 0 1 0 10.2 0a5.1 5.1 0 1 0 -10.2 0M156.5 146.2a5.1 5.1 0 1 0 10.2 0a5.1 5.1 0 1 0 -10.2 0M171.8 146.2a5.1 5.1 0 1 0 10.2 0a5.1 5.1 0 1 0 -10.2 0M187.2 146.2a5.1 5.1 0 1 0 10.2 0a5.1 5.1 0 1 0 -10.2 0M2.6 161.5a5.1 5.1 0 1 0 10.2 0a5.1 5.1 0 1 0 -10.2 0M18 161.5a5.1 5.1 0 1 0 10.2 0a5.1 5.1 0 1 0 -10.2 0M48.8 161.5a5.1 5.1 0 1 0 10.2 0a5.1 5.1 0 1 0 -10.2 0M64.2 161.5a5.1 5.1 0 1 0 10.2 0a5.1 5.1 0 1 0 -10.2 0M79.5 161.5a5.1 5.1 0 1 0 10.2 0a5.1 5.1 0 1 0 -10.2 0M110.3 161.5a5.1 5.1 0 1 0 10.2 0a5.1 5.1 0 1 0 -10.2 0M125.7 161.5a5.1 5.1 0 1 0 10.2 0a5.1 5.1 0 1 0 -10.2 0M141.1 161.5a5.1 5.1 0 1 0 10.2 0a5.1 5.1 0 1 0 -10.2 0M171.8 161.5a5.1 5.1 0 1 0 10.2 0a5.1 5.1 0 1 0 -10.2 0M187.2 161.5a5.1 5.1 0 1 0 10.2 0a5.1 5.1 0 1 0 -10.2 0M2.6 176.9a5.1 5.1 0 1 0 10.2 0a5.1 5.1 0 1 0 -10.2 0M33.4 176.9a5.1 5.1 0 1 0 10.2 0a5.1 5.1 0 1 0 -10.2 0M48.8 176.9a5.1 5.1 0 1 0 10.2 0a5.1 5.1 0 1 0 -10.2 0M64.2 176.9a5.1 5.1 0 1 0 10.2 0a5.1 5.1 0 1 0 -10.2 0M79.5 176.9a5.1 5.1 0 1 0 10.2 0a5.1 5.1 0 1 0 -10.2 0M110.3 176.9a5.1 5.1 0 1 0 10.2 0a5.1 5.1 0 1 0 -10.2 0M125.7 176.9a5.1 5.1 0 1 0 10.2 0a5.1 5.1 0 1 0 -10.2 0M141.1 176.9a5.1 5.1 0 1 0 10.2 0a5.1 5.1 0 1 0 -10.2 0M156.5 176.9a5.1 5.1 0 1 0 10.2 0a5.1 5.1 0 1 0 -10.2 0M187.2 176.9a5.1 5.1 0 1 0 10.2 0a5.1 5.1 0 1 0 -10.2 0M18 192.3a5.1 5.1 0 1 0 10.2 0a5.1 5.1 0 1 0 -10.2 0M33.4 192.3a5.1 5.1 0 1 0 10.2 0a5.1 5.1 0 1 0 -10.2 0M48.8 192.3a5.1 5.1 0 1 0 10.2 0a5.1 5.1 0 1 0 -10.2 0M64.2 192.3a5.1 5.1 0 1 0 10.2 0a5.1 5.1 0 1 0 -10.2 0M79.5 192.3a5.1 5.1 0 1 0 10.2 0a5.1 5.1 0 1 0 -10.2 0M110.3 192.3a5.1 5.1 0 1 0 10.2 0a5.1 5.1 0 1 0 -10.2 0M125.7 192.3a5.1 5.1 0 1 0 10.2 0a5.1 5.1 0 1 0 -10.2 0M141.1 192.3a5.1 5.1 0 1 0 10.2 0a5.1 5.1 0 1 0 -10.2 0M156.5 192.3a5.1 5.1 0 1 0 10.2 0a5.1 5.1 0 1 0 -10.2 0M171.8 192.3a5.1 5.1 0 1 0 10.2 0a5.1 5.1 0 1 0 -10.2 0"></path><g><animate attributeName="opacity" values="1;0.22;1" dur="2.7s" begin="-2.7s" repeatCount="indefinite"></animate><path style="fill:var(--ia)" d="M2 7.7a5.7 5.7 0 1 0 11.4 0a5.7 5.7 0 1 0 -11.4 0M94.3 7.7a5.7 5.7 0 1 0 11.4 0a5.7 5.7 0 1 0 -11.4 0M186.6 7.7a5.7 5.7 0 1 0 11.4 0a5.7 5.7 0 1 0 -11.4 0M17.4 23.1a5.7 5.7 0 1 0 11.4 0a5.7 5.7 0 1 0 -11.4 0M171.2 23.1a5.7 5.7 0 1 0 11.4 0a5.7 5.7 0 1 0 -11.4 0M32.8 38.5a5.7 5.7 0 1 0 11.4 0a5.7 5.7 0 1 0 -11.4 0M155.8 38.5a5.7 5.7 0 1 0 11.4 0a5.7 5.7 0 1 0 -11.4 0M2 100a5.7 5.7 0 1 0 11.4 0a5.7 5.7 0 1 0 -11.4 0M186.6 100a5.7 5.7 0 1 0 11.4 0a5.7 5.7 0 1 0 -11.4 0M32.8 161.5a5.7 5.7 0 1 0 11.4 0a5.7 5.7 0 1 0 -11.4 0M155.8 161.5a5.7 5.7 0 1 0 11.4 0a5.7 5.7 0 1 0 -11.4 0M17.4 176.9a5.7 5.7 0 1 0 11.4 0a5.7 5.7 0 1 0 -11.4 0M171.2 176.9a5.7 5.7 0 1 0 11.4 0a5.7 5.7 0 1 0 -11.4 0M2 192.3a5.7 5.7 0 1 0 11.4 0a5.7 5.7 0 1 0 -11.4 0M94.3 192.3a5.7 5.7 0 1 0 11.4 0a5.7 5.7 0 1 0 -11.4 0M186.6 192.3a5.7 5.7 0 1 0 11.4 0a5.7 5.7 0 1 0 -11.4 0"></path></g><g><animate attributeName="opacity" values="1;0.22;1" dur="2.7s" begin="-2.2s" repeatCount="indefinite"></animate><path style="fill:var(--ia)" d="M94.3 23.1a5.7 5.7 0 1 0 11.4 0a5.7 5.7 0 1 0 -11.4 0M94.3 38.5a5.7 5.7 0 1 0 11.4 0a5.7 5.7 0 1 0 -11.4 0M48.2 53.8a5.7 5.7 0 1 0 11.4 0a5.7 5.7 0 1 0 -11.4 0M140.5 53.8a5.7 5.7 0 1 0 11.4 0a5.7 5.7 0 1 0 -11.4 0M17.4 100a5.7 5.7 0 1 0 11.4 0a5.7 5.7 0 1 0 -11.4 0M32.8 100a5.7 5.7 0 1 0 11.4 0a5.7 5.7 0 1 0 -11.4 0M155.8 100a5.7 5.7 0 1 0 11.4 0a5.7 5.7 0 1 0 -11.4 0M171.2 100a5.7 5.7 0 1 0 11.4 0a5.7 5.7 0 1 0 -11.4 0M48.2 146.2a5.7 5.7 0 1 0 11.4 0a5.7 5.7 0 1 0 -11.4 0M140.5 146.2a5.7 5.7 0 1 0 11.4 0a5.7 5.7 0 1 0 -11.4 0M94.3 161.5a5.7 5.7 0 1 0 11.4 0a5.7 5.7 0 1 0 -11.4 0M94.3 176.9a5.7 5.7 0 1 0 11.4 0a5.7 5.7 0 1 0 -11.4 0"></path></g><g><animate attributeName="opacity" values="1;0.22;1" dur="2.7s" begin="-1.8s" repeatCount="indefinite"></animate><path style="fill:var(--ia)" d="M94.3 53.8a5.7 5.7 0 1 0 11.4 0a5.7 5.7 0 1 0 -11.4 0M63.5 69.2a5.7 5.7 0 1 0 11.4 0a5.7 5.7 0 1 0 -11.4 0M125.1 69.2a5.7 5.7 0 1 0 11.4 0a5.7 5.7 0 1 0 -11.4 0M78.9 84.6a5.7 5.7 0 1 0 11.4 0a5.7 5.7 0 1 0 -11.4 0M94.3 84.6a5.7 5.7 0 1 0 11.4 0a5.7 5.7 0 1 0 -11.4 0M109.7 84.6a5.7 5.7 0 1 0 11.4 0a5.7 5.7 0 1 0 -11.4 0M48.2 100a5.7 5.7 0 1 0 11.4 0a5.7 5.7 0 1 0 -11.4 0M78.9 100a5.7 5.7 0 1 0 11.4 0a5.7 5.7 0 1 0 -11.4 0M94.3 100a5.7 5.7 0 1 0 11.4 0a5.7 5.7 0 1 0 -11.4 0M109.7 100a5.7 5.7 0 1 0 11.4 0a5.7 5.7 0 1 0 -11.4 0M140.5 100a5.7 5.7 0 1 0 11.4 0a5.7 5.7 0 1 0 -11.4 0M78.9 115.4a5.7 5.7 0 1 0 11.4 0a5.7 5.7 0 1 0 -11.4 0M94.3 115.4a5.7 5.7 0 1 0 11.4 0a5.7 5.7 0 1 0 -11.4 0M109.7 115.4a5.7 5.7 0 1 0 11.4 0a5.7 5.7 0 1 0 -11.4 0M63.5 130.8a5.7 5.7 0 1 0 11.4 0a5.7 5.7 0 1 0 -11.4 0M125.1 130.8a5.7 5.7 0 1 0 11.4 0a5.7 5.7 0 1 0 -11.4 0M94.3 146.2a5.7 5.7 0 1 0 11.4 0a5.7 5.7 0 1 0 -11.4 0"></path></g></symbol>
+<symbol id="i-dm-2" viewBox="0 0 200 200"><path style="fill:var(--id)" d="M2.6 7.7a5.1 5.1 0 1 0 10.2 0a5.1 5.1 0 1 0 -10.2 0M18 7.7a5.1 5.1 0 1 0 10.2 0a5.1 5.1 0 1 0 -10.2 0M33.4 7.7a5.1 5.1 0 1 0 10.2 0a5.1 5.1 0 1 0 -10.2 0M48.8 7.7a5.1 5.1 0 1 0 10.2 0a5.1 5.1 0 1 0 -10.2 0M64.2 7.7a5.1 5.1 0 1 0 10.2 0a5.1 5.1 0 1 0 -10.2 0M79.5 7.7a5.1 5.1 0 1 0 10.2 0a5.1 5.1 0 1 0 -10.2 0M94.9 7.7a5.1 5.1 0 1 0 10.2 0a5.1 5.1 0 1 0 -10.2 0M110.3 7.7a5.1 5.1 0 1 0 10.2 0a5.1 5.1 0 1 0 -10.2 0M125.7 7.7a5.1 5.1 0 1 0 10.2 0a5.1 5.1 0 1 0 -10.2 0M141.1 7.7a5.1 5.1 0 1 0 10.2 0a5.1 5.1 0 1 0 -10.2 0M156.5 7.7a5.1 5.1 0 1 0 10.2 0a5.1 5.1 0 1 0 -10.2 0M171.8 7.7a5.1 5.1 0 1 0 10.2 0a5.1 5.1 0 1 0 -10.2 0M187.2 7.7a5.1 5.1 0 1 0 10.2 0a5.1 5.1 0 1 0 -10.2 0M2.6 23.1a5.1 5.1 0 1 0 10.2 0a5.1 5.1 0 1 0 -10.2 0M18 23.1a5.1 5.1 0 1 0 10.2 0a5.1 5.1 0 1 0 -10.2 0M33.4 23.1a5.1 5.1 0 1 0 10.2 0a5.1 5.1 0 1 0 -10.2 0M156.5 23.1a5.1 5.1 0 1 0 10.2 0a5.1 5.1 0 1 0 -10.2 0M171.8 23.1a5.1 5.1 0 1 0 10.2 0a5.1 5.1 0 1 0 -10.2 0M187.2 23.1a5.1 5.1 0 1 0 10.2 0a5.1 5.1 0 1 0 -10.2 0M2.6 38.5a5.1 5.1 0 1 0 10.2 0a5.1 5.1 0 1 0 -10.2 0M18 38.5a5.1 5.1 0 1 0 10.2 0a5.1 5.1 0 1 0 -10.2 0M64.2 38.5a5.1 5.1 0 1 0 10.2 0a5.1 5.1 0 1 0 -10.2 0M79.5 38.5a5.1 5.1 0 1 0 10.2 0a5.1 5.1 0 1 0 -10.2 0M94.9 38.5a5.1 5.1 0 1 0 10.2 0a5.1 5.1 0 1 0 -10.2 0M110.3 38.5a5.1 5.1 0 1 0 10.2 0a5.1 5.1 0 1 0 -10.2 0M125.7 38.5a5.1 5.1 0 1 0 10.2 0a5.1 5.1 0 1 0 -10.2 0M171.8 38.5a5.1 5.1 0 1 0 10.2 0a5.1 5.1 0 1 0 -10.2 0M187.2 38.5a5.1 5.1 0 1 0 10.2 0a5.1 5.1 0 1 0 -10.2 0M2.6 53.8a5.1 5.1 0 1 0 10.2 0a5.1 5.1 0 1 0 -10.2 0M18 53.8a5.1 5.1 0 1 0 10.2 0a5.1 5.1 0 1 0 -10.2 0M48.8 53.8a5.1 5.1 0 1 0 10.2 0a5.1 5.1 0 1 0 -10.2 0M64.2 53.8a5.1 5.1 0 1 0 10.2 0a5.1 5.1 0 1 0 -10.2 0M125.7 53.8a5.1 5.1 0 1 0 10.2 0a5.1 5.1 0 1 0 -10.2 0M141.1 53.8a5.1 5.1 0 1 0 10.2 0a5.1 5.1 0 1 0 -10.2 0M171.8 53.8a5.1 5.1 0 1 0 10.2 0a5.1 5.1 0 1 0 -10.2 0M187.2 53.8a5.1 5.1 0 1 0 10.2 0a5.1 5.1 0 1 0 -10.2 0M2.6 69.2a5.1 5.1 0 1 0 10.2 0a5.1 5.1 0 1 0 -10.2 0M48.8 69.2a5.1 5.1 0 1 0 10.2 0a5.1 5.1 0 1 0 -10.2 0M94.9 69.2a5.1 5.1 0 1 0 10.2 0a5.1 5.1 0 1 0 -10.2 0M141.1 69.2a5.1 5.1 0 1 0 10.2 0a5.1 5.1 0 1 0 -10.2 0M187.2 69.2a5.1 5.1 0 1 0 10.2 0a5.1 5.1 0 1 0 -10.2 0M2.6 84.6a5.1 5.1 0 1 0 10.2 0a5.1 5.1 0 1 0 -10.2 0M33.4 84.6a5.1 5.1 0 1 0 10.2 0a5.1 5.1 0 1 0 -10.2 0M48.8 84.6a5.1 5.1 0 1 0 10.2 0a5.1 5.1 0 1 0 -10.2 0M79.5 84.6a5.1 5.1 0 1 0 10.2 0a5.1 5.1 0 1 0 -10.2 0M110.3 84.6a5.1 5.1 0 1 0 10.2 0a5.1 5.1 0 1 0 -10.2 0M156.5 84.6a5.1 5.1 0 1 0 10.2 0a5.1 5.1 0 1 0 -10.2 0M2.6 100a5.1 5.1 0 1 0 10.2 0a5.1 5.1 0 1 0 -10.2 0M33.4 100a5.1 5.1 0 1 0 10.2 0a5.1 5.1 0 1 0 -10.2 0M125.7 100a5.1 5.1 0 1 0 10.2 0a5.1 5.1 0 1 0 -10.2 0M156.5 100a5.1 5.1 0 1 0 10.2 0a5.1 5.1 0 1 0 -10.2 0M171.8 100a5.1 5.1 0 1 0 10.2 0a5.1 5.1 0 1 0 -10.2 0M33.4 115.4a5.1 5.1 0 1 0 10.2 0a5.1 5.1 0 1 0 -10.2 0M64.2 115.4a5.1 5.1 0 1 0 10.2 0a5.1 5.1 0 1 0 -10.2 0M79.5 115.4a5.1 5.1 0 1 0 10.2 0a5.1 5.1 0 1 0 -10.2 0M110.3 115.4a5.1 5.1 0 1 0 10.2 0a5.1 5.1 0 1 0 -10.2 0M156.5 115.4a5.1 5.1 0 1 0 10.2 0a5.1 5.1 0 1 0 -10.2 0M171.8 115.4a5.1 5.1 0 1 0 10.2 0a5.1 5.1 0 1 0 -10.2 0M33.4 130.8a5.1 5.1 0 1 0 10.2 0a5.1 5.1 0 1 0 -10.2 0M141.1 130.8a5.1 5.1 0 1 0 10.2 0a5.1 5.1 0 1 0 -10.2 0M156.5 130.8a5.1 5.1 0 1 0 10.2 0a5.1 5.1 0 1 0 -10.2 0M2.6 146.2a5.1 5.1 0 1 0 10.2 0a5.1 5.1 0 1 0 -10.2 0M33.4 146.2a5.1 5.1 0 1 0 10.2 0a5.1 5.1 0 1 0 -10.2 0M48.8 146.2a5.1 5.1 0 1 0 10.2 0a5.1 5.1 0 1 0 -10.2 0M64.2 146.2a5.1 5.1 0 1 0 10.2 0a5.1 5.1 0 1 0 -10.2 0M79.5 146.2a5.1 5.1 0 1 0 10.2 0a5.1 5.1 0 1 0 -10.2 0M110.3 146.2a5.1 5.1 0 1 0 10.2 0a5.1 5.1 0 1 0 -10.2 0M125.7 146.2a5.1 5.1 0 1 0 10.2 0a5.1 5.1 0 1 0 -10.2 0M141.1 146.2a5.1 5.1 0 1 0 10.2 0a5.1 5.1 0 1 0 -10.2 0M187.2 146.2a5.1 5.1 0 1 0 10.2 0a5.1 5.1 0 1 0 -10.2 0M2.6 161.5a5.1 5.1 0 1 0 10.2 0a5.1 5.1 0 1 0 -10.2 0M64.2 161.5a5.1 5.1 0 1 0 10.2 0a5.1 5.1 0 1 0 -10.2 0M79.5 161.5a5.1 5.1 0 1 0 10.2 0a5.1 5.1 0 1 0 -10.2 0M94.9 161.5a5.1 5.1 0 1 0 10.2 0a5.1 5.1 0 1 0 -10.2 0M110.3 161.5a5.1 5.1 0 1 0 10.2 0a5.1 5.1 0 1 0 -10.2 0M171.8 161.5a5.1 5.1 0 1 0 10.2 0a5.1 5.1 0 1 0 -10.2 0M187.2 161.5a5.1 5.1 0 1 0 10.2 0a5.1 5.1 0 1 0 -10.2 0M2.6 176.9a5.1 5.1 0 1 0 10.2 0a5.1 5.1 0 1 0 -10.2 0M18 176.9a5.1 5.1 0 1 0 10.2 0a5.1 5.1 0 1 0 -10.2 0M33.4 176.9a5.1 5.1 0 1 0 10.2 0a5.1 5.1 0 1 0 -10.2 0M141.1 176.9a5.1 5.1 0 1 0 10.2 0a5.1 5.1 0 1 0 -10.2 0M156.5 176.9a5.1 5.1 0 1 0 10.2 0a5.1 5.1 0 1 0 -10.2 0M171.8 176.9a5.1 5.1 0 1 0 10.2 0a5.1 5.1 0 1 0 -10.2 0M187.2 176.9a5.1 5.1 0 1 0 10.2 0a5.1 5.1 0 1 0 -10.2 0M2.6 192.3a5.1 5.1 0 1 0 10.2 0a5.1 5.1 0 1 0 -10.2 0M18 192.3a5.1 5.1 0 1 0 10.2 0a5.1 5.1 0 1 0 -10.2 0M33.4 192.3a5.1 5.1 0 1 0 10.2 0a5.1 5.1 0 1 0 -10.2 0M48.8 192.3a5.1 5.1 0 1 0 10.2 0a5.1 5.1 0 1 0 -10.2 0M64.2 192.3a5.1 5.1 0 1 0 10.2 0a5.1 5.1 0 1 0 -10.2 0M79.5 192.3a5.1 5.1 0 1 0 10.2 0a5.1 5.1 0 1 0 -10.2 0M94.9 192.3a5.1 5.1 0 1 0 10.2 0a5.1 5.1 0 1 0 -10.2 0M110.3 192.3a5.1 5.1 0 1 0 10.2 0a5.1 5.1 0 1 0 -10.2 0M125.7 192.3a5.1 5.1 0 1 0 10.2 0a5.1 5.1 0 1 0 -10.2 0M141.1 192.3a5.1 5.1 0 1 0 10.2 0a5.1 5.1 0 1 0 -10.2 0M156.5 192.3a5.1 5.1 0 1 0 10.2 0a5.1 5.1 0 1 0 -10.2 0M171.8 192.3a5.1 5.1 0 1 0 10.2 0a5.1 5.1 0 1 0 -10.2 0M187.2 192.3a5.1 5.1 0 1 0 10.2 0a5.1 5.1 0 1 0 -10.2 0"></path><path style="fill:var(--ia)" d="M94.3 84.6a5.7 5.7 0 1 0 11.4 0a5.7 5.7 0 1 0 -11.4 0M78.9 100a5.7 5.7 0 1 0 11.4 0a5.7 5.7 0 1 0 -11.4 0M94.3 100a5.7 5.7 0 1 0 11.4 0a5.7 5.7 0 1 0 -11.4 0M109.7 100a5.7 5.7 0 1 0 11.4 0a5.7 5.7 0 1 0 -11.4 0M94.3 115.4a5.7 5.7 0 1 0 11.4 0a5.7 5.7 0 1 0 -11.4 0"></path><path style="fill:var(--ia)" d="M78.9 53.8a5.7 5.7 0 1 0 11.4 0a5.7 5.7 0 1 0 -11.4 0M94.3 53.8a5.7 5.7 0 1 0 11.4 0a5.7 5.7 0 1 0 -11.4 0M109.7 53.8a5.7 5.7 0 1 0 11.4 0a5.7 5.7 0 1 0 -11.4 0M63.5 69.2a5.7 5.7 0 1 0 11.4 0a5.7 5.7 0 1 0 -11.4 0M78.9 69.2a5.7 5.7 0 1 0 11.4 0a5.7 5.7 0 1 0 -11.4 0M109.7 69.2a5.7 5.7 0 1 0 11.4 0a5.7 5.7 0 1 0 -11.4 0M125.1 69.2a5.7 5.7 0 1 0 11.4 0a5.7 5.7 0 1 0 -11.4 0M63.5 84.6a5.7 5.7 0 1 0 11.4 0a5.7 5.7 0 1 0 -11.4 0M125.1 84.6a5.7 5.7 0 1 0 11.4 0a5.7 5.7 0 1 0 -11.4 0M140.5 84.6a5.7 5.7 0 1 0 11.4 0a5.7 5.7 0 1 0 -11.4 0M48.2 100a5.7 5.7 0 1 0 11.4 0a5.7 5.7 0 1 0 -11.4 0M63.5 100a5.7 5.7 0 1 0 11.4 0a5.7 5.7 0 1 0 -11.4 0M140.5 100a5.7 5.7 0 1 0 11.4 0a5.7 5.7 0 1 0 -11.4 0M48.2 115.4a5.7 5.7 0 1 0 11.4 0a5.7 5.7 0 1 0 -11.4 0M125.1 115.4a5.7 5.7 0 1 0 11.4 0a5.7 5.7 0 1 0 -11.4 0M140.5 115.4a5.7 5.7 0 1 0 11.4 0a5.7 5.7 0 1 0 -11.4 0M48.2 130.8a5.7 5.7 0 1 0 11.4 0a5.7 5.7 0 1 0 -11.4 0M63.5 130.8a5.7 5.7 0 1 0 11.4 0a5.7 5.7 0 1 0 -11.4 0M78.9 130.8a5.7 5.7 0 1 0 11.4 0a5.7 5.7 0 1 0 -11.4 0M94.3 130.8a5.7 5.7 0 1 0 11.4 0a5.7 5.7 0 1 0 -11.4 0M109.7 130.8a5.7 5.7 0 1 0 11.4 0a5.7 5.7 0 1 0 -11.4 0M125.1 130.8a5.7 5.7 0 1 0 11.4 0a5.7 5.7 0 1 0 -11.4 0M94.3 146.2a5.7 5.7 0 1 0 11.4 0a5.7 5.7 0 1 0 -11.4 0"></path><path style="fill:var(--ia)" d="M48.2 23.1a5.7 5.7 0 1 0 11.4 0a5.7 5.7 0 1 0 -11.4 0M63.5 23.1a5.7 5.7 0 1 0 11.4 0a5.7 5.7 0 1 0 -11.4 0M78.9 23.1a5.7 5.7 0 1 0 11.4 0a5.7 5.7 0 1 0 -11.4 0M94.3 23.1a5.7 5.7 0 1 0 11.4 0a5.7 5.7 0 1 0 -11.4 0M109.7 23.1a5.7 5.7 0 1 0 11.4 0a5.7 5.7 0 1 0 -11.4 0M125.1 23.1a5.7 5.7 0 1 0 11.4 0a5.7 5.7 0 1 0 -11.4 0M140.5 23.1a5.7 5.7 0 1 0 11.4 0a5.7 5.7 0 1 0 -11.4 0M32.8 38.5a5.7 5.7 0 1 0 11.4 0a5.7 5.7 0 1 0 -11.4 0M48.2 38.5a5.7 5.7 0 1 0 11.4 0a5.7 5.7 0 1 0 -11.4 0M140.5 38.5a5.7 5.7 0 1 0 11.4 0a5.7 5.7 0 1 0 -11.4 0M155.8 38.5a5.7 5.7 0 1 0 11.4 0a5.7 5.7 0 1 0 -11.4 0M32.8 53.8a5.7 5.7 0 1 0 11.4 0a5.7 5.7 0 1 0 -11.4 0M155.8 53.8a5.7 5.7 0 1 0 11.4 0a5.7 5.7 0 1 0 -11.4 0M17.4 69.2a5.7 5.7 0 1 0 11.4 0a5.7 5.7 0 1 0 -11.4 0M32.8 69.2a5.7 5.7 0 1 0 11.4 0a5.7 5.7 0 1 0 -11.4 0M155.8 69.2a5.7 5.7 0 1 0 11.4 0a5.7 5.7 0 1 0 -11.4 0M171.2 69.2a5.7 5.7 0 1 0 11.4 0a5.7 5.7 0 1 0 -11.4 0M17.4 84.6a5.7 5.7 0 1 0 11.4 0a5.7 5.7 0 1 0 -11.4 0M171.2 84.6a5.7 5.7 0 1 0 11.4 0a5.7 5.7 0 1 0 -11.4 0M186.6 84.6a5.7 5.7 0 1 0 11.4 0a5.7 5.7 0 1 0 -11.4 0M17.4 100a5.7 5.7 0 1 0 11.4 0a5.7 5.7 0 1 0 -11.4 0M186.6 100a5.7 5.7 0 1 0 11.4 0a5.7 5.7 0 1 0 -11.4 0M2 115.4a5.7 5.7 0 1 0 11.4 0a5.7 5.7 0 1 0 -11.4 0M17.4 115.4a5.7 5.7 0 1 0 11.4 0a5.7 5.7 0 1 0 -11.4 0M186.6 115.4a5.7 5.7 0 1 0 11.4 0a5.7 5.7 0 1 0 -11.4 0M2 130.8a5.7 5.7 0 1 0 11.4 0a5.7 5.7 0 1 0 -11.4 0M17.4 130.8a5.7 5.7 0 1 0 11.4 0a5.7 5.7 0 1 0 -11.4 0M171.2 130.8a5.7 5.7 0 1 0 11.4 0a5.7 5.7 0 1 0 -11.4 0M186.6 130.8a5.7 5.7 0 1 0 11.4 0a5.7 5.7 0 1 0 -11.4 0M17.4 146.2a5.7 5.7 0 1 0 11.4 0a5.7 5.7 0 1 0 -11.4 0M155.8 146.2a5.7 5.7 0 1 0 11.4 0a5.7 5.7 0 1 0 -11.4 0M171.2 146.2a5.7 5.7 0 1 0 11.4 0a5.7 5.7 0 1 0 -11.4 0M17.4 161.5a5.7 5.7 0 1 0 11.4 0a5.7 5.7 0 1 0 -11.4 0M32.8 161.5a5.7 5.7 0 1 0 11.4 0a5.7 5.7 0 1 0 -11.4 0M48.2 161.5a5.7 5.7 0 1 0 11.4 0a5.7 5.7 0 1 0 -11.4 0M125.1 161.5a5.7 5.7 0 1 0 11.4 0a5.7 5.7 0 1 0 -11.4 0M140.5 161.5a5.7 5.7 0 1 0 11.4 0a5.7 5.7 0 1 0 -11.4 0M155.8 161.5a5.7 5.7 0 1 0 11.4 0a5.7 5.7 0 1 0 -11.4 0M48.2 176.9a5.7 5.7 0 1 0 11.4 0a5.7 5.7 0 1 0 -11.4 0M63.5 176.9a5.7 5.7 0 1 0 11.4 0a5.7 5.7 0 1 0 -11.4 0M78.9 176.9a5.7 5.7 0 1 0 11.4 0a5.7 5.7 0 1 0 -11.4 0M94.3 176.9a5.7 5.7 0 1 0 11.4 0a5.7 5.7 0 1 0 -11.4 0M109.7 176.9a5.7 5.7 0 1 0 11.4 0a5.7 5.7 0 1 0 -11.4 0M125.1 176.9a5.7 5.7 0 1 0 11.4 0a5.7 5.7 0 1 0 -11.4 0"></path></symbol>
+<symbol id="i-dm-2-a" viewBox="0 0 200 200"><path style="fill:var(--id)" d="M2.6 7.7a5.1 5.1 0 1 0 10.2 0a5.1 5.1 0 1 0 -10.2 0M18 7.7a5.1 5.1 0 1 0 10.2 0a5.1 5.1 0 1 0 -10.2 0M33.4 7.7a5.1 5.1 0 1 0 10.2 0a5.1 5.1 0 1 0 -10.2 0M48.8 7.7a5.1 5.1 0 1 0 10.2 0a5.1 5.1 0 1 0 -10.2 0M64.2 7.7a5.1 5.1 0 1 0 10.2 0a5.1 5.1 0 1 0 -10.2 0M79.5 7.7a5.1 5.1 0 1 0 10.2 0a5.1 5.1 0 1 0 -10.2 0M94.9 7.7a5.1 5.1 0 1 0 10.2 0a5.1 5.1 0 1 0 -10.2 0M110.3 7.7a5.1 5.1 0 1 0 10.2 0a5.1 5.1 0 1 0 -10.2 0M125.7 7.7a5.1 5.1 0 1 0 10.2 0a5.1 5.1 0 1 0 -10.2 0M141.1 7.7a5.1 5.1 0 1 0 10.2 0a5.1 5.1 0 1 0 -10.2 0M156.5 7.7a5.1 5.1 0 1 0 10.2 0a5.1 5.1 0 1 0 -10.2 0M171.8 7.7a5.1 5.1 0 1 0 10.2 0a5.1 5.1 0 1 0 -10.2 0M187.2 7.7a5.1 5.1 0 1 0 10.2 0a5.1 5.1 0 1 0 -10.2 0M2.6 23.1a5.1 5.1 0 1 0 10.2 0a5.1 5.1 0 1 0 -10.2 0M18 23.1a5.1 5.1 0 1 0 10.2 0a5.1 5.1 0 1 0 -10.2 0M33.4 23.1a5.1 5.1 0 1 0 10.2 0a5.1 5.1 0 1 0 -10.2 0M156.5 23.1a5.1 5.1 0 1 0 10.2 0a5.1 5.1 0 1 0 -10.2 0M171.8 23.1a5.1 5.1 0 1 0 10.2 0a5.1 5.1 0 1 0 -10.2 0M187.2 23.1a5.1 5.1 0 1 0 10.2 0a5.1 5.1 0 1 0 -10.2 0M2.6 38.5a5.1 5.1 0 1 0 10.2 0a5.1 5.1 0 1 0 -10.2 0M18 38.5a5.1 5.1 0 1 0 10.2 0a5.1 5.1 0 1 0 -10.2 0M64.2 38.5a5.1 5.1 0 1 0 10.2 0a5.1 5.1 0 1 0 -10.2 0M79.5 38.5a5.1 5.1 0 1 0 10.2 0a5.1 5.1 0 1 0 -10.2 0M94.9 38.5a5.1 5.1 0 1 0 10.2 0a5.1 5.1 0 1 0 -10.2 0M110.3 38.5a5.1 5.1 0 1 0 10.2 0a5.1 5.1 0 1 0 -10.2 0M125.7 38.5a5.1 5.1 0 1 0 10.2 0a5.1 5.1 0 1 0 -10.2 0M171.8 38.5a5.1 5.1 0 1 0 10.2 0a5.1 5.1 0 1 0 -10.2 0M187.2 38.5a5.1 5.1 0 1 0 10.2 0a5.1 5.1 0 1 0 -10.2 0M2.6 53.8a5.1 5.1 0 1 0 10.2 0a5.1 5.1 0 1 0 -10.2 0M18 53.8a5.1 5.1 0 1 0 10.2 0a5.1 5.1 0 1 0 -10.2 0M48.8 53.8a5.1 5.1 0 1 0 10.2 0a5.1 5.1 0 1 0 -10.2 0M64.2 53.8a5.1 5.1 0 1 0 10.2 0a5.1 5.1 0 1 0 -10.2 0M125.7 53.8a5.1 5.1 0 1 0 10.2 0a5.1 5.1 0 1 0 -10.2 0M141.1 53.8a5.1 5.1 0 1 0 10.2 0a5.1 5.1 0 1 0 -10.2 0M171.8 53.8a5.1 5.1 0 1 0 10.2 0a5.1 5.1 0 1 0 -10.2 0M187.2 53.8a5.1 5.1 0 1 0 10.2 0a5.1 5.1 0 1 0 -10.2 0M2.6 69.2a5.1 5.1 0 1 0 10.2 0a5.1 5.1 0 1 0 -10.2 0M48.8 69.2a5.1 5.1 0 1 0 10.2 0a5.1 5.1 0 1 0 -10.2 0M94.9 69.2a5.1 5.1 0 1 0 10.2 0a5.1 5.1 0 1 0 -10.2 0M141.1 69.2a5.1 5.1 0 1 0 10.2 0a5.1 5.1 0 1 0 -10.2 0M187.2 69.2a5.1 5.1 0 1 0 10.2 0a5.1 5.1 0 1 0 -10.2 0M2.6 84.6a5.1 5.1 0 1 0 10.2 0a5.1 5.1 0 1 0 -10.2 0M33.4 84.6a5.1 5.1 0 1 0 10.2 0a5.1 5.1 0 1 0 -10.2 0M48.8 84.6a5.1 5.1 0 1 0 10.2 0a5.1 5.1 0 1 0 -10.2 0M79.5 84.6a5.1 5.1 0 1 0 10.2 0a5.1 5.1 0 1 0 -10.2 0M110.3 84.6a5.1 5.1 0 1 0 10.2 0a5.1 5.1 0 1 0 -10.2 0M156.5 84.6a5.1 5.1 0 1 0 10.2 0a5.1 5.1 0 1 0 -10.2 0M2.6 100a5.1 5.1 0 1 0 10.2 0a5.1 5.1 0 1 0 -10.2 0M33.4 100a5.1 5.1 0 1 0 10.2 0a5.1 5.1 0 1 0 -10.2 0M125.7 100a5.1 5.1 0 1 0 10.2 0a5.1 5.1 0 1 0 -10.2 0M156.5 100a5.1 5.1 0 1 0 10.2 0a5.1 5.1 0 1 0 -10.2 0M171.8 100a5.1 5.1 0 1 0 10.2 0a5.1 5.1 0 1 0 -10.2 0M33.4 115.4a5.1 5.1 0 1 0 10.2 0a5.1 5.1 0 1 0 -10.2 0M64.2 115.4a5.1 5.1 0 1 0 10.2 0a5.1 5.1 0 1 0 -10.2 0M79.5 115.4a5.1 5.1 0 1 0 10.2 0a5.1 5.1 0 1 0 -10.2 0M110.3 115.4a5.1 5.1 0 1 0 10.2 0a5.1 5.1 0 1 0 -10.2 0M156.5 115.4a5.1 5.1 0 1 0 10.2 0a5.1 5.1 0 1 0 -10.2 0M171.8 115.4a5.1 5.1 0 1 0 10.2 0a5.1 5.1 0 1 0 -10.2 0M33.4 130.8a5.1 5.1 0 1 0 10.2 0a5.1 5.1 0 1 0 -10.2 0M141.1 130.8a5.1 5.1 0 1 0 10.2 0a5.1 5.1 0 1 0 -10.2 0M156.5 130.8a5.1 5.1 0 1 0 10.2 0a5.1 5.1 0 1 0 -10.2 0M2.6 146.2a5.1 5.1 0 1 0 10.2 0a5.1 5.1 0 1 0 -10.2 0M33.4 146.2a5.1 5.1 0 1 0 10.2 0a5.1 5.1 0 1 0 -10.2 0M48.8 146.2a5.1 5.1 0 1 0 10.2 0a5.1 5.1 0 1 0 -10.2 0M64.2 146.2a5.1 5.1 0 1 0 10.2 0a5.1 5.1 0 1 0 -10.2 0M79.5 146.2a5.1 5.1 0 1 0 10.2 0a5.1 5.1 0 1 0 -10.2 0M110.3 146.2a5.1 5.1 0 1 0 10.2 0a5.1 5.1 0 1 0 -10.2 0M125.7 146.2a5.1 5.1 0 1 0 10.2 0a5.1 5.1 0 1 0 -10.2 0M141.1 146.2a5.1 5.1 0 1 0 10.2 0a5.1 5.1 0 1 0 -10.2 0M187.2 146.2a5.1 5.1 0 1 0 10.2 0a5.1 5.1 0 1 0 -10.2 0M2.6 161.5a5.1 5.1 0 1 0 10.2 0a5.1 5.1 0 1 0 -10.2 0M64.2 161.5a5.1 5.1 0 1 0 10.2 0a5.1 5.1 0 1 0 -10.2 0M79.5 161.5a5.1 5.1 0 1 0 10.2 0a5.1 5.1 0 1 0 -10.2 0M94.9 161.5a5.1 5.1 0 1 0 10.2 0a5.1 5.1 0 1 0 -10.2 0M110.3 161.5a5.1 5.1 0 1 0 10.2 0a5.1 5.1 0 1 0 -10.2 0M171.8 161.5a5.1 5.1 0 1 0 10.2 0a5.1 5.1 0 1 0 -10.2 0M187.2 161.5a5.1 5.1 0 1 0 10.2 0a5.1 5.1 0 1 0 -10.2 0M2.6 176.9a5.1 5.1 0 1 0 10.2 0a5.1 5.1 0 1 0 -10.2 0M18 176.9a5.1 5.1 0 1 0 10.2 0a5.1 5.1 0 1 0 -10.2 0M33.4 176.9a5.1 5.1 0 1 0 10.2 0a5.1 5.1 0 1 0 -10.2 0M141.1 176.9a5.1 5.1 0 1 0 10.2 0a5.1 5.1 0 1 0 -10.2 0M156.5 176.9a5.1 5.1 0 1 0 10.2 0a5.1 5.1 0 1 0 -10.2 0M171.8 176.9a5.1 5.1 0 1 0 10.2 0a5.1 5.1 0 1 0 -10.2 0M187.2 176.9a5.1 5.1 0 1 0 10.2 0a5.1 5.1 0 1 0 -10.2 0M2.6 192.3a5.1 5.1 0 1 0 10.2 0a5.1 5.1 0 1 0 -10.2 0M18 192.3a5.1 5.1 0 1 0 10.2 0a5.1 5.1 0 1 0 -10.2 0M33.4 192.3a5.1 5.1 0 1 0 10.2 0a5.1 5.1 0 1 0 -10.2 0M48.8 192.3a5.1 5.1 0 1 0 10.2 0a5.1 5.1 0 1 0 -10.2 0M64.2 192.3a5.1 5.1 0 1 0 10.2 0a5.1 5.1 0 1 0 -10.2 0M79.5 192.3a5.1 5.1 0 1 0 10.2 0a5.1 5.1 0 1 0 -10.2 0M94.9 192.3a5.1 5.1 0 1 0 10.2 0a5.1 5.1 0 1 0 -10.2 0M110.3 192.3a5.1 5.1 0 1 0 10.2 0a5.1 5.1 0 1 0 -10.2 0M125.7 192.3a5.1 5.1 0 1 0 10.2 0a5.1 5.1 0 1 0 -10.2 0M141.1 192.3a5.1 5.1 0 1 0 10.2 0a5.1 5.1 0 1 0 -10.2 0M156.5 192.3a5.1 5.1 0 1 0 10.2 0a5.1 5.1 0 1 0 -10.2 0M171.8 192.3a5.1 5.1 0 1 0 10.2 0a5.1 5.1 0 1 0 -10.2 0M187.2 192.3a5.1 5.1 0 1 0 10.2 0a5.1 5.1 0 1 0 -10.2 0"></path><g><animate attributeName="opacity" values="1;0.22;1" dur="2.7s" begin="-2.7s" repeatCount="indefinite"></animate><path style="fill:var(--ia)" d="M94.3 84.6a5.7 5.7 0 1 0 11.4 0a5.7 5.7 0 1 0 -11.4 0M78.9 100a5.7 5.7 0 1 0 11.4 0a5.7 5.7 0 1 0 -11.4 0M94.3 100a5.7 5.7 0 1 0 11.4 0a5.7 5.7 0 1 0 -11.4 0M109.7 100a5.7 5.7 0 1 0 11.4 0a5.7 5.7 0 1 0 -11.4 0M94.3 115.4a5.7 5.7 0 1 0 11.4 0a5.7 5.7 0 1 0 -11.4 0"></path></g><g><animate attributeName="opacity" values="1;0.22;1" dur="2.7s" begin="-2.2s" repeatCount="indefinite"></animate><path style="fill:var(--ia)" d="M78.9 53.8a5.7 5.7 0 1 0 11.4 0a5.7 5.7 0 1 0 -11.4 0M94.3 53.8a5.7 5.7 0 1 0 11.4 0a5.7 5.7 0 1 0 -11.4 0M109.7 53.8a5.7 5.7 0 1 0 11.4 0a5.7 5.7 0 1 0 -11.4 0M63.5 69.2a5.7 5.7 0 1 0 11.4 0a5.7 5.7 0 1 0 -11.4 0M78.9 69.2a5.7 5.7 0 1 0 11.4 0a5.7 5.7 0 1 0 -11.4 0M109.7 69.2a5.7 5.7 0 1 0 11.4 0a5.7 5.7 0 1 0 -11.4 0M125.1 69.2a5.7 5.7 0 1 0 11.4 0a5.7 5.7 0 1 0 -11.4 0M63.5 84.6a5.7 5.7 0 1 0 11.4 0a5.7 5.7 0 1 0 -11.4 0M125.1 84.6a5.7 5.7 0 1 0 11.4 0a5.7 5.7 0 1 0 -11.4 0M140.5 84.6a5.7 5.7 0 1 0 11.4 0a5.7 5.7 0 1 0 -11.4 0M48.2 100a5.7 5.7 0 1 0 11.4 0a5.7 5.7 0 1 0 -11.4 0M63.5 100a5.7 5.7 0 1 0 11.4 0a5.7 5.7 0 1 0 -11.4 0M140.5 100a5.7 5.7 0 1 0 11.4 0a5.7 5.7 0 1 0 -11.4 0M48.2 115.4a5.7 5.7 0 1 0 11.4 0a5.7 5.7 0 1 0 -11.4 0M125.1 115.4a5.7 5.7 0 1 0 11.4 0a5.7 5.7 0 1 0 -11.4 0M140.5 115.4a5.7 5.7 0 1 0 11.4 0a5.7 5.7 0 1 0 -11.4 0M48.2 130.8a5.7 5.7 0 1 0 11.4 0a5.7 5.7 0 1 0 -11.4 0M63.5 130.8a5.7 5.7 0 1 0 11.4 0a5.7 5.7 0 1 0 -11.4 0M78.9 130.8a5.7 5.7 0 1 0 11.4 0a5.7 5.7 0 1 0 -11.4 0M94.3 130.8a5.7 5.7 0 1 0 11.4 0a5.7 5.7 0 1 0 -11.4 0M109.7 130.8a5.7 5.7 0 1 0 11.4 0a5.7 5.7 0 1 0 -11.4 0M125.1 130.8a5.7 5.7 0 1 0 11.4 0a5.7 5.7 0 1 0 -11.4 0M94.3 146.2a5.7 5.7 0 1 0 11.4 0a5.7 5.7 0 1 0 -11.4 0"></path></g><g><animate attributeName="opacity" values="1;0.22;1" dur="2.7s" begin="-1.8s" repeatCount="indefinite"></animate><path style="fill:var(--ia)" d="M48.2 23.1a5.7 5.7 0 1 0 11.4 0a5.7 5.7 0 1 0 -11.4 0M63.5 23.1a5.7 5.7 0 1 0 11.4 0a5.7 5.7 0 1 0 -11.4 0M78.9 23.1a5.7 5.7 0 1 0 11.4 0a5.7 5.7 0 1 0 -11.4 0M94.3 23.1a5.7 5.7 0 1 0 11.4 0a5.7 5.7 0 1 0 -11.4 0M109.7 23.1a5.7 5.7 0 1 0 11.4 0a5.7 5.7 0 1 0 -11.4 0M125.1 23.1a5.7 5.7 0 1 0 11.4 0a5.7 5.7 0 1 0 -11.4 0M140.5 23.1a5.7 5.7 0 1 0 11.4 0a5.7 5.7 0 1 0 -11.4 0M32.8 38.5a5.7 5.7 0 1 0 11.4 0a5.7 5.7 0 1 0 -11.4 0M48.2 38.5a5.7 5.7 0 1 0 11.4 0a5.7 5.7 0 1 0 -11.4 0M140.5 38.5a5.7 5.7 0 1 0 11.4 0a5.7 5.7 0 1 0 -11.4 0M155.8 38.5a5.7 5.7 0 1 0 11.4 0a5.7 5.7 0 1 0 -11.4 0M32.8 53.8a5.7 5.7 0 1 0 11.4 0a5.7 5.7 0 1 0 -11.4 0M155.8 53.8a5.7 5.7 0 1 0 11.4 0a5.7 5.7 0 1 0 -11.4 0M17.4 69.2a5.7 5.7 0 1 0 11.4 0a5.7 5.7 0 1 0 -11.4 0M32.8 69.2a5.7 5.7 0 1 0 11.4 0a5.7 5.7 0 1 0 -11.4 0M155.8 69.2a5.7 5.7 0 1 0 11.4 0a5.7 5.7 0 1 0 -11.4 0M171.2 69.2a5.7 5.7 0 1 0 11.4 0a5.7 5.7 0 1 0 -11.4 0M17.4 84.6a5.7 5.7 0 1 0 11.4 0a5.7 5.7 0 1 0 -11.4 0M171.2 84.6a5.7 5.7 0 1 0 11.4 0a5.7 5.7 0 1 0 -11.4 0M186.6 84.6a5.7 5.7 0 1 0 11.4 0a5.7 5.7 0 1 0 -11.4 0M17.4 100a5.7 5.7 0 1 0 11.4 0a5.7 5.7 0 1 0 -11.4 0M186.6 100a5.7 5.7 0 1 0 11.4 0a5.7 5.7 0 1 0 -11.4 0M2 115.4a5.7 5.7 0 1 0 11.4 0a5.7 5.7 0 1 0 -11.4 0M17.4 115.4a5.7 5.7 0 1 0 11.4 0a5.7 5.7 0 1 0 -11.4 0M186.6 115.4a5.7 5.7 0 1 0 11.4 0a5.7 5.7 0 1 0 -11.4 0M2 130.8a5.7 5.7 0 1 0 11.4 0a5.7 5.7 0 1 0 -11.4 0M17.4 130.8a5.7 5.7 0 1 0 11.4 0a5.7 5.7 0 1 0 -11.4 0M171.2 130.8a5.7 5.7 0 1 0 11.4 0a5.7 5.7 0 1 0 -11.4 0M186.6 130.8a5.7 5.7 0 1 0 11.4 0a5.7 5.7 0 1 0 -11.4 0M17.4 146.2a5.7 5.7 0 1 0 11.4 0a5.7 5.7 0 1 0 -11.4 0M155.8 146.2a5.7 5.7 0 1 0 11.4 0a5.7 5.7 0 1 0 -11.4 0M171.2 146.2a5.7 5.7 0 1 0 11.4 0a5.7 5.7 0 1 0 -11.4 0M17.4 161.5a5.7 5.7 0 1 0 11.4 0a5.7 5.7 0 1 0 -11.4 0M32.8 161.5a5.7 5.7 0 1 0 11.4 0a5.7 5.7 0 1 0 -11.4 0M48.2 161.5a5.7 5.7 0 1 0 11.4 0a5.7 5.7 0 1 0 -11.4 0M125.1 161.5a5.7 5.7 0 1 0 11.4 0a5.7 5.7 0 1 0 -11.4 0M140.5 161.5a5.7 5.7 0 1 0 11.4 0a5.7 5.7 0 1 0 -11.4 0M155.8 161.5a5.7 5.7 0 1 0 11.4 0a5.7 5.7 0 1 0 -11.4 0M48.2 176.9a5.7 5.7 0 1 0 11.4 0a5.7 5.7 0 1 0 -11.4 0M63.5 176.9a5.7 5.7 0 1 0 11.4 0a5.7 5.7 0 1 0 -11.4 0M78.9 176.9a5.7 5.7 0 1 0 11.4 0a5.7 5.7 0 1 0 -11.4 0M94.3 176.9a5.7 5.7 0 1 0 11.4 0a5.7 5.7 0 1 0 -11.4 0M109.7 176.9a5.7 5.7 0 1 0 11.4 0a5.7 5.7 0 1 0 -11.4 0M125.1 176.9a5.7 5.7 0 1 0 11.4 0a5.7 5.7 0 1 0 -11.4 0"></path></g></symbol>
+<symbol id="i-dm-3" viewBox="0 0 200 200"><path style="fill:var(--id)" d="M2.6 7.7a5.1 5.1 0 1 0 10.2 0a5.1 5.1 0 1 0 -10.2 0M18 7.7a5.1 5.1 0 1 0 10.2 0a5.1 5.1 0 1 0 -10.2 0M33.4 7.7a5.1 5.1 0 1 0 10.2 0a5.1 5.1 0 1 0 -10.2 0M48.8 7.7a5.1 5.1 0 1 0 10.2 0a5.1 5.1 0 1 0 -10.2 0M64.2 7.7a5.1 5.1 0 1 0 10.2 0a5.1 5.1 0 1 0 -10.2 0M79.5 7.7a5.1 5.1 0 1 0 10.2 0a5.1 5.1 0 1 0 -10.2 0M94.9 7.7a5.1 5.1 0 1 0 10.2 0a5.1 5.1 0 1 0 -10.2 0M110.3 7.7a5.1 5.1 0 1 0 10.2 0a5.1 5.1 0 1 0 -10.2 0M125.7 7.7a5.1 5.1 0 1 0 10.2 0a5.1 5.1 0 1 0 -10.2 0M141.1 7.7a5.1 5.1 0 1 0 10.2 0a5.1 5.1 0 1 0 -10.2 0M156.5 7.7a5.1 5.1 0 1 0 10.2 0a5.1 5.1 0 1 0 -10.2 0M171.8 7.7a5.1 5.1 0 1 0 10.2 0a5.1 5.1 0 1 0 -10.2 0M187.2 7.7a5.1 5.1 0 1 0 10.2 0a5.1 5.1 0 1 0 -10.2 0M2.6 23.1a5.1 5.1 0 1 0 10.2 0a5.1 5.1 0 1 0 -10.2 0M18 23.1a5.1 5.1 0 1 0 10.2 0a5.1 5.1 0 1 0 -10.2 0M33.4 23.1a5.1 5.1 0 1 0 10.2 0a5.1 5.1 0 1 0 -10.2 0M48.8 23.1a5.1 5.1 0 1 0 10.2 0a5.1 5.1 0 1 0 -10.2 0M64.2 23.1a5.1 5.1 0 1 0 10.2 0a5.1 5.1 0 1 0 -10.2 0M79.5 23.1a5.1 5.1 0 1 0 10.2 0a5.1 5.1 0 1 0 -10.2 0M94.9 23.1a5.1 5.1 0 1 0 10.2 0a5.1 5.1 0 1 0 -10.2 0M110.3 23.1a5.1 5.1 0 1 0 10.2 0a5.1 5.1 0 1 0 -10.2 0M125.7 23.1a5.1 5.1 0 1 0 10.2 0a5.1 5.1 0 1 0 -10.2 0M141.1 23.1a5.1 5.1 0 1 0 10.2 0a5.1 5.1 0 1 0 -10.2 0M156.5 23.1a5.1 5.1 0 1 0 10.2 0a5.1 5.1 0 1 0 -10.2 0M171.8 23.1a5.1 5.1 0 1 0 10.2 0a5.1 5.1 0 1 0 -10.2 0M187.2 23.1a5.1 5.1 0 1 0 10.2 0a5.1 5.1 0 1 0 -10.2 0M2.6 38.5a5.1 5.1 0 1 0 10.2 0a5.1 5.1 0 1 0 -10.2 0M18 38.5a5.1 5.1 0 1 0 10.2 0a5.1 5.1 0 1 0 -10.2 0M33.4 38.5a5.1 5.1 0 1 0 10.2 0a5.1 5.1 0 1 0 -10.2 0M48.8 38.5a5.1 5.1 0 1 0 10.2 0a5.1 5.1 0 1 0 -10.2 0M64.2 38.5a5.1 5.1 0 1 0 10.2 0a5.1 5.1 0 1 0 -10.2 0M79.5 38.5a5.1 5.1 0 1 0 10.2 0a5.1 5.1 0 1 0 -10.2 0M125.7 38.5a5.1 5.1 0 1 0 10.2 0a5.1 5.1 0 1 0 -10.2 0M141.1 38.5a5.1 5.1 0 1 0 10.2 0a5.1 5.1 0 1 0 -10.2 0M156.5 38.5a5.1 5.1 0 1 0 10.2 0a5.1 5.1 0 1 0 -10.2 0M171.8 38.5a5.1 5.1 0 1 0 10.2 0a5.1 5.1 0 1 0 -10.2 0M187.2 38.5a5.1 5.1 0 1 0 10.2 0a5.1 5.1 0 1 0 -10.2 0M2.6 53.8a5.1 5.1 0 1 0 10.2 0a5.1 5.1 0 1 0 -10.2 0M18 53.8a5.1 5.1 0 1 0 10.2 0a5.1 5.1 0 1 0 -10.2 0M33.4 53.8a5.1 5.1 0 1 0 10.2 0a5.1 5.1 0 1 0 -10.2 0M48.8 53.8a5.1 5.1 0 1 0 10.2 0a5.1 5.1 0 1 0 -10.2 0M156.5 53.8a5.1 5.1 0 1 0 10.2 0a5.1 5.1 0 1 0 -10.2 0M171.8 53.8a5.1 5.1 0 1 0 10.2 0a5.1 5.1 0 1 0 -10.2 0M187.2 53.8a5.1 5.1 0 1 0 10.2 0a5.1 5.1 0 1 0 -10.2 0M2.6 69.2a5.1 5.1 0 1 0 10.2 0a5.1 5.1 0 1 0 -10.2 0M18 69.2a5.1 5.1 0 1 0 10.2 0a5.1 5.1 0 1 0 -10.2 0M33.4 69.2a5.1 5.1 0 1 0 10.2 0a5.1 5.1 0 1 0 -10.2 0M48.8 69.2a5.1 5.1 0 1 0 10.2 0a5.1 5.1 0 1 0 -10.2 0M79.5 69.2a5.1 5.1 0 1 0 10.2 0a5.1 5.1 0 1 0 -10.2 0M94.9 69.2a5.1 5.1 0 1 0 10.2 0a5.1 5.1 0 1 0 -10.2 0M110.3 69.2a5.1 5.1 0 1 0 10.2 0a5.1 5.1 0 1 0 -10.2 0M125.7 69.2a5.1 5.1 0 1 0 10.2 0a5.1 5.1 0 1 0 -10.2 0M171.8 69.2a5.1 5.1 0 1 0 10.2 0a5.1 5.1 0 1 0 -10.2 0M187.2 69.2a5.1 5.1 0 1 0 10.2 0a5.1 5.1 0 1 0 -10.2 0M2.6 84.6a5.1 5.1 0 1 0 10.2 0a5.1 5.1 0 1 0 -10.2 0M18 84.6a5.1 5.1 0 1 0 10.2 0a5.1 5.1 0 1 0 -10.2 0M33.4 84.6a5.1 5.1 0 1 0 10.2 0a5.1 5.1 0 1 0 -10.2 0M79.5 84.6a5.1 5.1 0 1 0 10.2 0a5.1 5.1 0 1 0 -10.2 0M94.9 84.6a5.1 5.1 0 1 0 10.2 0a5.1 5.1 0 1 0 -10.2 0M110.3 84.6a5.1 5.1 0 1 0 10.2 0a5.1 5.1 0 1 0 -10.2 0M125.7 84.6a5.1 5.1 0 1 0 10.2 0a5.1 5.1 0 1 0 -10.2 0M141.1 84.6a5.1 5.1 0 1 0 10.2 0a5.1 5.1 0 1 0 -10.2 0M171.8 84.6a5.1 5.1 0 1 0 10.2 0a5.1 5.1 0 1 0 -10.2 0M187.2 84.6a5.1 5.1 0 1 0 10.2 0a5.1 5.1 0 1 0 -10.2 0M2.6 100a5.1 5.1 0 1 0 10.2 0a5.1 5.1 0 1 0 -10.2 0M18 100a5.1 5.1 0 1 0 10.2 0a5.1 5.1 0 1 0 -10.2 0M33.4 100a5.1 5.1 0 1 0 10.2 0a5.1 5.1 0 1 0 -10.2 0M79.5 100a5.1 5.1 0 1 0 10.2 0a5.1 5.1 0 1 0 -10.2 0M125.7 100a5.1 5.1 0 1 0 10.2 0a5.1 5.1 0 1 0 -10.2 0M141.1 100a5.1 5.1 0 1 0 10.2 0a5.1 5.1 0 1 0 -10.2 0M187.2 100a5.1 5.1 0 1 0 10.2 0a5.1 5.1 0 1 0 -10.2 0M2.6 115.4a5.1 5.1 0 1 0 10.2 0a5.1 5.1 0 1 0 -10.2 0M18 115.4a5.1 5.1 0 1 0 10.2 0a5.1 5.1 0 1 0 -10.2 0M33.4 115.4a5.1 5.1 0 1 0 10.2 0a5.1 5.1 0 1 0 -10.2 0M48.8 115.4a5.1 5.1 0 1 0 10.2 0a5.1 5.1 0 1 0 -10.2 0M125.7 115.4a5.1 5.1 0 1 0 10.2 0a5.1 5.1 0 1 0 -10.2 0M141.1 115.4a5.1 5.1 0 1 0 10.2 0a5.1 5.1 0 1 0 -10.2 0M187.2 115.4a5.1 5.1 0 1 0 10.2 0a5.1 5.1 0 1 0 -10.2 0M18 130.8a5.1 5.1 0 1 0 10.2 0a5.1 5.1 0 1 0 -10.2 0M33.4 130.8a5.1 5.1 0 1 0 10.2 0a5.1 5.1 0 1 0 -10.2 0M48.8 130.8a5.1 5.1 0 1 0 10.2 0a5.1 5.1 0 1 0 -10.2 0M64.2 130.8a5.1 5.1 0 1 0 10.2 0a5.1 5.1 0 1 0 -10.2 0M110.3 130.8a5.1 5.1 0 1 0 10.2 0a5.1 5.1 0 1 0 -10.2 0M125.7 130.8a5.1 5.1 0 1 0 10.2 0a5.1 5.1 0 1 0 -10.2 0M141.1 130.8a5.1 5.1 0 1 0 10.2 0a5.1 5.1 0 1 0 -10.2 0M171.8 130.8a5.1 5.1 0 1 0 10.2 0a5.1 5.1 0 1 0 -10.2 0M187.2 130.8a5.1 5.1 0 1 0 10.2 0a5.1 5.1 0 1 0 -10.2 0M33.4 146.2a5.1 5.1 0 1 0 10.2 0a5.1 5.1 0 1 0 -10.2 0M48.8 146.2a5.1 5.1 0 1 0 10.2 0a5.1 5.1 0 1 0 -10.2 0M64.2 146.2a5.1 5.1 0 1 0 10.2 0a5.1 5.1 0 1 0 -10.2 0M79.5 146.2a5.1 5.1 0 1 0 10.2 0a5.1 5.1 0 1 0 -10.2 0M94.9 146.2a5.1 5.1 0 1 0 10.2 0a5.1 5.1 0 1 0 -10.2 0M110.3 146.2a5.1 5.1 0 1 0 10.2 0a5.1 5.1 0 1 0 -10.2 0M125.7 146.2a5.1 5.1 0 1 0 10.2 0a5.1 5.1 0 1 0 -10.2 0M141.1 146.2a5.1 5.1 0 1 0 10.2 0a5.1 5.1 0 1 0 -10.2 0M171.8 146.2a5.1 5.1 0 1 0 10.2 0a5.1 5.1 0 1 0 -10.2 0M187.2 146.2a5.1 5.1 0 1 0 10.2 0a5.1 5.1 0 1 0 -10.2 0M2.6 161.5a5.1 5.1 0 1 0 10.2 0a5.1 5.1 0 1 0 -10.2 0M48.8 161.5a5.1 5.1 0 1 0 10.2 0a5.1 5.1 0 1 0 -10.2 0M64.2 161.5a5.1 5.1 0 1 0 10.2 0a5.1 5.1 0 1 0 -10.2 0M79.5 161.5a5.1 5.1 0 1 0 10.2 0a5.1 5.1 0 1 0 -10.2 0M94.9 161.5a5.1 5.1 0 1 0 10.2 0a5.1 5.1 0 1 0 -10.2 0M110.3 161.5a5.1 5.1 0 1 0 10.2 0a5.1 5.1 0 1 0 -10.2 0M125.7 161.5a5.1 5.1 0 1 0 10.2 0a5.1 5.1 0 1 0 -10.2 0M156.5 161.5a5.1 5.1 0 1 0 10.2 0a5.1 5.1 0 1 0 -10.2 0M171.8 161.5a5.1 5.1 0 1 0 10.2 0a5.1 5.1 0 1 0 -10.2 0M187.2 161.5a5.1 5.1 0 1 0 10.2 0a5.1 5.1 0 1 0 -10.2 0M2.6 176.9a5.1 5.1 0 1 0 10.2 0a5.1 5.1 0 1 0 -10.2 0M18 176.9a5.1 5.1 0 1 0 10.2 0a5.1 5.1 0 1 0 -10.2 0M141.1 176.9a5.1 5.1 0 1 0 10.2 0a5.1 5.1 0 1 0 -10.2 0M156.5 176.9a5.1 5.1 0 1 0 10.2 0a5.1 5.1 0 1 0 -10.2 0M171.8 176.9a5.1 5.1 0 1 0 10.2 0a5.1 5.1 0 1 0 -10.2 0M187.2 176.9a5.1 5.1 0 1 0 10.2 0a5.1 5.1 0 1 0 -10.2 0M2.6 192.3a5.1 5.1 0 1 0 10.2 0a5.1 5.1 0 1 0 -10.2 0M18 192.3a5.1 5.1 0 1 0 10.2 0a5.1 5.1 0 1 0 -10.2 0M33.4 192.3a5.1 5.1 0 1 0 10.2 0a5.1 5.1 0 1 0 -10.2 0M48.8 192.3a5.1 5.1 0 1 0 10.2 0a5.1 5.1 0 1 0 -10.2 0M64.2 192.3a5.1 5.1 0 1 0 10.2 0a5.1 5.1 0 1 0 -10.2 0M110.3 192.3a5.1 5.1 0 1 0 10.2 0a5.1 5.1 0 1 0 -10.2 0M125.7 192.3a5.1 5.1 0 1 0 10.2 0a5.1 5.1 0 1 0 -10.2 0M141.1 192.3a5.1 5.1 0 1 0 10.2 0a5.1 5.1 0 1 0 -10.2 0M156.5 192.3a5.1 5.1 0 1 0 10.2 0a5.1 5.1 0 1 0 -10.2 0M171.8 192.3a5.1 5.1 0 1 0 10.2 0a5.1 5.1 0 1 0 -10.2 0M187.2 192.3a5.1 5.1 0 1 0 10.2 0a5.1 5.1 0 1 0 -10.2 0"></path><path style="fill:var(--ia)" d="M94.3 100a5.7 5.7 0 1 0 11.4 0a5.7 5.7 0 1 0 -11.4 0M109.7 100a5.7 5.7 0 1 0 11.4 0a5.7 5.7 0 1 0 -11.4 0M63.5 115.4a5.7 5.7 0 1 0 11.4 0a5.7 5.7 0 1 0 -11.4 0M78.9 115.4a5.7 5.7 0 1 0 11.4 0a5.7 5.7 0 1 0 -11.4 0M94.3 115.4a5.7 5.7 0 1 0 11.4 0a5.7 5.7 0 1 0 -11.4 0M109.7 115.4a5.7 5.7 0 1 0 11.4 0a5.7 5.7 0 1 0 -11.4 0M78.9 130.8a5.7 5.7 0 1 0 11.4 0a5.7 5.7 0 1 0 -11.4 0M94.3 130.8a5.7 5.7 0 1 0 11.4 0a5.7 5.7 0 1 0 -11.4 0"></path><path style="fill:var(--ia)" d="M94.3 38.5a5.7 5.7 0 1 0 11.4 0a5.7 5.7 0 1 0 -11.4 0M109.7 38.5a5.7 5.7 0 1 0 11.4 0a5.7 5.7 0 1 0 -11.4 0M63.5 53.8a5.7 5.7 0 1 0 11.4 0a5.7 5.7 0 1 0 -11.4 0M78.9 53.8a5.7 5.7 0 1 0 11.4 0a5.7 5.7 0 1 0 -11.4 0M94.3 53.8a5.7 5.7 0 1 0 11.4 0a5.7 5.7 0 1 0 -11.4 0M109.7 53.8a5.7 5.7 0 1 0 11.4 0a5.7 5.7 0 1 0 -11.4 0M125.1 53.8a5.7 5.7 0 1 0 11.4 0a5.7 5.7 0 1 0 -11.4 0M140.5 53.8a5.7 5.7 0 1 0 11.4 0a5.7 5.7 0 1 0 -11.4 0M63.5 69.2a5.7 5.7 0 1 0 11.4 0a5.7 5.7 0 1 0 -11.4 0M140.5 69.2a5.7 5.7 0 1 0 11.4 0a5.7 5.7 0 1 0 -11.4 0M155.8 69.2a5.7 5.7 0 1 0 11.4 0a5.7 5.7 0 1 0 -11.4 0M48.2 84.6a5.7 5.7 0 1 0 11.4 0a5.7 5.7 0 1 0 -11.4 0M63.5 84.6a5.7 5.7 0 1 0 11.4 0a5.7 5.7 0 1 0 -11.4 0M155.8 84.6a5.7 5.7 0 1 0 11.4 0a5.7 5.7 0 1 0 -11.4 0M48.2 100a5.7 5.7 0 1 0 11.4 0a5.7 5.7 0 1 0 -11.4 0M63.5 100a5.7 5.7 0 1 0 11.4 0a5.7 5.7 0 1 0 -11.4 0"></path><path style="fill:var(--ia)" d="M155.8 100a5.7 5.7 0 1 0 11.4 0a5.7 5.7 0 1 0 -11.4 0M171.2 100a5.7 5.7 0 1 0 11.4 0a5.7 5.7 0 1 0 -11.4 0M155.8 115.4a5.7 5.7 0 1 0 11.4 0a5.7 5.7 0 1 0 -11.4 0M171.2 115.4a5.7 5.7 0 1 0 11.4 0a5.7 5.7 0 1 0 -11.4 0M2 130.8a5.7 5.7 0 1 0 11.4 0a5.7 5.7 0 1 0 -11.4 0M155.8 130.8a5.7 5.7 0 1 0 11.4 0a5.7 5.7 0 1 0 -11.4 0M2 146.2a5.7 5.7 0 1 0 11.4 0a5.7 5.7 0 1 0 -11.4 0M17.4 146.2a5.7 5.7 0 1 0 11.4 0a5.7 5.7 0 1 0 -11.4 0M155.8 146.2a5.7 5.7 0 1 0 11.4 0a5.7 5.7 0 1 0 -11.4 0M17.4 161.5a5.7 5.7 0 1 0 11.4 0a5.7 5.7 0 1 0 -11.4 0M32.8 161.5a5.7 5.7 0 1 0 11.4 0a5.7 5.7 0 1 0 -11.4 0M140.5 161.5a5.7 5.7 0 1 0 11.4 0a5.7 5.7 0 1 0 -11.4 0M32.8 176.9a5.7 5.7 0 1 0 11.4 0a5.7 5.7 0 1 0 -11.4 0M48.2 176.9a5.7 5.7 0 1 0 11.4 0a5.7 5.7 0 1 0 -11.4 0M63.5 176.9a5.7 5.7 0 1 0 11.4 0a5.7 5.7 0 1 0 -11.4 0M78.9 176.9a5.7 5.7 0 1 0 11.4 0a5.7 5.7 0 1 0 -11.4 0M94.3 176.9a5.7 5.7 0 1 0 11.4 0a5.7 5.7 0 1 0 -11.4 0M109.7 176.9a5.7 5.7 0 1 0 11.4 0a5.7 5.7 0 1 0 -11.4 0M125.1 176.9a5.7 5.7 0 1 0 11.4 0a5.7 5.7 0 1 0 -11.4 0M78.9 192.3a5.7 5.7 0 1 0 11.4 0a5.7 5.7 0 1 0 -11.4 0M94.3 192.3a5.7 5.7 0 1 0 11.4 0a5.7 5.7 0 1 0 -11.4 0"></path></symbol>
+<symbol id="i-dm-3-a" viewBox="0 0 200 200"><path style="fill:var(--id)" d="M2.6 7.7a5.1 5.1 0 1 0 10.2 0a5.1 5.1 0 1 0 -10.2 0M18 7.7a5.1 5.1 0 1 0 10.2 0a5.1 5.1 0 1 0 -10.2 0M33.4 7.7a5.1 5.1 0 1 0 10.2 0a5.1 5.1 0 1 0 -10.2 0M48.8 7.7a5.1 5.1 0 1 0 10.2 0a5.1 5.1 0 1 0 -10.2 0M64.2 7.7a5.1 5.1 0 1 0 10.2 0a5.1 5.1 0 1 0 -10.2 0M79.5 7.7a5.1 5.1 0 1 0 10.2 0a5.1 5.1 0 1 0 -10.2 0M94.9 7.7a5.1 5.1 0 1 0 10.2 0a5.1 5.1 0 1 0 -10.2 0M110.3 7.7a5.1 5.1 0 1 0 10.2 0a5.1 5.1 0 1 0 -10.2 0M125.7 7.7a5.1 5.1 0 1 0 10.2 0a5.1 5.1 0 1 0 -10.2 0M141.1 7.7a5.1 5.1 0 1 0 10.2 0a5.1 5.1 0 1 0 -10.2 0M156.5 7.7a5.1 5.1 0 1 0 10.2 0a5.1 5.1 0 1 0 -10.2 0M171.8 7.7a5.1 5.1 0 1 0 10.2 0a5.1 5.1 0 1 0 -10.2 0M187.2 7.7a5.1 5.1 0 1 0 10.2 0a5.1 5.1 0 1 0 -10.2 0M2.6 23.1a5.1 5.1 0 1 0 10.2 0a5.1 5.1 0 1 0 -10.2 0M18 23.1a5.1 5.1 0 1 0 10.2 0a5.1 5.1 0 1 0 -10.2 0M33.4 23.1a5.1 5.1 0 1 0 10.2 0a5.1 5.1 0 1 0 -10.2 0M48.8 23.1a5.1 5.1 0 1 0 10.2 0a5.1 5.1 0 1 0 -10.2 0M64.2 23.1a5.1 5.1 0 1 0 10.2 0a5.1 5.1 0 1 0 -10.2 0M79.5 23.1a5.1 5.1 0 1 0 10.2 0a5.1 5.1 0 1 0 -10.2 0M94.9 23.1a5.1 5.1 0 1 0 10.2 0a5.1 5.1 0 1 0 -10.2 0M110.3 23.1a5.1 5.1 0 1 0 10.2 0a5.1 5.1 0 1 0 -10.2 0M125.7 23.1a5.1 5.1 0 1 0 10.2 0a5.1 5.1 0 1 0 -10.2 0M141.1 23.1a5.1 5.1 0 1 0 10.2 0a5.1 5.1 0 1 0 -10.2 0M156.5 23.1a5.1 5.1 0 1 0 10.2 0a5.1 5.1 0 1 0 -10.2 0M171.8 23.1a5.1 5.1 0 1 0 10.2 0a5.1 5.1 0 1 0 -10.2 0M187.2 23.1a5.1 5.1 0 1 0 10.2 0a5.1 5.1 0 1 0 -10.2 0M2.6 38.5a5.1 5.1 0 1 0 10.2 0a5.1 5.1 0 1 0 -10.2 0M18 38.5a5.1 5.1 0 1 0 10.2 0a5.1 5.1 0 1 0 -10.2 0M33.4 38.5a5.1 5.1 0 1 0 10.2 0a5.1 5.1 0 1 0 -10.2 0M48.8 38.5a5.1 5.1 0 1 0 10.2 0a5.1 5.1 0 1 0 -10.2 0M64.2 38.5a5.1 5.1 0 1 0 10.2 0a5.1 5.1 0 1 0 -10.2 0M79.5 38.5a5.1 5.1 0 1 0 10.2 0a5.1 5.1 0 1 0 -10.2 0M125.7 38.5a5.1 5.1 0 1 0 10.2 0a5.1 5.1 0 1 0 -10.2 0M141.1 38.5a5.1 5.1 0 1 0 10.2 0a5.1 5.1 0 1 0 -10.2 0M156.5 38.5a5.1 5.1 0 1 0 10.2 0a5.1 5.1 0 1 0 -10.2 0M171.8 38.5a5.1 5.1 0 1 0 10.2 0a5.1 5.1 0 1 0 -10.2 0M187.2 38.5a5.1 5.1 0 1 0 10.2 0a5.1 5.1 0 1 0 -10.2 0M2.6 53.8a5.1 5.1 0 1 0 10.2 0a5.1 5.1 0 1 0 -10.2 0M18 53.8a5.1 5.1 0 1 0 10.2 0a5.1 5.1 0 1 0 -10.2 0M33.4 53.8a5.1 5.1 0 1 0 10.2 0a5.1 5.1 0 1 0 -10.2 0M48.8 53.8a5.1 5.1 0 1 0 10.2 0a5.1 5.1 0 1 0 -10.2 0M156.5 53.8a5.1 5.1 0 1 0 10.2 0a5.1 5.1 0 1 0 -10.2 0M171.8 53.8a5.1 5.1 0 1 0 10.2 0a5.1 5.1 0 1 0 -10.2 0M187.2 53.8a5.1 5.1 0 1 0 10.2 0a5.1 5.1 0 1 0 -10.2 0M2.6 69.2a5.1 5.1 0 1 0 10.2 0a5.1 5.1 0 1 0 -10.2 0M18 69.2a5.1 5.1 0 1 0 10.2 0a5.1 5.1 0 1 0 -10.2 0M33.4 69.2a5.1 5.1 0 1 0 10.2 0a5.1 5.1 0 1 0 -10.2 0M48.8 69.2a5.1 5.1 0 1 0 10.2 0a5.1 5.1 0 1 0 -10.2 0M79.5 69.2a5.1 5.1 0 1 0 10.2 0a5.1 5.1 0 1 0 -10.2 0M94.9 69.2a5.1 5.1 0 1 0 10.2 0a5.1 5.1 0 1 0 -10.2 0M110.3 69.2a5.1 5.1 0 1 0 10.2 0a5.1 5.1 0 1 0 -10.2 0M125.7 69.2a5.1 5.1 0 1 0 10.2 0a5.1 5.1 0 1 0 -10.2 0M171.8 69.2a5.1 5.1 0 1 0 10.2 0a5.1 5.1 0 1 0 -10.2 0M187.2 69.2a5.1 5.1 0 1 0 10.2 0a5.1 5.1 0 1 0 -10.2 0M2.6 84.6a5.1 5.1 0 1 0 10.2 0a5.1 5.1 0 1 0 -10.2 0M18 84.6a5.1 5.1 0 1 0 10.2 0a5.1 5.1 0 1 0 -10.2 0M33.4 84.6a5.1 5.1 0 1 0 10.2 0a5.1 5.1 0 1 0 -10.2 0M79.5 84.6a5.1 5.1 0 1 0 10.2 0a5.1 5.1 0 1 0 -10.2 0M94.9 84.6a5.1 5.1 0 1 0 10.2 0a5.1 5.1 0 1 0 -10.2 0M110.3 84.6a5.1 5.1 0 1 0 10.2 0a5.1 5.1 0 1 0 -10.2 0M125.7 84.6a5.1 5.1 0 1 0 10.2 0a5.1 5.1 0 1 0 -10.2 0M141.1 84.6a5.1 5.1 0 1 0 10.2 0a5.1 5.1 0 1 0 -10.2 0M171.8 84.6a5.1 5.1 0 1 0 10.2 0a5.1 5.1 0 1 0 -10.2 0M187.2 84.6a5.1 5.1 0 1 0 10.2 0a5.1 5.1 0 1 0 -10.2 0M2.6 100a5.1 5.1 0 1 0 10.2 0a5.1 5.1 0 1 0 -10.2 0M18 100a5.1 5.1 0 1 0 10.2 0a5.1 5.1 0 1 0 -10.2 0M33.4 100a5.1 5.1 0 1 0 10.2 0a5.1 5.1 0 1 0 -10.2 0M79.5 100a5.1 5.1 0 1 0 10.2 0a5.1 5.1 0 1 0 -10.2 0M125.7 100a5.1 5.1 0 1 0 10.2 0a5.1 5.1 0 1 0 -10.2 0M141.1 100a5.1 5.1 0 1 0 10.2 0a5.1 5.1 0 1 0 -10.2 0M187.2 100a5.1 5.1 0 1 0 10.2 0a5.1 5.1 0 1 0 -10.2 0M2.6 115.4a5.1 5.1 0 1 0 10.2 0a5.1 5.1 0 1 0 -10.2 0M18 115.4a5.1 5.1 0 1 0 10.2 0a5.1 5.1 0 1 0 -10.2 0M33.4 115.4a5.1 5.1 0 1 0 10.2 0a5.1 5.1 0 1 0 -10.2 0M48.8 115.4a5.1 5.1 0 1 0 10.2 0a5.1 5.1 0 1 0 -10.2 0M125.7 115.4a5.1 5.1 0 1 0 10.2 0a5.1 5.1 0 1 0 -10.2 0M141.1 115.4a5.1 5.1 0 1 0 10.2 0a5.1 5.1 0 1 0 -10.2 0M187.2 115.4a5.1 5.1 0 1 0 10.2 0a5.1 5.1 0 1 0 -10.2 0M18 130.8a5.1 5.1 0 1 0 10.2 0a5.1 5.1 0 1 0 -10.2 0M33.4 130.8a5.1 5.1 0 1 0 10.2 0a5.1 5.1 0 1 0 -10.2 0M48.8 130.8a5.1 5.1 0 1 0 10.2 0a5.1 5.1 0 1 0 -10.2 0M64.2 130.8a5.1 5.1 0 1 0 10.2 0a5.1 5.1 0 1 0 -10.2 0M110.3 130.8a5.1 5.1 0 1 0 10.2 0a5.1 5.1 0 1 0 -10.2 0M125.7 130.8a5.1 5.1 0 1 0 10.2 0a5.1 5.1 0 1 0 -10.2 0M141.1 130.8a5.1 5.1 0 1 0 10.2 0a5.1 5.1 0 1 0 -10.2 0M171.8 130.8a5.1 5.1 0 1 0 10.2 0a5.1 5.1 0 1 0 -10.2 0M187.2 130.8a5.1 5.1 0 1 0 10.2 0a5.1 5.1 0 1 0 -10.2 0M33.4 146.2a5.1 5.1 0 1 0 10.2 0a5.1 5.1 0 1 0 -10.2 0M48.8 146.2a5.1 5.1 0 1 0 10.2 0a5.1 5.1 0 1 0 -10.2 0M64.2 146.2a5.1 5.1 0 1 0 10.2 0a5.1 5.1 0 1 0 -10.2 0M79.5 146.2a5.1 5.1 0 1 0 10.2 0a5.1 5.1 0 1 0 -10.2 0M94.9 146.2a5.1 5.1 0 1 0 10.2 0a5.1 5.1 0 1 0 -10.2 0M110.3 146.2a5.1 5.1 0 1 0 10.2 0a5.1 5.1 0 1 0 -10.2 0M125.7 146.2a5.1 5.1 0 1 0 10.2 0a5.1 5.1 0 1 0 -10.2 0M141.1 146.2a5.1 5.1 0 1 0 10.2 0a5.1 5.1 0 1 0 -10.2 0M171.8 146.2a5.1 5.1 0 1 0 10.2 0a5.1 5.1 0 1 0 -10.2 0M187.2 146.2a5.1 5.1 0 1 0 10.2 0a5.1 5.1 0 1 0 -10.2 0M2.6 161.5a5.1 5.1 0 1 0 10.2 0a5.1 5.1 0 1 0 -10.2 0M48.8 161.5a5.1 5.1 0 1 0 10.2 0a5.1 5.1 0 1 0 -10.2 0M64.2 161.5a5.1 5.1 0 1 0 10.2 0a5.1 5.1 0 1 0 -10.2 0M79.5 161.5a5.1 5.1 0 1 0 10.2 0a5.1 5.1 0 1 0 -10.2 0M94.9 161.5a5.1 5.1 0 1 0 10.2 0a5.1 5.1 0 1 0 -10.2 0M110.3 161.5a5.1 5.1 0 1 0 10.2 0a5.1 5.1 0 1 0 -10.2 0M125.7 161.5a5.1 5.1 0 1 0 10.2 0a5.1 5.1 0 1 0 -10.2 0M156.5 161.5a5.1 5.1 0 1 0 10.2 0a5.1 5.1 0 1 0 -10.2 0M171.8 161.5a5.1 5.1 0 1 0 10.2 0a5.1 5.1 0 1 0 -10.2 0M187.2 161.5a5.1 5.1 0 1 0 10.2 0a5.1 5.1 0 1 0 -10.2 0M2.6 176.9a5.1 5.1 0 1 0 10.2 0a5.1 5.1 0 1 0 -10.2 0M18 176.9a5.1 5.1 0 1 0 10.2 0a5.1 5.1 0 1 0 -10.2 0M141.1 176.9a5.1 5.1 0 1 0 10.2 0a5.1 5.1 0 1 0 -10.2 0M156.5 176.9a5.1 5.1 0 1 0 10.2 0a5.1 5.1 0 1 0 -10.2 0M171.8 176.9a5.1 5.1 0 1 0 10.2 0a5.1 5.1 0 1 0 -10.2 0M187.2 176.9a5.1 5.1 0 1 0 10.2 0a5.1 5.1 0 1 0 -10.2 0M2.6 192.3a5.1 5.1 0 1 0 10.2 0a5.1 5.1 0 1 0 -10.2 0M18 192.3a5.1 5.1 0 1 0 10.2 0a5.1 5.1 0 1 0 -10.2 0M33.4 192.3a5.1 5.1 0 1 0 10.2 0a5.1 5.1 0 1 0 -10.2 0M48.8 192.3a5.1 5.1 0 1 0 10.2 0a5.1 5.1 0 1 0 -10.2 0M64.2 192.3a5.1 5.1 0 1 0 10.2 0a5.1 5.1 0 1 0 -10.2 0M110.3 192.3a5.1 5.1 0 1 0 10.2 0a5.1 5.1 0 1 0 -10.2 0M125.7 192.3a5.1 5.1 0 1 0 10.2 0a5.1 5.1 0 1 0 -10.2 0M141.1 192.3a5.1 5.1 0 1 0 10.2 0a5.1 5.1 0 1 0 -10.2 0M156.5 192.3a5.1 5.1 0 1 0 10.2 0a5.1 5.1 0 1 0 -10.2 0M171.8 192.3a5.1 5.1 0 1 0 10.2 0a5.1 5.1 0 1 0 -10.2 0M187.2 192.3a5.1 5.1 0 1 0 10.2 0a5.1 5.1 0 1 0 -10.2 0"></path><g><animate attributeName="opacity" values="1;0.22;1" dur="2.7s" begin="-2.7s" repeatCount="indefinite"></animate><path style="fill:var(--ia)" d="M94.3 100a5.7 5.7 0 1 0 11.4 0a5.7 5.7 0 1 0 -11.4 0M109.7 100a5.7 5.7 0 1 0 11.4 0a5.7 5.7 0 1 0 -11.4 0M63.5 115.4a5.7 5.7 0 1 0 11.4 0a5.7 5.7 0 1 0 -11.4 0M78.9 115.4a5.7 5.7 0 1 0 11.4 0a5.7 5.7 0 1 0 -11.4 0M94.3 115.4a5.7 5.7 0 1 0 11.4 0a5.7 5.7 0 1 0 -11.4 0M109.7 115.4a5.7 5.7 0 1 0 11.4 0a5.7 5.7 0 1 0 -11.4 0M78.9 130.8a5.7 5.7 0 1 0 11.4 0a5.7 5.7 0 1 0 -11.4 0M94.3 130.8a5.7 5.7 0 1 0 11.4 0a5.7 5.7 0 1 0 -11.4 0"></path></g><g><animate attributeName="opacity" values="1;0.22;1" dur="2.7s" begin="-2.2s" repeatCount="indefinite"></animate><path style="fill:var(--ia)" d="M94.3 38.5a5.7 5.7 0 1 0 11.4 0a5.7 5.7 0 1 0 -11.4 0M109.7 38.5a5.7 5.7 0 1 0 11.4 0a5.7 5.7 0 1 0 -11.4 0M63.5 53.8a5.7 5.7 0 1 0 11.4 0a5.7 5.7 0 1 0 -11.4 0M78.9 53.8a5.7 5.7 0 1 0 11.4 0a5.7 5.7 0 1 0 -11.4 0M94.3 53.8a5.7 5.7 0 1 0 11.4 0a5.7 5.7 0 1 0 -11.4 0M109.7 53.8a5.7 5.7 0 1 0 11.4 0a5.7 5.7 0 1 0 -11.4 0M125.1 53.8a5.7 5.7 0 1 0 11.4 0a5.7 5.7 0 1 0 -11.4 0M140.5 53.8a5.7 5.7 0 1 0 11.4 0a5.7 5.7 0 1 0 -11.4 0M63.5 69.2a5.7 5.7 0 1 0 11.4 0a5.7 5.7 0 1 0 -11.4 0M140.5 69.2a5.7 5.7 0 1 0 11.4 0a5.7 5.7 0 1 0 -11.4 0M155.8 69.2a5.7 5.7 0 1 0 11.4 0a5.7 5.7 0 1 0 -11.4 0M48.2 84.6a5.7 5.7 0 1 0 11.4 0a5.7 5.7 0 1 0 -11.4 0M63.5 84.6a5.7 5.7 0 1 0 11.4 0a5.7 5.7 0 1 0 -11.4 0M155.8 84.6a5.7 5.7 0 1 0 11.4 0a5.7 5.7 0 1 0 -11.4 0M48.2 100a5.7 5.7 0 1 0 11.4 0a5.7 5.7 0 1 0 -11.4 0M63.5 100a5.7 5.7 0 1 0 11.4 0a5.7 5.7 0 1 0 -11.4 0"></path></g><g><animate attributeName="opacity" values="1;0.22;1" dur="2.7s" begin="-1.8s" repeatCount="indefinite"></animate><path style="fill:var(--ia)" d="M155.8 100a5.7 5.7 0 1 0 11.4 0a5.7 5.7 0 1 0 -11.4 0M171.2 100a5.7 5.7 0 1 0 11.4 0a5.7 5.7 0 1 0 -11.4 0M155.8 115.4a5.7 5.7 0 1 0 11.4 0a5.7 5.7 0 1 0 -11.4 0M171.2 115.4a5.7 5.7 0 1 0 11.4 0a5.7 5.7 0 1 0 -11.4 0M2 130.8a5.7 5.7 0 1 0 11.4 0a5.7 5.7 0 1 0 -11.4 0M155.8 130.8a5.7 5.7 0 1 0 11.4 0a5.7 5.7 0 1 0 -11.4 0M2 146.2a5.7 5.7 0 1 0 11.4 0a5.7 5.7 0 1 0 -11.4 0M17.4 146.2a5.7 5.7 0 1 0 11.4 0a5.7 5.7 0 1 0 -11.4 0M155.8 146.2a5.7 5.7 0 1 0 11.4 0a5.7 5.7 0 1 0 -11.4 0M17.4 161.5a5.7 5.7 0 1 0 11.4 0a5.7 5.7 0 1 0 -11.4 0M32.8 161.5a5.7 5.7 0 1 0 11.4 0a5.7 5.7 0 1 0 -11.4 0M140.5 161.5a5.7 5.7 0 1 0 11.4 0a5.7 5.7 0 1 0 -11.4 0M32.8 176.9a5.7 5.7 0 1 0 11.4 0a5.7 5.7 0 1 0 -11.4 0M48.2 176.9a5.7 5.7 0 1 0 11.4 0a5.7 5.7 0 1 0 -11.4 0M63.5 176.9a5.7 5.7 0 1 0 11.4 0a5.7 5.7 0 1 0 -11.4 0M78.9 176.9a5.7 5.7 0 1 0 11.4 0a5.7 5.7 0 1 0 -11.4 0M94.3 176.9a5.7 5.7 0 1 0 11.4 0a5.7 5.7 0 1 0 -11.4 0M109.7 176.9a5.7 5.7 0 1 0 11.4 0a5.7 5.7 0 1 0 -11.4 0M125.1 176.9a5.7 5.7 0 1 0 11.4 0a5.7 5.7 0 1 0 -11.4 0M78.9 192.3a5.7 5.7 0 1 0 11.4 0a5.7 5.7 0 1 0 -11.4 0M94.3 192.3a5.7 5.7 0 1 0 11.4 0a5.7 5.7 0 1 0 -11.4 0"></path></g></symbol>
+<symbol id="i-dm-4" viewBox="0 0 200 200"><path style="fill:var(--id)" d="M2.6 7.7a5.1 5.1 0 1 0 10.2 0a5.1 5.1 0 1 0 -10.2 0M18 7.7a5.1 5.1 0 1 0 10.2 0a5.1 5.1 0 1 0 -10.2 0M33.4 7.7a5.1 5.1 0 1 0 10.2 0a5.1 5.1 0 1 0 -10.2 0M48.8 7.7a5.1 5.1 0 1 0 10.2 0a5.1 5.1 0 1 0 -10.2 0M64.2 7.7a5.1 5.1 0 1 0 10.2 0a5.1 5.1 0 1 0 -10.2 0M79.5 7.7a5.1 5.1 0 1 0 10.2 0a5.1 5.1 0 1 0 -10.2 0M94.9 7.7a5.1 5.1 0 1 0 10.2 0a5.1 5.1 0 1 0 -10.2 0M110.3 7.7a5.1 5.1 0 1 0 10.2 0a5.1 5.1 0 1 0 -10.2 0M125.7 7.7a5.1 5.1 0 1 0 10.2 0a5.1 5.1 0 1 0 -10.2 0M141.1 7.7a5.1 5.1 0 1 0 10.2 0a5.1 5.1 0 1 0 -10.2 0M156.5 7.7a5.1 5.1 0 1 0 10.2 0a5.1 5.1 0 1 0 -10.2 0M171.8 7.7a5.1 5.1 0 1 0 10.2 0a5.1 5.1 0 1 0 -10.2 0M187.2 7.7a5.1 5.1 0 1 0 10.2 0a5.1 5.1 0 1 0 -10.2 0M2.6 23.1a5.1 5.1 0 1 0 10.2 0a5.1 5.1 0 1 0 -10.2 0M18 23.1a5.1 5.1 0 1 0 10.2 0a5.1 5.1 0 1 0 -10.2 0M33.4 23.1a5.1 5.1 0 1 0 10.2 0a5.1 5.1 0 1 0 -10.2 0M48.8 23.1a5.1 5.1 0 1 0 10.2 0a5.1 5.1 0 1 0 -10.2 0M64.2 23.1a5.1 5.1 0 1 0 10.2 0a5.1 5.1 0 1 0 -10.2 0M79.5 23.1a5.1 5.1 0 1 0 10.2 0a5.1 5.1 0 1 0 -10.2 0M94.9 23.1a5.1 5.1 0 1 0 10.2 0a5.1 5.1 0 1 0 -10.2 0M110.3 23.1a5.1 5.1 0 1 0 10.2 0a5.1 5.1 0 1 0 -10.2 0M125.7 23.1a5.1 5.1 0 1 0 10.2 0a5.1 5.1 0 1 0 -10.2 0M141.1 23.1a5.1 5.1 0 1 0 10.2 0a5.1 5.1 0 1 0 -10.2 0M156.5 23.1a5.1 5.1 0 1 0 10.2 0a5.1 5.1 0 1 0 -10.2 0M171.8 23.1a5.1 5.1 0 1 0 10.2 0a5.1 5.1 0 1 0 -10.2 0M187.2 23.1a5.1 5.1 0 1 0 10.2 0a5.1 5.1 0 1 0 -10.2 0M2.6 38.5a5.1 5.1 0 1 0 10.2 0a5.1 5.1 0 1 0 -10.2 0M18 38.5a5.1 5.1 0 1 0 10.2 0a5.1 5.1 0 1 0 -10.2 0M48.8 38.5a5.1 5.1 0 1 0 10.2 0a5.1 5.1 0 1 0 -10.2 0M64.2 38.5a5.1 5.1 0 1 0 10.2 0a5.1 5.1 0 1 0 -10.2 0M79.5 38.5a5.1 5.1 0 1 0 10.2 0a5.1 5.1 0 1 0 -10.2 0M94.9 38.5a5.1 5.1 0 1 0 10.2 0a5.1 5.1 0 1 0 -10.2 0M110.3 38.5a5.1 5.1 0 1 0 10.2 0a5.1 5.1 0 1 0 -10.2 0M141.1 38.5a5.1 5.1 0 1 0 10.2 0a5.1 5.1 0 1 0 -10.2 0M156.5 38.5a5.1 5.1 0 1 0 10.2 0a5.1 5.1 0 1 0 -10.2 0M171.8 38.5a5.1 5.1 0 1 0 10.2 0a5.1 5.1 0 1 0 -10.2 0M187.2 38.5a5.1 5.1 0 1 0 10.2 0a5.1 5.1 0 1 0 -10.2 0M2.6 53.8a5.1 5.1 0 1 0 10.2 0a5.1 5.1 0 1 0 -10.2 0M33.4 53.8a5.1 5.1 0 1 0 10.2 0a5.1 5.1 0 1 0 -10.2 0M64.2 53.8a5.1 5.1 0 1 0 10.2 0a5.1 5.1 0 1 0 -10.2 0M79.5 53.8a5.1 5.1 0 1 0 10.2 0a5.1 5.1 0 1 0 -10.2 0M94.9 53.8a5.1 5.1 0 1 0 10.2 0a5.1 5.1 0 1 0 -10.2 0M110.3 53.8a5.1 5.1 0 1 0 10.2 0a5.1 5.1 0 1 0 -10.2 0M156.5 53.8a5.1 5.1 0 1 0 10.2 0a5.1 5.1 0 1 0 -10.2 0M171.8 53.8a5.1 5.1 0 1 0 10.2 0a5.1 5.1 0 1 0 -10.2 0M187.2 53.8a5.1 5.1 0 1 0 10.2 0a5.1 5.1 0 1 0 -10.2 0M2.6 69.2a5.1 5.1 0 1 0 10.2 0a5.1 5.1 0 1 0 -10.2 0M33.4 69.2a5.1 5.1 0 1 0 10.2 0a5.1 5.1 0 1 0 -10.2 0M64.2 69.2a5.1 5.1 0 1 0 10.2 0a5.1 5.1 0 1 0 -10.2 0M79.5 69.2a5.1 5.1 0 1 0 10.2 0a5.1 5.1 0 1 0 -10.2 0M94.9 69.2a5.1 5.1 0 1 0 10.2 0a5.1 5.1 0 1 0 -10.2 0M125.7 69.2a5.1 5.1 0 1 0 10.2 0a5.1 5.1 0 1 0 -10.2 0M156.5 69.2a5.1 5.1 0 1 0 10.2 0a5.1 5.1 0 1 0 -10.2 0M171.8 69.2a5.1 5.1 0 1 0 10.2 0a5.1 5.1 0 1 0 -10.2 0M187.2 69.2a5.1 5.1 0 1 0 10.2 0a5.1 5.1 0 1 0 -10.2 0M18 84.6a5.1 5.1 0 1 0 10.2 0a5.1 5.1 0 1 0 -10.2 0M33.4 84.6a5.1 5.1 0 1 0 10.2 0a5.1 5.1 0 1 0 -10.2 0M64.2 84.6a5.1 5.1 0 1 0 10.2 0a5.1 5.1 0 1 0 -10.2 0M79.5 84.6a5.1 5.1 0 1 0 10.2 0a5.1 5.1 0 1 0 -10.2 0M94.9 84.6a5.1 5.1 0 1 0 10.2 0a5.1 5.1 0 1 0 -10.2 0M125.7 84.6a5.1 5.1 0 1 0 10.2 0a5.1 5.1 0 1 0 -10.2 0M141.1 84.6a5.1 5.1 0 1 0 10.2 0a5.1 5.1 0 1 0 -10.2 0M171.8 84.6a5.1 5.1 0 1 0 10.2 0a5.1 5.1 0 1 0 -10.2 0M187.2 84.6a5.1 5.1 0 1 0 10.2 0a5.1 5.1 0 1 0 -10.2 0M2.6 100a5.1 5.1 0 1 0 10.2 0a5.1 5.1 0 1 0 -10.2 0M18 100a5.1 5.1 0 1 0 10.2 0a5.1 5.1 0 1 0 -10.2 0M33.4 100a5.1 5.1 0 1 0 10.2 0a5.1 5.1 0 1 0 -10.2 0M48.8 100a5.1 5.1 0 1 0 10.2 0a5.1 5.1 0 1 0 -10.2 0M79.5 100a5.1 5.1 0 1 0 10.2 0a5.1 5.1 0 1 0 -10.2 0M110.3 100a5.1 5.1 0 1 0 10.2 0a5.1 5.1 0 1 0 -10.2 0M125.7 100a5.1 5.1 0 1 0 10.2 0a5.1 5.1 0 1 0 -10.2 0M141.1 100a5.1 5.1 0 1 0 10.2 0a5.1 5.1 0 1 0 -10.2 0M171.8 100a5.1 5.1 0 1 0 10.2 0a5.1 5.1 0 1 0 -10.2 0M187.2 100a5.1 5.1 0 1 0 10.2 0a5.1 5.1 0 1 0 -10.2 0M2.6 115.4a5.1 5.1 0 1 0 10.2 0a5.1 5.1 0 1 0 -10.2 0M18 115.4a5.1 5.1 0 1 0 10.2 0a5.1 5.1 0 1 0 -10.2 0M33.4 115.4a5.1 5.1 0 1 0 10.2 0a5.1 5.1 0 1 0 -10.2 0M48.8 115.4a5.1 5.1 0 1 0 10.2 0a5.1 5.1 0 1 0 -10.2 0M79.5 115.4a5.1 5.1 0 1 0 10.2 0a5.1 5.1 0 1 0 -10.2 0M110.3 115.4a5.1 5.1 0 1 0 10.2 0a5.1 5.1 0 1 0 -10.2 0M125.7 115.4a5.1 5.1 0 1 0 10.2 0a5.1 5.1 0 1 0 -10.2 0M141.1 115.4a5.1 5.1 0 1 0 10.2 0a5.1 5.1 0 1 0 -10.2 0M156.5 115.4a5.1 5.1 0 1 0 10.2 0a5.1 5.1 0 1 0 -10.2 0M187.2 115.4a5.1 5.1 0 1 0 10.2 0a5.1 5.1 0 1 0 -10.2 0M2.6 130.8a5.1 5.1 0 1 0 10.2 0a5.1 5.1 0 1 0 -10.2 0M18 130.8a5.1 5.1 0 1 0 10.2 0a5.1 5.1 0 1 0 -10.2 0M33.4 130.8a5.1 5.1 0 1 0 10.2 0a5.1 5.1 0 1 0 -10.2 0M48.8 130.8a5.1 5.1 0 1 0 10.2 0a5.1 5.1 0 1 0 -10.2 0M64.2 130.8a5.1 5.1 0 1 0 10.2 0a5.1 5.1 0 1 0 -10.2 0M94.9 130.8a5.1 5.1 0 1 0 10.2 0a5.1 5.1 0 1 0 -10.2 0M110.3 130.8a5.1 5.1 0 1 0 10.2 0a5.1 5.1 0 1 0 -10.2 0M125.7 130.8a5.1 5.1 0 1 0 10.2 0a5.1 5.1 0 1 0 -10.2 0M141.1 130.8a5.1 5.1 0 1 0 10.2 0a5.1 5.1 0 1 0 -10.2 0M156.5 130.8a5.1 5.1 0 1 0 10.2 0a5.1 5.1 0 1 0 -10.2 0M2.6 146.2a5.1 5.1 0 1 0 10.2 0a5.1 5.1 0 1 0 -10.2 0M18 146.2a5.1 5.1 0 1 0 10.2 0a5.1 5.1 0 1 0 -10.2 0M33.4 146.2a5.1 5.1 0 1 0 10.2 0a5.1 5.1 0 1 0 -10.2 0M48.8 146.2a5.1 5.1 0 1 0 10.2 0a5.1 5.1 0 1 0 -10.2 0M64.2 146.2a5.1 5.1 0 1 0 10.2 0a5.1 5.1 0 1 0 -10.2 0M79.5 146.2a5.1 5.1 0 1 0 10.2 0a5.1 5.1 0 1 0 -10.2 0M94.9 146.2a5.1 5.1 0 1 0 10.2 0a5.1 5.1 0 1 0 -10.2 0M110.3 146.2a5.1 5.1 0 1 0 10.2 0a5.1 5.1 0 1 0 -10.2 0M125.7 146.2a5.1 5.1 0 1 0 10.2 0a5.1 5.1 0 1 0 -10.2 0M141.1 146.2a5.1 5.1 0 1 0 10.2 0a5.1 5.1 0 1 0 -10.2 0M156.5 146.2a5.1 5.1 0 1 0 10.2 0a5.1 5.1 0 1 0 -10.2 0M171.8 146.2a5.1 5.1 0 1 0 10.2 0a5.1 5.1 0 1 0 -10.2 0M187.2 146.2a5.1 5.1 0 1 0 10.2 0a5.1 5.1 0 1 0 -10.2 0M2.6 161.5a5.1 5.1 0 1 0 10.2 0a5.1 5.1 0 1 0 -10.2 0M18 161.5a5.1 5.1 0 1 0 10.2 0a5.1 5.1 0 1 0 -10.2 0M33.4 161.5a5.1 5.1 0 1 0 10.2 0a5.1 5.1 0 1 0 -10.2 0M48.8 161.5a5.1 5.1 0 1 0 10.2 0a5.1 5.1 0 1 0 -10.2 0M64.2 161.5a5.1 5.1 0 1 0 10.2 0a5.1 5.1 0 1 0 -10.2 0M79.5 161.5a5.1 5.1 0 1 0 10.2 0a5.1 5.1 0 1 0 -10.2 0M94.9 161.5a5.1 5.1 0 1 0 10.2 0a5.1 5.1 0 1 0 -10.2 0M110.3 161.5a5.1 5.1 0 1 0 10.2 0a5.1 5.1 0 1 0 -10.2 0M125.7 161.5a5.1 5.1 0 1 0 10.2 0a5.1 5.1 0 1 0 -10.2 0M141.1 161.5a5.1 5.1 0 1 0 10.2 0a5.1 5.1 0 1 0 -10.2 0M156.5 161.5a5.1 5.1 0 1 0 10.2 0a5.1 5.1 0 1 0 -10.2 0M171.8 161.5a5.1 5.1 0 1 0 10.2 0a5.1 5.1 0 1 0 -10.2 0M187.2 161.5a5.1 5.1 0 1 0 10.2 0a5.1 5.1 0 1 0 -10.2 0M18 176.9a5.1 5.1 0 1 0 10.2 0a5.1 5.1 0 1 0 -10.2 0M48.8 176.9a5.1 5.1 0 1 0 10.2 0a5.1 5.1 0 1 0 -10.2 0M79.5 176.9a5.1 5.1 0 1 0 10.2 0a5.1 5.1 0 1 0 -10.2 0M110.3 176.9a5.1 5.1 0 1 0 10.2 0a5.1 5.1 0 1 0 -10.2 0M141.1 176.9a5.1 5.1 0 1 0 10.2 0a5.1 5.1 0 1 0 -10.2 0M171.8 176.9a5.1 5.1 0 1 0 10.2 0a5.1 5.1 0 1 0 -10.2 0M18 192.3a5.1 5.1 0 1 0 10.2 0a5.1 5.1 0 1 0 -10.2 0M48.8 192.3a5.1 5.1 0 1 0 10.2 0a5.1 5.1 0 1 0 -10.2 0M79.5 192.3a5.1 5.1 0 1 0 10.2 0a5.1 5.1 0 1 0 -10.2 0M110.3 192.3a5.1 5.1 0 1 0 10.2 0a5.1 5.1 0 1 0 -10.2 0M141.1 192.3a5.1 5.1 0 1 0 10.2 0a5.1 5.1 0 1 0 -10.2 0M171.8 192.3a5.1 5.1 0 1 0 10.2 0a5.1 5.1 0 1 0 -10.2 0"></path><path style="fill:var(--ia)" d="M48.2 53.8a5.7 5.7 0 1 0 11.4 0a5.7 5.7 0 1 0 -11.4 0M140.5 53.8a5.7 5.7 0 1 0 11.4 0a5.7 5.7 0 1 0 -11.4 0M48.2 69.2a5.7 5.7 0 1 0 11.4 0a5.7 5.7 0 1 0 -11.4 0M2 84.6a5.7 5.7 0 1 0 11.4 0a5.7 5.7 0 1 0 -11.4 0M94.3 115.4a5.7 5.7 0 1 0 11.4 0a5.7 5.7 0 1 0 -11.4 0M186.6 130.8a5.7 5.7 0 1 0 11.4 0a5.7 5.7 0 1 0 -11.4 0M2 176.9a5.7 5.7 0 1 0 11.4 0a5.7 5.7 0 1 0 -11.4 0M94.3 176.9a5.7 5.7 0 1 0 11.4 0a5.7 5.7 0 1 0 -11.4 0M186.6 176.9a5.7 5.7 0 1 0 11.4 0a5.7 5.7 0 1 0 -11.4 0M2 192.3a5.7 5.7 0 1 0 11.4 0a5.7 5.7 0 1 0 -11.4 0M94.3 192.3a5.7 5.7 0 1 0 11.4 0a5.7 5.7 0 1 0 -11.4 0M186.6 192.3a5.7 5.7 0 1 0 11.4 0a5.7 5.7 0 1 0 -11.4 0"></path><path style="fill:var(--ia)" d="M17.4 53.8a5.7 5.7 0 1 0 11.4 0a5.7 5.7 0 1 0 -11.4 0M17.4 69.2a5.7 5.7 0 1 0 11.4 0a5.7 5.7 0 1 0 -11.4 0M109.7 69.2a5.7 5.7 0 1 0 11.4 0a5.7 5.7 0 1 0 -11.4 0M140.5 69.2a5.7 5.7 0 1 0 11.4 0a5.7 5.7 0 1 0 -11.4 0M48.2 84.6a5.7 5.7 0 1 0 11.4 0a5.7 5.7 0 1 0 -11.4 0M109.7 84.6a5.7 5.7 0 1 0 11.4 0a5.7 5.7 0 1 0 -11.4 0M155.8 84.6a5.7 5.7 0 1 0 11.4 0a5.7 5.7 0 1 0 -11.4 0M63.5 100a5.7 5.7 0 1 0 11.4 0a5.7 5.7 0 1 0 -11.4 0M94.3 100a5.7 5.7 0 1 0 11.4 0a5.7 5.7 0 1 0 -11.4 0M155.8 100a5.7 5.7 0 1 0 11.4 0a5.7 5.7 0 1 0 -11.4 0M63.5 115.4a5.7 5.7 0 1 0 11.4 0a5.7 5.7 0 1 0 -11.4 0M63.5 176.9a5.7 5.7 0 1 0 11.4 0a5.7 5.7 0 1 0 -11.4 0M155.8 176.9a5.7 5.7 0 1 0 11.4 0a5.7 5.7 0 1 0 -11.4 0M63.5 192.3a5.7 5.7 0 1 0 11.4 0a5.7 5.7 0 1 0 -11.4 0M155.8 192.3a5.7 5.7 0 1 0 11.4 0a5.7 5.7 0 1 0 -11.4 0"></path><path style="fill:var(--ia)" d="M32.8 38.5a5.7 5.7 0 1 0 11.4 0a5.7 5.7 0 1 0 -11.4 0M125.1 38.5a5.7 5.7 0 1 0 11.4 0a5.7 5.7 0 1 0 -11.4 0M125.1 53.8a5.7 5.7 0 1 0 11.4 0a5.7 5.7 0 1 0 -11.4 0M171.2 115.4a5.7 5.7 0 1 0 11.4 0a5.7 5.7 0 1 0 -11.4 0M78.9 130.8a5.7 5.7 0 1 0 11.4 0a5.7 5.7 0 1 0 -11.4 0M171.2 130.8a5.7 5.7 0 1 0 11.4 0a5.7 5.7 0 1 0 -11.4 0M32.8 176.9a5.7 5.7 0 1 0 11.4 0a5.7 5.7 0 1 0 -11.4 0M125.1 176.9a5.7 5.7 0 1 0 11.4 0a5.7 5.7 0 1 0 -11.4 0M32.8 192.3a5.7 5.7 0 1 0 11.4 0a5.7 5.7 0 1 0 -11.4 0M125.1 192.3a5.7 5.7 0 1 0 11.4 0a5.7 5.7 0 1 0 -11.4 0"></path></symbol>
+<symbol id="i-dm-4-a" viewBox="0 0 200 200"><path style="fill:var(--id)" d="M2.6 7.7a5.1 5.1 0 1 0 10.2 0a5.1 5.1 0 1 0 -10.2 0M18 7.7a5.1 5.1 0 1 0 10.2 0a5.1 5.1 0 1 0 -10.2 0M33.4 7.7a5.1 5.1 0 1 0 10.2 0a5.1 5.1 0 1 0 -10.2 0M48.8 7.7a5.1 5.1 0 1 0 10.2 0a5.1 5.1 0 1 0 -10.2 0M64.2 7.7a5.1 5.1 0 1 0 10.2 0a5.1 5.1 0 1 0 -10.2 0M79.5 7.7a5.1 5.1 0 1 0 10.2 0a5.1 5.1 0 1 0 -10.2 0M94.9 7.7a5.1 5.1 0 1 0 10.2 0a5.1 5.1 0 1 0 -10.2 0M110.3 7.7a5.1 5.1 0 1 0 10.2 0a5.1 5.1 0 1 0 -10.2 0M125.7 7.7a5.1 5.1 0 1 0 10.2 0a5.1 5.1 0 1 0 -10.2 0M141.1 7.7a5.1 5.1 0 1 0 10.2 0a5.1 5.1 0 1 0 -10.2 0M156.5 7.7a5.1 5.1 0 1 0 10.2 0a5.1 5.1 0 1 0 -10.2 0M171.8 7.7a5.1 5.1 0 1 0 10.2 0a5.1 5.1 0 1 0 -10.2 0M187.2 7.7a5.1 5.1 0 1 0 10.2 0a5.1 5.1 0 1 0 -10.2 0M2.6 23.1a5.1 5.1 0 1 0 10.2 0a5.1 5.1 0 1 0 -10.2 0M18 23.1a5.1 5.1 0 1 0 10.2 0a5.1 5.1 0 1 0 -10.2 0M33.4 23.1a5.1 5.1 0 1 0 10.2 0a5.1 5.1 0 1 0 -10.2 0M48.8 23.1a5.1 5.1 0 1 0 10.2 0a5.1 5.1 0 1 0 -10.2 0M64.2 23.1a5.1 5.1 0 1 0 10.2 0a5.1 5.1 0 1 0 -10.2 0M79.5 23.1a5.1 5.1 0 1 0 10.2 0a5.1 5.1 0 1 0 -10.2 0M94.9 23.1a5.1 5.1 0 1 0 10.2 0a5.1 5.1 0 1 0 -10.2 0M110.3 23.1a5.1 5.1 0 1 0 10.2 0a5.1 5.1 0 1 0 -10.2 0M125.7 23.1a5.1 5.1 0 1 0 10.2 0a5.1 5.1 0 1 0 -10.2 0M141.1 23.1a5.1 5.1 0 1 0 10.2 0a5.1 5.1 0 1 0 -10.2 0M156.5 23.1a5.1 5.1 0 1 0 10.2 0a5.1 5.1 0 1 0 -10.2 0M171.8 23.1a5.1 5.1 0 1 0 10.2 0a5.1 5.1 0 1 0 -10.2 0M187.2 23.1a5.1 5.1 0 1 0 10.2 0a5.1 5.1 0 1 0 -10.2 0M2.6 38.5a5.1 5.1 0 1 0 10.2 0a5.1 5.1 0 1 0 -10.2 0M18 38.5a5.1 5.1 0 1 0 10.2 0a5.1 5.1 0 1 0 -10.2 0M48.8 38.5a5.1 5.1 0 1 0 10.2 0a5.1 5.1 0 1 0 -10.2 0M64.2 38.5a5.1 5.1 0 1 0 10.2 0a5.1 5.1 0 1 0 -10.2 0M79.5 38.5a5.1 5.1 0 1 0 10.2 0a5.1 5.1 0 1 0 -10.2 0M94.9 38.5a5.1 5.1 0 1 0 10.2 0a5.1 5.1 0 1 0 -10.2 0M110.3 38.5a5.1 5.1 0 1 0 10.2 0a5.1 5.1 0 1 0 -10.2 0M141.1 38.5a5.1 5.1 0 1 0 10.2 0a5.1 5.1 0 1 0 -10.2 0M156.5 38.5a5.1 5.1 0 1 0 10.2 0a5.1 5.1 0 1 0 -10.2 0M171.8 38.5a5.1 5.1 0 1 0 10.2 0a5.1 5.1 0 1 0 -10.2 0M187.2 38.5a5.1 5.1 0 1 0 10.2 0a5.1 5.1 0 1 0 -10.2 0M2.6 53.8a5.1 5.1 0 1 0 10.2 0a5.1 5.1 0 1 0 -10.2 0M33.4 53.8a5.1 5.1 0 1 0 10.2 0a5.1 5.1 0 1 0 -10.2 0M64.2 53.8a5.1 5.1 0 1 0 10.2 0a5.1 5.1 0 1 0 -10.2 0M79.5 53.8a5.1 5.1 0 1 0 10.2 0a5.1 5.1 0 1 0 -10.2 0M94.9 53.8a5.1 5.1 0 1 0 10.2 0a5.1 5.1 0 1 0 -10.2 0M110.3 53.8a5.1 5.1 0 1 0 10.2 0a5.1 5.1 0 1 0 -10.2 0M156.5 53.8a5.1 5.1 0 1 0 10.2 0a5.1 5.1 0 1 0 -10.2 0M171.8 53.8a5.1 5.1 0 1 0 10.2 0a5.1 5.1 0 1 0 -10.2 0M187.2 53.8a5.1 5.1 0 1 0 10.2 0a5.1 5.1 0 1 0 -10.2 0M2.6 69.2a5.1 5.1 0 1 0 10.2 0a5.1 5.1 0 1 0 -10.2 0M33.4 69.2a5.1 5.1 0 1 0 10.2 0a5.1 5.1 0 1 0 -10.2 0M64.2 69.2a5.1 5.1 0 1 0 10.2 0a5.1 5.1 0 1 0 -10.2 0M79.5 69.2a5.1 5.1 0 1 0 10.2 0a5.1 5.1 0 1 0 -10.2 0M94.9 69.2a5.1 5.1 0 1 0 10.2 0a5.1 5.1 0 1 0 -10.2 0M125.7 69.2a5.1 5.1 0 1 0 10.2 0a5.1 5.1 0 1 0 -10.2 0M156.5 69.2a5.1 5.1 0 1 0 10.2 0a5.1 5.1 0 1 0 -10.2 0M171.8 69.2a5.1 5.1 0 1 0 10.2 0a5.1 5.1 0 1 0 -10.2 0M187.2 69.2a5.1 5.1 0 1 0 10.2 0a5.1 5.1 0 1 0 -10.2 0M18 84.6a5.1 5.1 0 1 0 10.2 0a5.1 5.1 0 1 0 -10.2 0M33.4 84.6a5.1 5.1 0 1 0 10.2 0a5.1 5.1 0 1 0 -10.2 0M64.2 84.6a5.1 5.1 0 1 0 10.2 0a5.1 5.1 0 1 0 -10.2 0M79.5 84.6a5.1 5.1 0 1 0 10.2 0a5.1 5.1 0 1 0 -10.2 0M94.9 84.6a5.1 5.1 0 1 0 10.2 0a5.1 5.1 0 1 0 -10.2 0M125.7 84.6a5.1 5.1 0 1 0 10.2 0a5.1 5.1 0 1 0 -10.2 0M141.1 84.6a5.1 5.1 0 1 0 10.2 0a5.1 5.1 0 1 0 -10.2 0M171.8 84.6a5.1 5.1 0 1 0 10.2 0a5.1 5.1 0 1 0 -10.2 0M187.2 84.6a5.1 5.1 0 1 0 10.2 0a5.1 5.1 0 1 0 -10.2 0M2.6 100a5.1 5.1 0 1 0 10.2 0a5.1 5.1 0 1 0 -10.2 0M18 100a5.1 5.1 0 1 0 10.2 0a5.1 5.1 0 1 0 -10.2 0M33.4 100a5.1 5.1 0 1 0 10.2 0a5.1 5.1 0 1 0 -10.2 0M48.8 100a5.1 5.1 0 1 0 10.2 0a5.1 5.1 0 1 0 -10.2 0M79.5 100a5.1 5.1 0 1 0 10.2 0a5.1 5.1 0 1 0 -10.2 0M110.3 100a5.1 5.1 0 1 0 10.2 0a5.1 5.1 0 1 0 -10.2 0M125.7 100a5.1 5.1 0 1 0 10.2 0a5.1 5.1 0 1 0 -10.2 0M141.1 100a5.1 5.1 0 1 0 10.2 0a5.1 5.1 0 1 0 -10.2 0M171.8 100a5.1 5.1 0 1 0 10.2 0a5.1 5.1 0 1 0 -10.2 0M187.2 100a5.1 5.1 0 1 0 10.2 0a5.1 5.1 0 1 0 -10.2 0M2.6 115.4a5.1 5.1 0 1 0 10.2 0a5.1 5.1 0 1 0 -10.2 0M18 115.4a5.1 5.1 0 1 0 10.2 0a5.1 5.1 0 1 0 -10.2 0M33.4 115.4a5.1 5.1 0 1 0 10.2 0a5.1 5.1 0 1 0 -10.2 0M48.8 115.4a5.1 5.1 0 1 0 10.2 0a5.1 5.1 0 1 0 -10.2 0M79.5 115.4a5.1 5.1 0 1 0 10.2 0a5.1 5.1 0 1 0 -10.2 0M110.3 115.4a5.1 5.1 0 1 0 10.2 0a5.1 5.1 0 1 0 -10.2 0M125.7 115.4a5.1 5.1 0 1 0 10.2 0a5.1 5.1 0 1 0 -10.2 0M141.1 115.4a5.1 5.1 0 1 0 10.2 0a5.1 5.1 0 1 0 -10.2 0M156.5 115.4a5.1 5.1 0 1 0 10.2 0a5.1 5.1 0 1 0 -10.2 0M187.2 115.4a5.1 5.1 0 1 0 10.2 0a5.1 5.1 0 1 0 -10.2 0M2.6 130.8a5.1 5.1 0 1 0 10.2 0a5.1 5.1 0 1 0 -10.2 0M18 130.8a5.1 5.1 0 1 0 10.2 0a5.1 5.1 0 1 0 -10.2 0M33.4 130.8a5.1 5.1 0 1 0 10.2 0a5.1 5.1 0 1 0 -10.2 0M48.8 130.8a5.1 5.1 0 1 0 10.2 0a5.1 5.1 0 1 0 -10.2 0M64.2 130.8a5.1 5.1 0 1 0 10.2 0a5.1 5.1 0 1 0 -10.2 0M94.9 130.8a5.1 5.1 0 1 0 10.2 0a5.1 5.1 0 1 0 -10.2 0M110.3 130.8a5.1 5.1 0 1 0 10.2 0a5.1 5.1 0 1 0 -10.2 0M125.7 130.8a5.1 5.1 0 1 0 10.2 0a5.1 5.1 0 1 0 -10.2 0M141.1 130.8a5.1 5.1 0 1 0 10.2 0a5.1 5.1 0 1 0 -10.2 0M156.5 130.8a5.1 5.1 0 1 0 10.2 0a5.1 5.1 0 1 0 -10.2 0M2.6 146.2a5.1 5.1 0 1 0 10.2 0a5.1 5.1 0 1 0 -10.2 0M18 146.2a5.1 5.1 0 1 0 10.2 0a5.1 5.1 0 1 0 -10.2 0M33.4 146.2a5.1 5.1 0 1 0 10.2 0a5.1 5.1 0 1 0 -10.2 0M48.8 146.2a5.1 5.1 0 1 0 10.2 0a5.1 5.1 0 1 0 -10.2 0M64.2 146.2a5.1 5.1 0 1 0 10.2 0a5.1 5.1 0 1 0 -10.2 0M79.5 146.2a5.1 5.1 0 1 0 10.2 0a5.1 5.1 0 1 0 -10.2 0M94.9 146.2a5.1 5.1 0 1 0 10.2 0a5.1 5.1 0 1 0 -10.2 0M110.3 146.2a5.1 5.1 0 1 0 10.2 0a5.1 5.1 0 1 0 -10.2 0M125.7 146.2a5.1 5.1 0 1 0 10.2 0a5.1 5.1 0 1 0 -10.2 0M141.1 146.2a5.1 5.1 0 1 0 10.2 0a5.1 5.1 0 1 0 -10.2 0M156.5 146.2a5.1 5.1 0 1 0 10.2 0a5.1 5.1 0 1 0 -10.2 0M171.8 146.2a5.1 5.1 0 1 0 10.2 0a5.1 5.1 0 1 0 -10.2 0M187.2 146.2a5.1 5.1 0 1 0 10.2 0a5.1 5.1 0 1 0 -10.2 0M2.6 161.5a5.1 5.1 0 1 0 10.2 0a5.1 5.1 0 1 0 -10.2 0M18 161.5a5.1 5.1 0 1 0 10.2 0a5.1 5.1 0 1 0 -10.2 0M33.4 161.5a5.1 5.1 0 1 0 10.2 0a5.1 5.1 0 1 0 -10.2 0M48.8 161.5a5.1 5.1 0 1 0 10.2 0a5.1 5.1 0 1 0 -10.2 0M64.2 161.5a5.1 5.1 0 1 0 10.2 0a5.1 5.1 0 1 0 -10.2 0M79.5 161.5a5.1 5.1 0 1 0 10.2 0a5.1 5.1 0 1 0 -10.2 0M94.9 161.5a5.1 5.1 0 1 0 10.2 0a5.1 5.1 0 1 0 -10.2 0M110.3 161.5a5.1 5.1 0 1 0 10.2 0a5.1 5.1 0 1 0 -10.2 0M125.7 161.5a5.1 5.1 0 1 0 10.2 0a5.1 5.1 0 1 0 -10.2 0M141.1 161.5a5.1 5.1 0 1 0 10.2 0a5.1 5.1 0 1 0 -10.2 0M156.5 161.5a5.1 5.1 0 1 0 10.2 0a5.1 5.1 0 1 0 -10.2 0M171.8 161.5a5.1 5.1 0 1 0 10.2 0a5.1 5.1 0 1 0 -10.2 0M187.2 161.5a5.1 5.1 0 1 0 10.2 0a5.1 5.1 0 1 0 -10.2 0M18 176.9a5.1 5.1 0 1 0 10.2 0a5.1 5.1 0 1 0 -10.2 0M48.8 176.9a5.1 5.1 0 1 0 10.2 0a5.1 5.1 0 1 0 -10.2 0M79.5 176.9a5.1 5.1 0 1 0 10.2 0a5.1 5.1 0 1 0 -10.2 0M110.3 176.9a5.1 5.1 0 1 0 10.2 0a5.1 5.1 0 1 0 -10.2 0M141.1 176.9a5.1 5.1 0 1 0 10.2 0a5.1 5.1 0 1 0 -10.2 0M171.8 176.9a5.1 5.1 0 1 0 10.2 0a5.1 5.1 0 1 0 -10.2 0M18 192.3a5.1 5.1 0 1 0 10.2 0a5.1 5.1 0 1 0 -10.2 0M48.8 192.3a5.1 5.1 0 1 0 10.2 0a5.1 5.1 0 1 0 -10.2 0M79.5 192.3a5.1 5.1 0 1 0 10.2 0a5.1 5.1 0 1 0 -10.2 0M110.3 192.3a5.1 5.1 0 1 0 10.2 0a5.1 5.1 0 1 0 -10.2 0M141.1 192.3a5.1 5.1 0 1 0 10.2 0a5.1 5.1 0 1 0 -10.2 0M171.8 192.3a5.1 5.1 0 1 0 10.2 0a5.1 5.1 0 1 0 -10.2 0"></path><g><animate attributeName="opacity" values="1;0.22;1" dur="2.7s" begin="-2.7s" repeatCount="indefinite"></animate><path style="fill:var(--ia)" d="M48.2 53.8a5.7 5.7 0 1 0 11.4 0a5.7 5.7 0 1 0 -11.4 0M140.5 53.8a5.7 5.7 0 1 0 11.4 0a5.7 5.7 0 1 0 -11.4 0M48.2 69.2a5.7 5.7 0 1 0 11.4 0a5.7 5.7 0 1 0 -11.4 0M2 84.6a5.7 5.7 0 1 0 11.4 0a5.7 5.7 0 1 0 -11.4 0M94.3 115.4a5.7 5.7 0 1 0 11.4 0a5.7 5.7 0 1 0 -11.4 0M186.6 130.8a5.7 5.7 0 1 0 11.4 0a5.7 5.7 0 1 0 -11.4 0M2 176.9a5.7 5.7 0 1 0 11.4 0a5.7 5.7 0 1 0 -11.4 0M94.3 176.9a5.7 5.7 0 1 0 11.4 0a5.7 5.7 0 1 0 -11.4 0M186.6 176.9a5.7 5.7 0 1 0 11.4 0a5.7 5.7 0 1 0 -11.4 0M2 192.3a5.7 5.7 0 1 0 11.4 0a5.7 5.7 0 1 0 -11.4 0M94.3 192.3a5.7 5.7 0 1 0 11.4 0a5.7 5.7 0 1 0 -11.4 0M186.6 192.3a5.7 5.7 0 1 0 11.4 0a5.7 5.7 0 1 0 -11.4 0"></path></g><g><animate attributeName="opacity" values="1;0.22;1" dur="2.7s" begin="-2.2s" repeatCount="indefinite"></animate><path style="fill:var(--ia)" d="M17.4 53.8a5.7 5.7 0 1 0 11.4 0a5.7 5.7 0 1 0 -11.4 0M17.4 69.2a5.7 5.7 0 1 0 11.4 0a5.7 5.7 0 1 0 -11.4 0M109.7 69.2a5.7 5.7 0 1 0 11.4 0a5.7 5.7 0 1 0 -11.4 0M140.5 69.2a5.7 5.7 0 1 0 11.4 0a5.7 5.7 0 1 0 -11.4 0M48.2 84.6a5.7 5.7 0 1 0 11.4 0a5.7 5.7 0 1 0 -11.4 0M109.7 84.6a5.7 5.7 0 1 0 11.4 0a5.7 5.7 0 1 0 -11.4 0M155.8 84.6a5.7 5.7 0 1 0 11.4 0a5.7 5.7 0 1 0 -11.4 0M63.5 100a5.7 5.7 0 1 0 11.4 0a5.7 5.7 0 1 0 -11.4 0M94.3 100a5.7 5.7 0 1 0 11.4 0a5.7 5.7 0 1 0 -11.4 0M155.8 100a5.7 5.7 0 1 0 11.4 0a5.7 5.7 0 1 0 -11.4 0M63.5 115.4a5.7 5.7 0 1 0 11.4 0a5.7 5.7 0 1 0 -11.4 0M63.5 176.9a5.7 5.7 0 1 0 11.4 0a5.7 5.7 0 1 0 -11.4 0M155.8 176.9a5.7 5.7 0 1 0 11.4 0a5.7 5.7 0 1 0 -11.4 0M63.5 192.3a5.7 5.7 0 1 0 11.4 0a5.7 5.7 0 1 0 -11.4 0M155.8 192.3a5.7 5.7 0 1 0 11.4 0a5.7 5.7 0 1 0 -11.4 0"></path></g><g><animate attributeName="opacity" values="1;0.22;1" dur="2.7s" begin="-1.8s" repeatCount="indefinite"></animate><path style="fill:var(--ia)" d="M32.8 38.5a5.7 5.7 0 1 0 11.4 0a5.7 5.7 0 1 0 -11.4 0M125.1 38.5a5.7 5.7 0 1 0 11.4 0a5.7 5.7 0 1 0 -11.4 0M125.1 53.8a5.7 5.7 0 1 0 11.4 0a5.7 5.7 0 1 0 -11.4 0M171.2 115.4a5.7 5.7 0 1 0 11.4 0a5.7 5.7 0 1 0 -11.4 0M78.9 130.8a5.7 5.7 0 1 0 11.4 0a5.7 5.7 0 1 0 -11.4 0M171.2 130.8a5.7 5.7 0 1 0 11.4 0a5.7 5.7 0 1 0 -11.4 0M32.8 176.9a5.7 5.7 0 1 0 11.4 0a5.7 5.7 0 1 0 -11.4 0M125.1 176.9a5.7 5.7 0 1 0 11.4 0a5.7 5.7 0 1 0 -11.4 0M32.8 192.3a5.7 5.7 0 1 0 11.4 0a5.7 5.7 0 1 0 -11.4 0M125.1 192.3a5.7 5.7 0 1 0 11.4 0a5.7 5.7 0 1 0 -11.4 0"></path></g></symbol>
+<symbol id="i-px-1" viewBox="0 0 200 200"><path style="fill:var(--id)" d="M19.2 2.5h11.7v11.7h-11.7zM35.8 2.5h11.7v11.7h-11.7zM52.5 2.5h11.7v11.7h-11.7zM69.2 2.5h11.7v11.7h-11.7zM119.2 2.5h11.7v11.7h-11.7zM135.8 2.5h11.7v11.7h-11.7zM152.5 2.5h11.7v11.7h-11.7zM169.2 2.5h11.7v11.7h-11.7zM2.5 19.2h11.7v11.7h-11.7zM35.8 19.2h11.7v11.7h-11.7zM52.5 19.2h11.7v11.7h-11.7zM69.2 19.2h11.7v11.7h-11.7zM119.2 19.2h11.7v11.7h-11.7zM135.8 19.2h11.7v11.7h-11.7zM152.5 19.2h11.7v11.7h-11.7zM185.8 19.2h11.7v11.7h-11.7zM2.5 35.8h11.7v11.7h-11.7zM19.2 35.8h11.7v11.7h-11.7zM52.5 35.8h11.7v11.7h-11.7zM69.2 35.8h11.7v11.7h-11.7zM119.2 35.8h11.7v11.7h-11.7zM135.8 35.8h11.7v11.7h-11.7zM169.2 35.8h11.7v11.7h-11.7zM185.8 35.8h11.7v11.7h-11.7zM2.5 52.5h11.7v11.7h-11.7zM19.2 52.5h11.7v11.7h-11.7zM35.8 52.5h11.7v11.7h-11.7zM69.2 52.5h11.7v11.7h-11.7zM119.2 52.5h11.7v11.7h-11.7zM152.5 52.5h11.7v11.7h-11.7zM169.2 52.5h11.7v11.7h-11.7zM185.8 52.5h11.7v11.7h-11.7zM2.5 69.2h11.7v11.7h-11.7zM19.2 69.2h11.7v11.7h-11.7zM35.8 69.2h11.7v11.7h-11.7zM52.5 69.2h11.7v11.7h-11.7zM69.2 69.2h11.7v11.7h-11.7zM85.8 69.2h11.7v11.7h-11.7zM102.5 69.2h11.7v11.7h-11.7zM119.2 69.2h11.7v11.7h-11.7zM135.8 69.2h11.7v11.7h-11.7zM152.5 69.2h11.7v11.7h-11.7zM169.2 69.2h11.7v11.7h-11.7zM185.8 69.2h11.7v11.7h-11.7zM69.2 85.8h11.7v11.7h-11.7zM119.2 85.8h11.7v11.7h-11.7zM69.2 102.5h11.7v11.7h-11.7zM119.2 102.5h11.7v11.7h-11.7zM2.5 119.2h11.7v11.7h-11.7zM19.2 119.2h11.7v11.7h-11.7zM35.8 119.2h11.7v11.7h-11.7zM52.5 119.2h11.7v11.7h-11.7zM69.2 119.2h11.7v11.7h-11.7zM85.8 119.2h11.7v11.7h-11.7zM102.5 119.2h11.7v11.7h-11.7zM119.2 119.2h11.7v11.7h-11.7zM135.8 119.2h11.7v11.7h-11.7zM152.5 119.2h11.7v11.7h-11.7zM169.2 119.2h11.7v11.7h-11.7zM185.8 119.2h11.7v11.7h-11.7zM2.5 135.8h11.7v11.7h-11.7zM19.2 135.8h11.7v11.7h-11.7zM35.8 135.8h11.7v11.7h-11.7zM69.2 135.8h11.7v11.7h-11.7zM119.2 135.8h11.7v11.7h-11.7zM152.5 135.8h11.7v11.7h-11.7zM169.2 135.8h11.7v11.7h-11.7zM185.8 135.8h11.7v11.7h-11.7zM2.5 152.5h11.7v11.7h-11.7zM19.2 152.5h11.7v11.7h-11.7zM52.5 152.5h11.7v11.7h-11.7zM69.2 152.5h11.7v11.7h-11.7zM119.2 152.5h11.7v11.7h-11.7zM135.8 152.5h11.7v11.7h-11.7zM169.2 152.5h11.7v11.7h-11.7zM185.8 152.5h11.7v11.7h-11.7zM2.5 169.2h11.7v11.7h-11.7zM35.8 169.2h11.7v11.7h-11.7zM52.5 169.2h11.7v11.7h-11.7zM69.2 169.2h11.7v11.7h-11.7zM119.2 169.2h11.7v11.7h-11.7zM135.8 169.2h11.7v11.7h-11.7zM152.5 169.2h11.7v11.7h-11.7zM185.8 169.2h11.7v11.7h-11.7zM19.2 185.8h11.7v11.7h-11.7zM35.8 185.8h11.7v11.7h-11.7zM52.5 185.8h11.7v11.7h-11.7zM69.2 185.8h11.7v11.7h-11.7zM119.2 185.8h11.7v11.7h-11.7zM135.8 185.8h11.7v11.7h-11.7zM152.5 185.8h11.7v11.7h-11.7zM169.2 185.8h11.7v11.7h-11.7z"></path><path style="fill:var(--ia)" d="M2 2h12.7v12.7h-12.7zM85.3 2h12.7v12.7h-12.7zM102 2h12.7v12.7h-12.7zM185.3 2h12.7v12.7h-12.7zM18.7 18.7h12.7v12.7h-12.7zM168.7 18.7h12.7v12.7h-12.7zM2 85.3h12.7v12.7h-12.7zM185.3 85.3h12.7v12.7h-12.7zM2 102h12.7v12.7h-12.7zM185.3 102h12.7v12.7h-12.7zM18.7 168.7h12.7v12.7h-12.7zM168.7 168.7h12.7v12.7h-12.7zM2 185.3h12.7v12.7h-12.7zM85.3 185.3h12.7v12.7h-12.7zM102 185.3h12.7v12.7h-12.7zM185.3 185.3h12.7v12.7h-12.7z"></path><path style="fill:var(--ia)" d="M85.3 18.7h12.7v12.7h-12.7zM102 18.7h12.7v12.7h-12.7zM35.3 35.3h12.7v12.7h-12.7zM152 35.3h12.7v12.7h-12.7zM18.7 85.3h12.7v12.7h-12.7zM168.7 85.3h12.7v12.7h-12.7zM18.7 102h12.7v12.7h-12.7zM168.7 102h12.7v12.7h-12.7zM35.3 152h12.7v12.7h-12.7zM152 152h12.7v12.7h-12.7zM85.3 168.7h12.7v12.7h-12.7zM102 168.7h12.7v12.7h-12.7z"></path><path style="fill:var(--ia)" d="M85.3 35.3h12.7v12.7h-12.7zM102 35.3h12.7v12.7h-12.7zM52 52h12.7v12.7h-12.7zM85.3 52h12.7v12.7h-12.7zM102 52h12.7v12.7h-12.7zM135.3 52h12.7v12.7h-12.7zM35.3 85.3h12.7v12.7h-12.7zM52 85.3h12.7v12.7h-12.7zM85.3 85.3h12.7v12.7h-12.7zM102 85.3h12.7v12.7h-12.7zM135.3 85.3h12.7v12.7h-12.7zM152 85.3h12.7v12.7h-12.7zM35.3 102h12.7v12.7h-12.7zM52 102h12.7v12.7h-12.7zM85.3 102h12.7v12.7h-12.7zM102 102h12.7v12.7h-12.7zM135.3 102h12.7v12.7h-12.7zM152 102h12.7v12.7h-12.7zM52 135.3h12.7v12.7h-12.7zM85.3 135.3h12.7v12.7h-12.7zM102 135.3h12.7v12.7h-12.7zM135.3 135.3h12.7v12.7h-12.7zM85.3 152h12.7v12.7h-12.7zM102 152h12.7v12.7h-12.7z"></path></symbol>
+<symbol id="i-px-1-a" viewBox="0 0 200 200"><path style="fill:var(--id)" d="M19.2 2.5h11.7v11.7h-11.7zM35.8 2.5h11.7v11.7h-11.7zM52.5 2.5h11.7v11.7h-11.7zM69.2 2.5h11.7v11.7h-11.7zM119.2 2.5h11.7v11.7h-11.7zM135.8 2.5h11.7v11.7h-11.7zM152.5 2.5h11.7v11.7h-11.7zM169.2 2.5h11.7v11.7h-11.7zM2.5 19.2h11.7v11.7h-11.7zM35.8 19.2h11.7v11.7h-11.7zM52.5 19.2h11.7v11.7h-11.7zM69.2 19.2h11.7v11.7h-11.7zM119.2 19.2h11.7v11.7h-11.7zM135.8 19.2h11.7v11.7h-11.7zM152.5 19.2h11.7v11.7h-11.7zM185.8 19.2h11.7v11.7h-11.7zM2.5 35.8h11.7v11.7h-11.7zM19.2 35.8h11.7v11.7h-11.7zM52.5 35.8h11.7v11.7h-11.7zM69.2 35.8h11.7v11.7h-11.7zM119.2 35.8h11.7v11.7h-11.7zM135.8 35.8h11.7v11.7h-11.7zM169.2 35.8h11.7v11.7h-11.7zM185.8 35.8h11.7v11.7h-11.7zM2.5 52.5h11.7v11.7h-11.7zM19.2 52.5h11.7v11.7h-11.7zM35.8 52.5h11.7v11.7h-11.7zM69.2 52.5h11.7v11.7h-11.7zM119.2 52.5h11.7v11.7h-11.7zM152.5 52.5h11.7v11.7h-11.7zM169.2 52.5h11.7v11.7h-11.7zM185.8 52.5h11.7v11.7h-11.7zM2.5 69.2h11.7v11.7h-11.7zM19.2 69.2h11.7v11.7h-11.7zM35.8 69.2h11.7v11.7h-11.7zM52.5 69.2h11.7v11.7h-11.7zM69.2 69.2h11.7v11.7h-11.7zM85.8 69.2h11.7v11.7h-11.7zM102.5 69.2h11.7v11.7h-11.7zM119.2 69.2h11.7v11.7h-11.7zM135.8 69.2h11.7v11.7h-11.7zM152.5 69.2h11.7v11.7h-11.7zM169.2 69.2h11.7v11.7h-11.7zM185.8 69.2h11.7v11.7h-11.7zM69.2 85.8h11.7v11.7h-11.7zM119.2 85.8h11.7v11.7h-11.7zM69.2 102.5h11.7v11.7h-11.7zM119.2 102.5h11.7v11.7h-11.7zM2.5 119.2h11.7v11.7h-11.7zM19.2 119.2h11.7v11.7h-11.7zM35.8 119.2h11.7v11.7h-11.7zM52.5 119.2h11.7v11.7h-11.7zM69.2 119.2h11.7v11.7h-11.7zM85.8 119.2h11.7v11.7h-11.7zM102.5 119.2h11.7v11.7h-11.7zM119.2 119.2h11.7v11.7h-11.7zM135.8 119.2h11.7v11.7h-11.7zM152.5 119.2h11.7v11.7h-11.7zM169.2 119.2h11.7v11.7h-11.7zM185.8 119.2h11.7v11.7h-11.7zM2.5 135.8h11.7v11.7h-11.7zM19.2 135.8h11.7v11.7h-11.7zM35.8 135.8h11.7v11.7h-11.7zM69.2 135.8h11.7v11.7h-11.7zM119.2 135.8h11.7v11.7h-11.7zM152.5 135.8h11.7v11.7h-11.7zM169.2 135.8h11.7v11.7h-11.7zM185.8 135.8h11.7v11.7h-11.7zM2.5 152.5h11.7v11.7h-11.7zM19.2 152.5h11.7v11.7h-11.7zM52.5 152.5h11.7v11.7h-11.7zM69.2 152.5h11.7v11.7h-11.7zM119.2 152.5h11.7v11.7h-11.7zM135.8 152.5h11.7v11.7h-11.7zM169.2 152.5h11.7v11.7h-11.7zM185.8 152.5h11.7v11.7h-11.7zM2.5 169.2h11.7v11.7h-11.7zM35.8 169.2h11.7v11.7h-11.7zM52.5 169.2h11.7v11.7h-11.7zM69.2 169.2h11.7v11.7h-11.7zM119.2 169.2h11.7v11.7h-11.7zM135.8 169.2h11.7v11.7h-11.7zM152.5 169.2h11.7v11.7h-11.7zM185.8 169.2h11.7v11.7h-11.7zM19.2 185.8h11.7v11.7h-11.7zM35.8 185.8h11.7v11.7h-11.7zM52.5 185.8h11.7v11.7h-11.7zM69.2 185.8h11.7v11.7h-11.7zM119.2 185.8h11.7v11.7h-11.7zM135.8 185.8h11.7v11.7h-11.7zM152.5 185.8h11.7v11.7h-11.7zM169.2 185.8h11.7v11.7h-11.7z"></path><g><animate attributeName="opacity" values="1;0.22;1" dur="2.7s" begin="-2.7s" repeatCount="indefinite"></animate><path style="fill:var(--ia)" d="M2 2h12.7v12.7h-12.7zM85.3 2h12.7v12.7h-12.7zM102 2h12.7v12.7h-12.7zM185.3 2h12.7v12.7h-12.7zM18.7 18.7h12.7v12.7h-12.7zM168.7 18.7h12.7v12.7h-12.7zM2 85.3h12.7v12.7h-12.7zM185.3 85.3h12.7v12.7h-12.7zM2 102h12.7v12.7h-12.7zM185.3 102h12.7v12.7h-12.7zM18.7 168.7h12.7v12.7h-12.7zM168.7 168.7h12.7v12.7h-12.7zM2 185.3h12.7v12.7h-12.7zM85.3 185.3h12.7v12.7h-12.7zM102 185.3h12.7v12.7h-12.7zM185.3 185.3h12.7v12.7h-12.7z"></path></g><g><animate attributeName="opacity" values="1;0.22;1" dur="2.7s" begin="-2.2s" repeatCount="indefinite"></animate><path style="fill:var(--ia)" d="M85.3 18.7h12.7v12.7h-12.7zM102 18.7h12.7v12.7h-12.7zM35.3 35.3h12.7v12.7h-12.7zM152 35.3h12.7v12.7h-12.7zM18.7 85.3h12.7v12.7h-12.7zM168.7 85.3h12.7v12.7h-12.7zM18.7 102h12.7v12.7h-12.7zM168.7 102h12.7v12.7h-12.7zM35.3 152h12.7v12.7h-12.7zM152 152h12.7v12.7h-12.7zM85.3 168.7h12.7v12.7h-12.7zM102 168.7h12.7v12.7h-12.7z"></path></g><g><animate attributeName="opacity" values="1;0.22;1" dur="2.7s" begin="-1.8s" repeatCount="indefinite"></animate><path style="fill:var(--ia)" d="M85.3 35.3h12.7v12.7h-12.7zM102 35.3h12.7v12.7h-12.7zM52 52h12.7v12.7h-12.7zM85.3 52h12.7v12.7h-12.7zM102 52h12.7v12.7h-12.7zM135.3 52h12.7v12.7h-12.7zM35.3 85.3h12.7v12.7h-12.7zM52 85.3h12.7v12.7h-12.7zM85.3 85.3h12.7v12.7h-12.7zM102 85.3h12.7v12.7h-12.7zM135.3 85.3h12.7v12.7h-12.7zM152 85.3h12.7v12.7h-12.7zM35.3 102h12.7v12.7h-12.7zM52 102h12.7v12.7h-12.7zM85.3 102h12.7v12.7h-12.7zM102 102h12.7v12.7h-12.7zM135.3 102h12.7v12.7h-12.7zM152 102h12.7v12.7h-12.7zM52 135.3h12.7v12.7h-12.7zM85.3 135.3h12.7v12.7h-12.7zM102 135.3h12.7v12.7h-12.7zM135.3 135.3h12.7v12.7h-12.7zM85.3 152h12.7v12.7h-12.7zM102 152h12.7v12.7h-12.7z"></path></g></symbol>
+<symbol id="i-px-2" viewBox="0 0 200 200"><path style="fill:var(--id)" d="M2.5 2.5h11.7v11.7h-11.7zM19.2 2.5h11.7v11.7h-11.7zM35.8 2.5h11.7v11.7h-11.7zM52.5 2.5h11.7v11.7h-11.7zM69.2 2.5h11.7v11.7h-11.7zM85.8 2.5h11.7v11.7h-11.7zM102.5 2.5h11.7v11.7h-11.7zM119.2 2.5h11.7v11.7h-11.7zM135.8 2.5h11.7v11.7h-11.7zM152.5 2.5h11.7v11.7h-11.7zM169.2 2.5h11.7v11.7h-11.7zM185.8 2.5h11.7v11.7h-11.7zM2.5 19.2h11.7v11.7h-11.7zM19.2 19.2h11.7v11.7h-11.7zM152.5 19.2h11.7v11.7h-11.7zM169.2 19.2h11.7v11.7h-11.7zM185.8 19.2h11.7v11.7h-11.7zM2.5 35.8h11.7v11.7h-11.7zM19.2 35.8h11.7v11.7h-11.7zM52.5 35.8h11.7v11.7h-11.7zM69.2 35.8h11.7v11.7h-11.7zM85.8 35.8h11.7v11.7h-11.7zM102.5 35.8h11.7v11.7h-11.7zM119.2 35.8h11.7v11.7h-11.7zM169.2 35.8h11.7v11.7h-11.7zM185.8 35.8h11.7v11.7h-11.7zM2.5 52.5h11.7v11.7h-11.7zM52.5 52.5h11.7v11.7h-11.7zM135.8 52.5h11.7v11.7h-11.7zM185.8 52.5h11.7v11.7h-11.7zM2.5 69.2h11.7v11.7h-11.7zM35.8 69.2h11.7v11.7h-11.7zM102.5 69.2h11.7v11.7h-11.7zM135.8 69.2h11.7v11.7h-11.7zM152.5 69.2h11.7v11.7h-11.7zM185.8 69.2h11.7v11.7h-11.7zM2.5 85.8h11.7v11.7h-11.7zM35.8 85.8h11.7v11.7h-11.7zM152.5 85.8h11.7v11.7h-11.7zM35.8 102.5h11.7v11.7h-11.7zM69.2 102.5h11.7v11.7h-11.7zM102.5 102.5h11.7v11.7h-11.7zM119.2 102.5h11.7v11.7h-11.7zM152.5 102.5h11.7v11.7h-11.7zM169.2 102.5h11.7v11.7h-11.7zM19.2 119.2h11.7v11.7h-11.7zM35.8 119.2h11.7v11.7h-11.7zM85.8 119.2h11.7v11.7h-11.7zM102.5 119.2h11.7v11.7h-11.7zM152.5 119.2h11.7v11.7h-11.7zM169.2 119.2h11.7v11.7h-11.7zM35.8 135.8h11.7v11.7h-11.7zM52.5 135.8h11.7v11.7h-11.7zM135.8 135.8h11.7v11.7h-11.7zM152.5 135.8h11.7v11.7h-11.7zM2.5 152.5h11.7v11.7h-11.7zM69.2 152.5h11.7v11.7h-11.7zM85.8 152.5h11.7v11.7h-11.7zM102.5 152.5h11.7v11.7h-11.7zM119.2 152.5h11.7v11.7h-11.7zM169.2 152.5h11.7v11.7h-11.7zM185.8 152.5h11.7v11.7h-11.7zM2.5 169.2h11.7v11.7h-11.7zM19.2 169.2h11.7v11.7h-11.7zM35.8 169.2h11.7v11.7h-11.7zM152.5 169.2h11.7v11.7h-11.7zM169.2 169.2h11.7v11.7h-11.7zM185.8 169.2h11.7v11.7h-11.7zM2.5 185.8h11.7v11.7h-11.7zM19.2 185.8h11.7v11.7h-11.7zM35.8 185.8h11.7v11.7h-11.7zM52.5 185.8h11.7v11.7h-11.7zM69.2 185.8h11.7v11.7h-11.7zM85.8 185.8h11.7v11.7h-11.7zM102.5 185.8h11.7v11.7h-11.7zM119.2 185.8h11.7v11.7h-11.7zM135.8 185.8h11.7v11.7h-11.7zM152.5 185.8h11.7v11.7h-11.7zM169.2 185.8h11.7v11.7h-11.7zM185.8 185.8h11.7v11.7h-11.7z"></path><path style="fill:var(--ia)" d="M85.3 68.7h12.7v12.7h-12.7zM68.7 85.3h12.7v12.7h-12.7zM85.3 85.3h12.7v12.7h-12.7zM102 85.3h12.7v12.7h-12.7zM85.3 102h12.7v12.7h-12.7z"></path><path style="fill:var(--ia)" d="M68.7 52h12.7v12.7h-12.7zM85.3 52h12.7v12.7h-12.7zM102 52h12.7v12.7h-12.7zM118.7 52h12.7v12.7h-12.7zM52 68.7h12.7v12.7h-12.7zM68.7 68.7h12.7v12.7h-12.7zM118.7 68.7h12.7v12.7h-12.7zM52 85.3h12.7v12.7h-12.7zM118.7 85.3h12.7v12.7h-12.7zM135.3 85.3h12.7v12.7h-12.7zM52 102h12.7v12.7h-12.7zM135.3 102h12.7v12.7h-12.7zM52 118.7h12.7v12.7h-12.7zM68.7 118.7h12.7v12.7h-12.7zM118.7 118.7h12.7v12.7h-12.7zM135.3 118.7h12.7v12.7h-12.7zM68.7 135.3h12.7v12.7h-12.7zM85.3 135.3h12.7v12.7h-12.7zM102 135.3h12.7v12.7h-12.7zM118.7 135.3h12.7v12.7h-12.7z"></path><path style="fill:var(--ia)" d="M35.3 18.7h12.7v12.7h-12.7zM52 18.7h12.7v12.7h-12.7zM68.7 18.7h12.7v12.7h-12.7zM85.3 18.7h12.7v12.7h-12.7zM102 18.7h12.7v12.7h-12.7zM118.7 18.7h12.7v12.7h-12.7zM135.3 18.7h12.7v12.7h-12.7zM35.3 35.3h12.7v12.7h-12.7zM135.3 35.3h12.7v12.7h-12.7zM152 35.3h12.7v12.7h-12.7zM18.7 52h12.7v12.7h-12.7zM35.3 52h12.7v12.7h-12.7zM152 52h12.7v12.7h-12.7zM168.7 52h12.7v12.7h-12.7zM18.7 68.7h12.7v12.7h-12.7zM168.7 68.7h12.7v12.7h-12.7zM18.7 85.3h12.7v12.7h-12.7zM168.7 85.3h12.7v12.7h-12.7zM185.3 85.3h12.7v12.7h-12.7zM2 102h12.7v12.7h-12.7zM18.7 102h12.7v12.7h-12.7zM185.3 102h12.7v12.7h-12.7zM2 118.7h12.7v12.7h-12.7zM185.3 118.7h12.7v12.7h-12.7zM2 135.3h12.7v12.7h-12.7zM18.7 135.3h12.7v12.7h-12.7zM168.7 135.3h12.7v12.7h-12.7zM185.3 135.3h12.7v12.7h-12.7zM18.7 152h12.7v12.7h-12.7zM35.3 152h12.7v12.7h-12.7zM52 152h12.7v12.7h-12.7zM135.3 152h12.7v12.7h-12.7zM152 152h12.7v12.7h-12.7zM52 168.7h12.7v12.7h-12.7zM68.7 168.7h12.7v12.7h-12.7zM85.3 168.7h12.7v12.7h-12.7zM102 168.7h12.7v12.7h-12.7zM118.7 168.7h12.7v12.7h-12.7zM135.3 168.7h12.7v12.7h-12.7z"></path></symbol>
+<symbol id="i-px-2-a" viewBox="0 0 200 200"><path style="fill:var(--id)" d="M2.5 2.5h11.7v11.7h-11.7zM19.2 2.5h11.7v11.7h-11.7zM35.8 2.5h11.7v11.7h-11.7zM52.5 2.5h11.7v11.7h-11.7zM69.2 2.5h11.7v11.7h-11.7zM85.8 2.5h11.7v11.7h-11.7zM102.5 2.5h11.7v11.7h-11.7zM119.2 2.5h11.7v11.7h-11.7zM135.8 2.5h11.7v11.7h-11.7zM152.5 2.5h11.7v11.7h-11.7zM169.2 2.5h11.7v11.7h-11.7zM185.8 2.5h11.7v11.7h-11.7zM2.5 19.2h11.7v11.7h-11.7zM19.2 19.2h11.7v11.7h-11.7zM152.5 19.2h11.7v11.7h-11.7zM169.2 19.2h11.7v11.7h-11.7zM185.8 19.2h11.7v11.7h-11.7zM2.5 35.8h11.7v11.7h-11.7zM19.2 35.8h11.7v11.7h-11.7zM52.5 35.8h11.7v11.7h-11.7zM69.2 35.8h11.7v11.7h-11.7zM85.8 35.8h11.7v11.7h-11.7zM102.5 35.8h11.7v11.7h-11.7zM119.2 35.8h11.7v11.7h-11.7zM169.2 35.8h11.7v11.7h-11.7zM185.8 35.8h11.7v11.7h-11.7zM2.5 52.5h11.7v11.7h-11.7zM52.5 52.5h11.7v11.7h-11.7zM135.8 52.5h11.7v11.7h-11.7zM185.8 52.5h11.7v11.7h-11.7zM2.5 69.2h11.7v11.7h-11.7zM35.8 69.2h11.7v11.7h-11.7zM102.5 69.2h11.7v11.7h-11.7zM135.8 69.2h11.7v11.7h-11.7zM152.5 69.2h11.7v11.7h-11.7zM185.8 69.2h11.7v11.7h-11.7zM2.5 85.8h11.7v11.7h-11.7zM35.8 85.8h11.7v11.7h-11.7zM152.5 85.8h11.7v11.7h-11.7zM35.8 102.5h11.7v11.7h-11.7zM69.2 102.5h11.7v11.7h-11.7zM102.5 102.5h11.7v11.7h-11.7zM119.2 102.5h11.7v11.7h-11.7zM152.5 102.5h11.7v11.7h-11.7zM169.2 102.5h11.7v11.7h-11.7zM19.2 119.2h11.7v11.7h-11.7zM35.8 119.2h11.7v11.7h-11.7zM85.8 119.2h11.7v11.7h-11.7zM102.5 119.2h11.7v11.7h-11.7zM152.5 119.2h11.7v11.7h-11.7zM169.2 119.2h11.7v11.7h-11.7zM35.8 135.8h11.7v11.7h-11.7zM52.5 135.8h11.7v11.7h-11.7zM135.8 135.8h11.7v11.7h-11.7zM152.5 135.8h11.7v11.7h-11.7zM2.5 152.5h11.7v11.7h-11.7zM69.2 152.5h11.7v11.7h-11.7zM85.8 152.5h11.7v11.7h-11.7zM102.5 152.5h11.7v11.7h-11.7zM119.2 152.5h11.7v11.7h-11.7zM169.2 152.5h11.7v11.7h-11.7zM185.8 152.5h11.7v11.7h-11.7zM2.5 169.2h11.7v11.7h-11.7zM19.2 169.2h11.7v11.7h-11.7zM35.8 169.2h11.7v11.7h-11.7zM152.5 169.2h11.7v11.7h-11.7zM169.2 169.2h11.7v11.7h-11.7zM185.8 169.2h11.7v11.7h-11.7zM2.5 185.8h11.7v11.7h-11.7zM19.2 185.8h11.7v11.7h-11.7zM35.8 185.8h11.7v11.7h-11.7zM52.5 185.8h11.7v11.7h-11.7zM69.2 185.8h11.7v11.7h-11.7zM85.8 185.8h11.7v11.7h-11.7zM102.5 185.8h11.7v11.7h-11.7zM119.2 185.8h11.7v11.7h-11.7zM135.8 185.8h11.7v11.7h-11.7zM152.5 185.8h11.7v11.7h-11.7zM169.2 185.8h11.7v11.7h-11.7zM185.8 185.8h11.7v11.7h-11.7z"></path><g><animate attributeName="opacity" values="1;0.22;1" dur="2.7s" begin="-2.7s" repeatCount="indefinite"></animate><path style="fill:var(--ia)" d="M85.3 68.7h12.7v12.7h-12.7zM68.7 85.3h12.7v12.7h-12.7zM85.3 85.3h12.7v12.7h-12.7zM102 85.3h12.7v12.7h-12.7zM85.3 102h12.7v12.7h-12.7z"></path></g><g><animate attributeName="opacity" values="1;0.22;1" dur="2.7s" begin="-2.2s" repeatCount="indefinite"></animate><path style="fill:var(--ia)" d="M68.7 52h12.7v12.7h-12.7zM85.3 52h12.7v12.7h-12.7zM102 52h12.7v12.7h-12.7zM118.7 52h12.7v12.7h-12.7zM52 68.7h12.7v12.7h-12.7zM68.7 68.7h12.7v12.7h-12.7zM118.7 68.7h12.7v12.7h-12.7zM52 85.3h12.7v12.7h-12.7zM118.7 85.3h12.7v12.7h-12.7zM135.3 85.3h12.7v12.7h-12.7zM52 102h12.7v12.7h-12.7zM135.3 102h12.7v12.7h-12.7zM52 118.7h12.7v12.7h-12.7zM68.7 118.7h12.7v12.7h-12.7zM118.7 118.7h12.7v12.7h-12.7zM135.3 118.7h12.7v12.7h-12.7zM68.7 135.3h12.7v12.7h-12.7zM85.3 135.3h12.7v12.7h-12.7zM102 135.3h12.7v12.7h-12.7zM118.7 135.3h12.7v12.7h-12.7z"></path></g><g><animate attributeName="opacity" values="1;0.22;1" dur="2.7s" begin="-1.8s" repeatCount="indefinite"></animate><path style="fill:var(--ia)" d="M35.3 18.7h12.7v12.7h-12.7zM52 18.7h12.7v12.7h-12.7zM68.7 18.7h12.7v12.7h-12.7zM85.3 18.7h12.7v12.7h-12.7zM102 18.7h12.7v12.7h-12.7zM118.7 18.7h12.7v12.7h-12.7zM135.3 18.7h12.7v12.7h-12.7zM35.3 35.3h12.7v12.7h-12.7zM135.3 35.3h12.7v12.7h-12.7zM152 35.3h12.7v12.7h-12.7zM18.7 52h12.7v12.7h-12.7zM35.3 52h12.7v12.7h-12.7zM152 52h12.7v12.7h-12.7zM168.7 52h12.7v12.7h-12.7zM18.7 68.7h12.7v12.7h-12.7zM168.7 68.7h12.7v12.7h-12.7zM18.7 85.3h12.7v12.7h-12.7zM168.7 85.3h12.7v12.7h-12.7zM185.3 85.3h12.7v12.7h-12.7zM2 102h12.7v12.7h-12.7zM18.7 102h12.7v12.7h-12.7zM185.3 102h12.7v12.7h-12.7zM2 118.7h12.7v12.7h-12.7zM185.3 118.7h12.7v12.7h-12.7zM2 135.3h12.7v12.7h-12.7zM18.7 135.3h12.7v12.7h-12.7zM168.7 135.3h12.7v12.7h-12.7zM185.3 135.3h12.7v12.7h-12.7zM18.7 152h12.7v12.7h-12.7zM35.3 152h12.7v12.7h-12.7zM52 152h12.7v12.7h-12.7zM135.3 152h12.7v12.7h-12.7zM152 152h12.7v12.7h-12.7zM52 168.7h12.7v12.7h-12.7zM68.7 168.7h12.7v12.7h-12.7zM85.3 168.7h12.7v12.7h-12.7zM102 168.7h12.7v12.7h-12.7zM118.7 168.7h12.7v12.7h-12.7zM135.3 168.7h12.7v12.7h-12.7z"></path></g></symbol>
+<symbol id="i-px-3" viewBox="0 0 200 200"><path style="fill:var(--id)" d="M2.5 2.5h11.7v11.7h-11.7zM19.2 2.5h11.7v11.7h-11.7zM35.8 2.5h11.7v11.7h-11.7zM52.5 2.5h11.7v11.7h-11.7zM69.2 2.5h11.7v11.7h-11.7zM85.8 2.5h11.7v11.7h-11.7zM102.5 2.5h11.7v11.7h-11.7zM119.2 2.5h11.7v11.7h-11.7zM135.8 2.5h11.7v11.7h-11.7zM152.5 2.5h11.7v11.7h-11.7zM169.2 2.5h11.7v11.7h-11.7zM185.8 2.5h11.7v11.7h-11.7zM2.5 19.2h11.7v11.7h-11.7zM19.2 19.2h11.7v11.7h-11.7zM35.8 19.2h11.7v11.7h-11.7zM52.5 19.2h11.7v11.7h-11.7zM69.2 19.2h11.7v11.7h-11.7zM85.8 19.2h11.7v11.7h-11.7zM102.5 19.2h11.7v11.7h-11.7zM119.2 19.2h11.7v11.7h-11.7zM135.8 19.2h11.7v11.7h-11.7zM152.5 19.2h11.7v11.7h-11.7zM169.2 19.2h11.7v11.7h-11.7zM185.8 19.2h11.7v11.7h-11.7zM2.5 35.8h11.7v11.7h-11.7zM19.2 35.8h11.7v11.7h-11.7zM35.8 35.8h11.7v11.7h-11.7zM52.5 35.8h11.7v11.7h-11.7zM69.2 35.8h11.7v11.7h-11.7zM135.8 35.8h11.7v11.7h-11.7zM152.5 35.8h11.7v11.7h-11.7zM169.2 35.8h11.7v11.7h-11.7zM185.8 35.8h11.7v11.7h-11.7zM2.5 52.5h11.7v11.7h-11.7zM19.2 52.5h11.7v11.7h-11.7zM35.8 52.5h11.7v11.7h-11.7zM52.5 52.5h11.7v11.7h-11.7zM102.5 52.5h11.7v11.7h-11.7zM169.2 52.5h11.7v11.7h-11.7zM185.8 52.5h11.7v11.7h-11.7zM2.5 69.2h11.7v11.7h-11.7zM19.2 69.2h11.7v11.7h-11.7zM35.8 69.2h11.7v11.7h-11.7zM85.8 69.2h11.7v11.7h-11.7zM102.5 69.2h11.7v11.7h-11.7zM119.2 69.2h11.7v11.7h-11.7zM135.8 69.2h11.7v11.7h-11.7zM169.2 69.2h11.7v11.7h-11.7zM185.8 69.2h11.7v11.7h-11.7zM2.5 85.8h11.7v11.7h-11.7zM19.2 85.8h11.7v11.7h-11.7zM35.8 85.8h11.7v11.7h-11.7zM69.2 85.8h11.7v11.7h-11.7zM85.8 85.8h11.7v11.7h-11.7zM102.5 85.8h11.7v11.7h-11.7zM119.2 85.8h11.7v11.7h-11.7zM135.8 85.8h11.7v11.7h-11.7zM185.8 85.8h11.7v11.7h-11.7zM2.5 102.5h11.7v11.7h-11.7zM19.2 102.5h11.7v11.7h-11.7zM35.8 102.5h11.7v11.7h-11.7zM85.8 102.5h11.7v11.7h-11.7zM119.2 102.5h11.7v11.7h-11.7zM135.8 102.5h11.7v11.7h-11.7zM152.5 102.5h11.7v11.7h-11.7zM185.8 102.5h11.7v11.7h-11.7zM19.2 119.2h11.7v11.7h-11.7zM35.8 119.2h11.7v11.7h-11.7zM52.5 119.2h11.7v11.7h-11.7zM119.2 119.2h11.7v11.7h-11.7zM135.8 119.2h11.7v11.7h-11.7zM185.8 119.2h11.7v11.7h-11.7zM35.8 135.8h11.7v11.7h-11.7zM52.5 135.8h11.7v11.7h-11.7zM69.2 135.8h11.7v11.7h-11.7zM85.8 135.8h11.7v11.7h-11.7zM102.5 135.8h11.7v11.7h-11.7zM119.2 135.8h11.7v11.7h-11.7zM135.8 135.8h11.7v11.7h-11.7zM169.2 135.8h11.7v11.7h-11.7zM185.8 135.8h11.7v11.7h-11.7zM2.5 152.5h11.7v11.7h-11.7zM52.5 152.5h11.7v11.7h-11.7zM69.2 152.5h11.7v11.7h-11.7zM85.8 152.5h11.7v11.7h-11.7zM102.5 152.5h11.7v11.7h-11.7zM119.2 152.5h11.7v11.7h-11.7zM169.2 152.5h11.7v11.7h-11.7zM185.8 152.5h11.7v11.7h-11.7zM2.5 169.2h11.7v11.7h-11.7zM19.2 169.2h11.7v11.7h-11.7zM85.8 169.2h11.7v11.7h-11.7zM152.5 169.2h11.7v11.7h-11.7zM169.2 169.2h11.7v11.7h-11.7zM185.8 169.2h11.7v11.7h-11.7zM2.5 185.8h11.7v11.7h-11.7zM19.2 185.8h11.7v11.7h-11.7zM35.8 185.8h11.7v11.7h-11.7zM52.5 185.8h11.7v11.7h-11.7zM119.2 185.8h11.7v11.7h-11.7zM135.8 185.8h11.7v11.7h-11.7zM152.5 185.8h11.7v11.7h-11.7zM169.2 185.8h11.7v11.7h-11.7zM185.8 185.8h11.7v11.7h-11.7z"></path><path style="fill:var(--ia)" d="M52 102h12.7v12.7h-12.7zM68.7 102h12.7v12.7h-12.7zM102 102h12.7v12.7h-12.7zM68.7 118.7h12.7v12.7h-12.7zM85.3 118.7h12.7v12.7h-12.7zM102 118.7h12.7v12.7h-12.7z"></path><path style="fill:var(--ia)" d="M85.3 35.3h12.7v12.7h-12.7zM102 35.3h12.7v12.7h-12.7zM118.7 35.3h12.7v12.7h-12.7zM68.7 52h12.7v12.7h-12.7zM85.3 52h12.7v12.7h-12.7zM118.7 52h12.7v12.7h-12.7zM135.3 52h12.7v12.7h-12.7zM152 52h12.7v12.7h-12.7zM52 68.7h12.7v12.7h-12.7zM68.7 68.7h12.7v12.7h-12.7zM152 68.7h12.7v12.7h-12.7zM52 85.3h12.7v12.7h-12.7zM152 85.3h12.7v12.7h-12.7z"></path><path style="fill:var(--ia)" d="M168.7 85.3h12.7v12.7h-12.7zM168.7 102h12.7v12.7h-12.7zM2 118.7h12.7v12.7h-12.7zM152 118.7h12.7v12.7h-12.7zM168.7 118.7h12.7v12.7h-12.7zM2 135.3h12.7v12.7h-12.7zM18.7 135.3h12.7v12.7h-12.7zM152 135.3h12.7v12.7h-12.7zM18.7 152h12.7v12.7h-12.7zM35.3 152h12.7v12.7h-12.7zM135.3 152h12.7v12.7h-12.7zM152 152h12.7v12.7h-12.7zM35.3 168.7h12.7v12.7h-12.7zM52 168.7h12.7v12.7h-12.7zM68.7 168.7h12.7v12.7h-12.7zM102 168.7h12.7v12.7h-12.7zM118.7 168.7h12.7v12.7h-12.7zM135.3 168.7h12.7v12.7h-12.7zM68.7 185.3h12.7v12.7h-12.7zM85.3 185.3h12.7v12.7h-12.7zM102 185.3h12.7v12.7h-12.7z"></path></symbol>
+<symbol id="i-px-3-a" viewBox="0 0 200 200"><path style="fill:var(--id)" d="M2.5 2.5h11.7v11.7h-11.7zM19.2 2.5h11.7v11.7h-11.7zM35.8 2.5h11.7v11.7h-11.7zM52.5 2.5h11.7v11.7h-11.7zM69.2 2.5h11.7v11.7h-11.7zM85.8 2.5h11.7v11.7h-11.7zM102.5 2.5h11.7v11.7h-11.7zM119.2 2.5h11.7v11.7h-11.7zM135.8 2.5h11.7v11.7h-11.7zM152.5 2.5h11.7v11.7h-11.7zM169.2 2.5h11.7v11.7h-11.7zM185.8 2.5h11.7v11.7h-11.7zM2.5 19.2h11.7v11.7h-11.7zM19.2 19.2h11.7v11.7h-11.7zM35.8 19.2h11.7v11.7h-11.7zM52.5 19.2h11.7v11.7h-11.7zM69.2 19.2h11.7v11.7h-11.7zM85.8 19.2h11.7v11.7h-11.7zM102.5 19.2h11.7v11.7h-11.7zM119.2 19.2h11.7v11.7h-11.7zM135.8 19.2h11.7v11.7h-11.7zM152.5 19.2h11.7v11.7h-11.7zM169.2 19.2h11.7v11.7h-11.7zM185.8 19.2h11.7v11.7h-11.7zM2.5 35.8h11.7v11.7h-11.7zM19.2 35.8h11.7v11.7h-11.7zM35.8 35.8h11.7v11.7h-11.7zM52.5 35.8h11.7v11.7h-11.7zM69.2 35.8h11.7v11.7h-11.7zM135.8 35.8h11.7v11.7h-11.7zM152.5 35.8h11.7v11.7h-11.7zM169.2 35.8h11.7v11.7h-11.7zM185.8 35.8h11.7v11.7h-11.7zM2.5 52.5h11.7v11.7h-11.7zM19.2 52.5h11.7v11.7h-11.7zM35.8 52.5h11.7v11.7h-11.7zM52.5 52.5h11.7v11.7h-11.7zM102.5 52.5h11.7v11.7h-11.7zM169.2 52.5h11.7v11.7h-11.7zM185.8 52.5h11.7v11.7h-11.7zM2.5 69.2h11.7v11.7h-11.7zM19.2 69.2h11.7v11.7h-11.7zM35.8 69.2h11.7v11.7h-11.7zM85.8 69.2h11.7v11.7h-11.7zM102.5 69.2h11.7v11.7h-11.7zM119.2 69.2h11.7v11.7h-11.7zM135.8 69.2h11.7v11.7h-11.7zM169.2 69.2h11.7v11.7h-11.7zM185.8 69.2h11.7v11.7h-11.7zM2.5 85.8h11.7v11.7h-11.7zM19.2 85.8h11.7v11.7h-11.7zM35.8 85.8h11.7v11.7h-11.7zM69.2 85.8h11.7v11.7h-11.7zM85.8 85.8h11.7v11.7h-11.7zM102.5 85.8h11.7v11.7h-11.7zM119.2 85.8h11.7v11.7h-11.7zM135.8 85.8h11.7v11.7h-11.7zM185.8 85.8h11.7v11.7h-11.7zM2.5 102.5h11.7v11.7h-11.7zM19.2 102.5h11.7v11.7h-11.7zM35.8 102.5h11.7v11.7h-11.7zM85.8 102.5h11.7v11.7h-11.7zM119.2 102.5h11.7v11.7h-11.7zM135.8 102.5h11.7v11.7h-11.7zM152.5 102.5h11.7v11.7h-11.7zM185.8 102.5h11.7v11.7h-11.7zM19.2 119.2h11.7v11.7h-11.7zM35.8 119.2h11.7v11.7h-11.7zM52.5 119.2h11.7v11.7h-11.7zM119.2 119.2h11.7v11.7h-11.7zM135.8 119.2h11.7v11.7h-11.7zM185.8 119.2h11.7v11.7h-11.7zM35.8 135.8h11.7v11.7h-11.7zM52.5 135.8h11.7v11.7h-11.7zM69.2 135.8h11.7v11.7h-11.7zM85.8 135.8h11.7v11.7h-11.7zM102.5 135.8h11.7v11.7h-11.7zM119.2 135.8h11.7v11.7h-11.7zM135.8 135.8h11.7v11.7h-11.7zM169.2 135.8h11.7v11.7h-11.7zM185.8 135.8h11.7v11.7h-11.7zM2.5 152.5h11.7v11.7h-11.7zM52.5 152.5h11.7v11.7h-11.7zM69.2 152.5h11.7v11.7h-11.7zM85.8 152.5h11.7v11.7h-11.7zM102.5 152.5h11.7v11.7h-11.7zM119.2 152.5h11.7v11.7h-11.7zM169.2 152.5h11.7v11.7h-11.7zM185.8 152.5h11.7v11.7h-11.7zM2.5 169.2h11.7v11.7h-11.7zM19.2 169.2h11.7v11.7h-11.7zM85.8 169.2h11.7v11.7h-11.7zM152.5 169.2h11.7v11.7h-11.7zM169.2 169.2h11.7v11.7h-11.7zM185.8 169.2h11.7v11.7h-11.7zM2.5 185.8h11.7v11.7h-11.7zM19.2 185.8h11.7v11.7h-11.7zM35.8 185.8h11.7v11.7h-11.7zM52.5 185.8h11.7v11.7h-11.7zM119.2 185.8h11.7v11.7h-11.7zM135.8 185.8h11.7v11.7h-11.7zM152.5 185.8h11.7v11.7h-11.7zM169.2 185.8h11.7v11.7h-11.7zM185.8 185.8h11.7v11.7h-11.7z"></path><g><animate attributeName="opacity" values="1;0.22;1" dur="2.7s" begin="-2.7s" repeatCount="indefinite"></animate><path style="fill:var(--ia)" d="M52 102h12.7v12.7h-12.7zM68.7 102h12.7v12.7h-12.7zM102 102h12.7v12.7h-12.7zM68.7 118.7h12.7v12.7h-12.7zM85.3 118.7h12.7v12.7h-12.7zM102 118.7h12.7v12.7h-12.7z"></path></g><g><animate attributeName="opacity" values="1;0.22;1" dur="2.7s" begin="-2.2s" repeatCount="indefinite"></animate><path style="fill:var(--ia)" d="M85.3 35.3h12.7v12.7h-12.7zM102 35.3h12.7v12.7h-12.7zM118.7 35.3h12.7v12.7h-12.7zM68.7 52h12.7v12.7h-12.7zM85.3 52h12.7v12.7h-12.7zM118.7 52h12.7v12.7h-12.7zM135.3 52h12.7v12.7h-12.7zM152 52h12.7v12.7h-12.7zM52 68.7h12.7v12.7h-12.7zM68.7 68.7h12.7v12.7h-12.7zM152 68.7h12.7v12.7h-12.7zM52 85.3h12.7v12.7h-12.7zM152 85.3h12.7v12.7h-12.7z"></path></g><g><animate attributeName="opacity" values="1;0.22;1" dur="2.7s" begin="-1.8s" repeatCount="indefinite"></animate><path style="fill:var(--ia)" d="M168.7 85.3h12.7v12.7h-12.7zM168.7 102h12.7v12.7h-12.7zM2 118.7h12.7v12.7h-12.7zM152 118.7h12.7v12.7h-12.7zM168.7 118.7h12.7v12.7h-12.7zM2 135.3h12.7v12.7h-12.7zM18.7 135.3h12.7v12.7h-12.7zM152 135.3h12.7v12.7h-12.7zM18.7 152h12.7v12.7h-12.7zM35.3 152h12.7v12.7h-12.7zM135.3 152h12.7v12.7h-12.7zM152 152h12.7v12.7h-12.7zM35.3 168.7h12.7v12.7h-12.7zM52 168.7h12.7v12.7h-12.7zM68.7 168.7h12.7v12.7h-12.7zM102 168.7h12.7v12.7h-12.7zM118.7 168.7h12.7v12.7h-12.7zM135.3 168.7h12.7v12.7h-12.7zM68.7 185.3h12.7v12.7h-12.7zM85.3 185.3h12.7v12.7h-12.7zM102 185.3h12.7v12.7h-12.7z"></path></g></symbol>
+<symbol id="i-px-4" viewBox="0 0 200 200"><path style="fill:var(--id)" d="M2.5 2.5h11.7v11.7h-11.7zM19.2 2.5h11.7v11.7h-11.7zM35.8 2.5h11.7v11.7h-11.7zM52.5 2.5h11.7v11.7h-11.7zM69.2 2.5h11.7v11.7h-11.7zM85.8 2.5h11.7v11.7h-11.7zM102.5 2.5h11.7v11.7h-11.7zM119.2 2.5h11.7v11.7h-11.7zM135.8 2.5h11.7v11.7h-11.7zM152.5 2.5h11.7v11.7h-11.7zM169.2 2.5h11.7v11.7h-11.7zM185.8 2.5h11.7v11.7h-11.7zM2.5 19.2h11.7v11.7h-11.7zM19.2 19.2h11.7v11.7h-11.7zM35.8 19.2h11.7v11.7h-11.7zM52.5 19.2h11.7v11.7h-11.7zM69.2 19.2h11.7v11.7h-11.7zM85.8 19.2h11.7v11.7h-11.7zM102.5 19.2h11.7v11.7h-11.7zM119.2 19.2h11.7v11.7h-11.7zM135.8 19.2h11.7v11.7h-11.7zM152.5 19.2h11.7v11.7h-11.7zM169.2 19.2h11.7v11.7h-11.7zM185.8 19.2h11.7v11.7h-11.7zM2.5 35.8h11.7v11.7h-11.7zM52.5 35.8h11.7v11.7h-11.7zM69.2 35.8h11.7v11.7h-11.7zM85.8 35.8h11.7v11.7h-11.7zM102.5 35.8h11.7v11.7h-11.7zM152.5 35.8h11.7v11.7h-11.7zM169.2 35.8h11.7v11.7h-11.7zM185.8 35.8h11.7v11.7h-11.7zM2.5 52.5h11.7v11.7h-11.7zM52.5 52.5h11.7v11.7h-11.7zM69.2 52.5h11.7v11.7h-11.7zM85.8 52.5h11.7v11.7h-11.7zM102.5 52.5h11.7v11.7h-11.7zM152.5 52.5h11.7v11.7h-11.7zM169.2 52.5h11.7v11.7h-11.7zM185.8 52.5h11.7v11.7h-11.7zM19.2 69.2h11.7v11.7h-11.7zM35.8 69.2h11.7v11.7h-11.7zM69.2 69.2h11.7v11.7h-11.7zM85.8 69.2h11.7v11.7h-11.7zM119.2 69.2h11.7v11.7h-11.7zM135.8 69.2h11.7v11.7h-11.7zM169.2 69.2h11.7v11.7h-11.7zM185.8 69.2h11.7v11.7h-11.7zM19.2 85.8h11.7v11.7h-11.7zM35.8 85.8h11.7v11.7h-11.7zM69.2 85.8h11.7v11.7h-11.7zM85.8 85.8h11.7v11.7h-11.7zM119.2 85.8h11.7v11.7h-11.7zM135.8 85.8h11.7v11.7h-11.7zM169.2 85.8h11.7v11.7h-11.7zM185.8 85.8h11.7v11.7h-11.7zM2.5 102.5h11.7v11.7h-11.7zM19.2 102.5h11.7v11.7h-11.7zM35.8 102.5h11.7v11.7h-11.7zM52.5 102.5h11.7v11.7h-11.7zM85.8 102.5h11.7v11.7h-11.7zM119.2 102.5h11.7v11.7h-11.7zM135.8 102.5h11.7v11.7h-11.7zM152.5 102.5h11.7v11.7h-11.7zM185.8 102.5h11.7v11.7h-11.7zM2.5 119.2h11.7v11.7h-11.7zM19.2 119.2h11.7v11.7h-11.7zM35.8 119.2h11.7v11.7h-11.7zM52.5 119.2h11.7v11.7h-11.7zM102.5 119.2h11.7v11.7h-11.7zM119.2 119.2h11.7v11.7h-11.7zM135.8 119.2h11.7v11.7h-11.7zM152.5 119.2h11.7v11.7h-11.7zM2.5 135.8h11.7v11.7h-11.7zM19.2 135.8h11.7v11.7h-11.7zM35.8 135.8h11.7v11.7h-11.7zM52.5 135.8h11.7v11.7h-11.7zM69.2 135.8h11.7v11.7h-11.7zM85.8 135.8h11.7v11.7h-11.7zM102.5 135.8h11.7v11.7h-11.7zM119.2 135.8h11.7v11.7h-11.7zM135.8 135.8h11.7v11.7h-11.7zM152.5 135.8h11.7v11.7h-11.7zM169.2 135.8h11.7v11.7h-11.7zM185.8 135.8h11.7v11.7h-11.7zM2.5 152.5h11.7v11.7h-11.7zM19.2 152.5h11.7v11.7h-11.7zM35.8 152.5h11.7v11.7h-11.7zM52.5 152.5h11.7v11.7h-11.7zM69.2 152.5h11.7v11.7h-11.7zM85.8 152.5h11.7v11.7h-11.7zM102.5 152.5h11.7v11.7h-11.7zM119.2 152.5h11.7v11.7h-11.7zM135.8 152.5h11.7v11.7h-11.7zM152.5 152.5h11.7v11.7h-11.7zM169.2 152.5h11.7v11.7h-11.7zM185.8 152.5h11.7v11.7h-11.7zM19.2 169.2h11.7v11.7h-11.7zM52.5 169.2h11.7v11.7h-11.7zM85.8 169.2h11.7v11.7h-11.7zM119.2 169.2h11.7v11.7h-11.7zM152.5 169.2h11.7v11.7h-11.7zM185.8 169.2h11.7v11.7h-11.7zM19.2 185.8h11.7v11.7h-11.7zM52.5 185.8h11.7v11.7h-11.7zM85.8 185.8h11.7v11.7h-11.7zM119.2 185.8h11.7v11.7h-11.7zM152.5 185.8h11.7v11.7h-11.7zM185.8 185.8h11.7v11.7h-11.7z"></path><path style="fill:var(--ia)" d="M35.3 52h12.7v12.7h-12.7zM135.3 52h12.7v12.7h-12.7zM52 68.7h12.7v12.7h-12.7zM152 68.7h12.7v12.7h-12.7zM2 85.3h12.7v12.7h-12.7zM52 85.3h12.7v12.7h-12.7zM102 85.3h12.7v12.7h-12.7zM152 85.3h12.7v12.7h-12.7zM102 102h12.7v12.7h-12.7zM2 168.7h12.7v12.7h-12.7zM102 168.7h12.7v12.7h-12.7zM2 185.3h12.7v12.7h-12.7zM102 185.3h12.7v12.7h-12.7z"></path><path style="fill:var(--ia)" d="M18.7 35.3h12.7v12.7h-12.7zM118.7 35.3h12.7v12.7h-12.7zM18.7 52h12.7v12.7h-12.7zM118.7 52h12.7v12.7h-12.7zM2 68.7h12.7v12.7h-12.7zM102 68.7h12.7v12.7h-12.7zM68.7 102h12.7v12.7h-12.7zM168.7 102h12.7v12.7h-12.7zM68.7 118.7h12.7v12.7h-12.7zM168.7 118.7h12.7v12.7h-12.7zM68.7 168.7h12.7v12.7h-12.7zM168.7 168.7h12.7v12.7h-12.7zM68.7 185.3h12.7v12.7h-12.7zM168.7 185.3h12.7v12.7h-12.7z"></path><path style="fill:var(--ia)" d="M35.3 35.3h12.7v12.7h-12.7zM135.3 35.3h12.7v12.7h-12.7zM85.3 118.7h12.7v12.7h-12.7zM185.3 118.7h12.7v12.7h-12.7zM35.3 168.7h12.7v12.7h-12.7zM135.3 168.7h12.7v12.7h-12.7zM35.3 185.3h12.7v12.7h-12.7zM135.3 185.3h12.7v12.7h-12.7z"></path></symbol>
+<symbol id="i-px-4-a" viewBox="0 0 200 200"><path style="fill:var(--id)" d="M2.5 2.5h11.7v11.7h-11.7zM19.2 2.5h11.7v11.7h-11.7zM35.8 2.5h11.7v11.7h-11.7zM52.5 2.5h11.7v11.7h-11.7zM69.2 2.5h11.7v11.7h-11.7zM85.8 2.5h11.7v11.7h-11.7zM102.5 2.5h11.7v11.7h-11.7zM119.2 2.5h11.7v11.7h-11.7zM135.8 2.5h11.7v11.7h-11.7zM152.5 2.5h11.7v11.7h-11.7zM169.2 2.5h11.7v11.7h-11.7zM185.8 2.5h11.7v11.7h-11.7zM2.5 19.2h11.7v11.7h-11.7zM19.2 19.2h11.7v11.7h-11.7zM35.8 19.2h11.7v11.7h-11.7zM52.5 19.2h11.7v11.7h-11.7zM69.2 19.2h11.7v11.7h-11.7zM85.8 19.2h11.7v11.7h-11.7zM102.5 19.2h11.7v11.7h-11.7zM119.2 19.2h11.7v11.7h-11.7zM135.8 19.2h11.7v11.7h-11.7zM152.5 19.2h11.7v11.7h-11.7zM169.2 19.2h11.7v11.7h-11.7zM185.8 19.2h11.7v11.7h-11.7zM2.5 35.8h11.7v11.7h-11.7zM52.5 35.8h11.7v11.7h-11.7zM69.2 35.8h11.7v11.7h-11.7zM85.8 35.8h11.7v11.7h-11.7zM102.5 35.8h11.7v11.7h-11.7zM152.5 35.8h11.7v11.7h-11.7zM169.2 35.8h11.7v11.7h-11.7zM185.8 35.8h11.7v11.7h-11.7zM2.5 52.5h11.7v11.7h-11.7zM52.5 52.5h11.7v11.7h-11.7zM69.2 52.5h11.7v11.7h-11.7zM85.8 52.5h11.7v11.7h-11.7zM102.5 52.5h11.7v11.7h-11.7zM152.5 52.5h11.7v11.7h-11.7zM169.2 52.5h11.7v11.7h-11.7zM185.8 52.5h11.7v11.7h-11.7zM19.2 69.2h11.7v11.7h-11.7zM35.8 69.2h11.7v11.7h-11.7zM69.2 69.2h11.7v11.7h-11.7zM85.8 69.2h11.7v11.7h-11.7zM119.2 69.2h11.7v11.7h-11.7zM135.8 69.2h11.7v11.7h-11.7zM169.2 69.2h11.7v11.7h-11.7zM185.8 69.2h11.7v11.7h-11.7zM19.2 85.8h11.7v11.7h-11.7zM35.8 85.8h11.7v11.7h-11.7zM69.2 85.8h11.7v11.7h-11.7zM85.8 85.8h11.7v11.7h-11.7zM119.2 85.8h11.7v11.7h-11.7zM135.8 85.8h11.7v11.7h-11.7zM169.2 85.8h11.7v11.7h-11.7zM185.8 85.8h11.7v11.7h-11.7zM2.5 102.5h11.7v11.7h-11.7zM19.2 102.5h11.7v11.7h-11.7zM35.8 102.5h11.7v11.7h-11.7zM52.5 102.5h11.7v11.7h-11.7zM85.8 102.5h11.7v11.7h-11.7zM119.2 102.5h11.7v11.7h-11.7zM135.8 102.5h11.7v11.7h-11.7zM152.5 102.5h11.7v11.7h-11.7zM185.8 102.5h11.7v11.7h-11.7zM2.5 119.2h11.7v11.7h-11.7zM19.2 119.2h11.7v11.7h-11.7zM35.8 119.2h11.7v11.7h-11.7zM52.5 119.2h11.7v11.7h-11.7zM102.5 119.2h11.7v11.7h-11.7zM119.2 119.2h11.7v11.7h-11.7zM135.8 119.2h11.7v11.7h-11.7zM152.5 119.2h11.7v11.7h-11.7zM2.5 135.8h11.7v11.7h-11.7zM19.2 135.8h11.7v11.7h-11.7zM35.8 135.8h11.7v11.7h-11.7zM52.5 135.8h11.7v11.7h-11.7zM69.2 135.8h11.7v11.7h-11.7zM85.8 135.8h11.7v11.7h-11.7zM102.5 135.8h11.7v11.7h-11.7zM119.2 135.8h11.7v11.7h-11.7zM135.8 135.8h11.7v11.7h-11.7zM152.5 135.8h11.7v11.7h-11.7zM169.2 135.8h11.7v11.7h-11.7zM185.8 135.8h11.7v11.7h-11.7zM2.5 152.5h11.7v11.7h-11.7zM19.2 152.5h11.7v11.7h-11.7zM35.8 152.5h11.7v11.7h-11.7zM52.5 152.5h11.7v11.7h-11.7zM69.2 152.5h11.7v11.7h-11.7zM85.8 152.5h11.7v11.7h-11.7zM102.5 152.5h11.7v11.7h-11.7zM119.2 152.5h11.7v11.7h-11.7zM135.8 152.5h11.7v11.7h-11.7zM152.5 152.5h11.7v11.7h-11.7zM169.2 152.5h11.7v11.7h-11.7zM185.8 152.5h11.7v11.7h-11.7zM19.2 169.2h11.7v11.7h-11.7zM52.5 169.2h11.7v11.7h-11.7zM85.8 169.2h11.7v11.7h-11.7zM119.2 169.2h11.7v11.7h-11.7zM152.5 169.2h11.7v11.7h-11.7zM185.8 169.2h11.7v11.7h-11.7zM19.2 185.8h11.7v11.7h-11.7zM52.5 185.8h11.7v11.7h-11.7zM85.8 185.8h11.7v11.7h-11.7zM119.2 185.8h11.7v11.7h-11.7zM152.5 185.8h11.7v11.7h-11.7zM185.8 185.8h11.7v11.7h-11.7z"></path><g><animate attributeName="opacity" values="1;0.22;1" dur="2.7s" begin="-2.7s" repeatCount="indefinite"></animate><path style="fill:var(--ia)" d="M35.3 52h12.7v12.7h-12.7zM135.3 52h12.7v12.7h-12.7zM52 68.7h12.7v12.7h-12.7zM152 68.7h12.7v12.7h-12.7zM2 85.3h12.7v12.7h-12.7zM52 85.3h12.7v12.7h-12.7zM102 85.3h12.7v12.7h-12.7zM152 85.3h12.7v12.7h-12.7zM102 102h12.7v12.7h-12.7zM2 168.7h12.7v12.7h-12.7zM102 168.7h12.7v12.7h-12.7zM2 185.3h12.7v12.7h-12.7zM102 185.3h12.7v12.7h-12.7z"></path></g><g><animate attributeName="opacity" values="1;0.22;1" dur="2.7s" begin="-2.2s" repeatCount="indefinite"></animate><path style="fill:var(--ia)" d="M18.7 35.3h12.7v12.7h-12.7zM118.7 35.3h12.7v12.7h-12.7zM18.7 52h12.7v12.7h-12.7zM118.7 52h12.7v12.7h-12.7zM2 68.7h12.7v12.7h-12.7zM102 68.7h12.7v12.7h-12.7zM68.7 102h12.7v12.7h-12.7zM168.7 102h12.7v12.7h-12.7zM68.7 118.7h12.7v12.7h-12.7zM168.7 118.7h12.7v12.7h-12.7zM68.7 168.7h12.7v12.7h-12.7zM168.7 168.7h12.7v12.7h-12.7zM68.7 185.3h12.7v12.7h-12.7zM168.7 185.3h12.7v12.7h-12.7z"></path></g><g><animate attributeName="opacity" values="1;0.22;1" dur="2.7s" begin="-1.8s" repeatCount="indefinite"></animate><path style="fill:var(--ia)" d="M35.3 35.3h12.7v12.7h-12.7zM135.3 35.3h12.7v12.7h-12.7zM85.3 118.7h12.7v12.7h-12.7zM185.3 118.7h12.7v12.7h-12.7zM35.3 168.7h12.7v12.7h-12.7zM135.3 168.7h12.7v12.7h-12.7zM35.3 185.3h12.7v12.7h-12.7zM135.3 185.3h12.7v12.7h-12.7z"></path></g></symbol></defs></svg>
+
+<section class="sx" aria-label="Values">
+<div class="stage-wrap" ref="{{wrapRef}}">
+<div class="stage" ref="{{stageRef}}">
+<div class="{{laneCls}}" ref="{{laneRef}}" style="transform: translateX({{lx}}px); --persp: {{persp}};">
+<sc-for list="{{items}}" as="it" hint-placeholder-count="4">
+<article class="{{it.cls}}" style="translate: {{it.tr}}; --r: {{it.r}}deg; opacity: {{it.op}}; z-index: {{it.z}}; transform: {{it.t3}}; filter: {{it.flt}}; --sh: {{it.sh}};">
+<div class="{{it.fcls}}" style="--a: {{it.a}}; --b: {{it.b}}; --ia: {{it.ia}}; --id: {{it.id}}; --il: {{it.il}}; --tn: {{it.tn}}; --ta: {{it.ta}}; --tb: {{it.tb}}; --bk: {{it.bk}}; --tk: {{it.tk}}; --pf: {{it.pf}}; --sp: {{it.sp}}; --ts: {{it.ts}}; --tw: {{it.tw}}; --isc: {{it.isc}}; --fd: {{it.fd}}; --bs: {{it.bs}};">
+<div class="fc-in">
+<div class="fc-f">
+<div class="za"><svg class="ill" viewBox="0 0 200 200" preserveAspectRatio="{{it.par}}" aria-hidden="true"><use href="{{it.ill}}" width="200" height="200"></use><path d="{{it.dOff}}" style="fill:var(--id)"></path><path d="{{it.dTone}}" style="fill:var(--tn)"></path><path d="{{it.dFull}}" style="fill:var(--ia)"></path><path d="{{it.sBg}}" style="{{it.sBgSt}}"></path><path d="{{it.sFg}}" style="{{it.sFgSt}}"></path></svg></div>
+<div class="zb">
+<div class="zb-f"><span class="cn c1"></span><span class="cn c2"></span><span class="cn c3"></span><span class="cn c4"></span><span class="num">{{it.num}}</span><span class="cue">{{it.tag}}</span><h3 class="ttl">{{it.ttl}}</h3></div>
+<div class="zb-b"><span class="num">{{it.num}}</span><span class="bh">{{it.ttl}}</span><p class="bx">{{it.dsc}}</p></div>
+</div>
+<span class="perf"></span><span class="nt n1"></span><span class="nt n2"></span>
+</div>
+<div class="fc-b"><span class="num">{{it.num}}</span><p class="bh">{{it.ttl}}</p><p class="bx">{{it.dsc}}</p><span class="nt n1"></span><span class="nt n2"></span></div>
+</div>
+</div>
+<span class="shade"></span>
+<button class="c-hit" type="button" aria-label="{{it.aria}}" aria-pressed="{{it.fpr}}" onClick="{{it.pick}}" onPointerMove="{{it.mv}}" onPointerLeave="{{it.lv}}"></button>
+</article>
+</sc-for>
+</div>
+<sc-if value="{{cyOn}}" hint-placeholder-val="{{ false }}">
+<div class="cy" ref="{{cyRef}}" style="perspective: {{cyPersp}}; perspective-origin: 50% {{cyAxis}}%;">
+<sc-for list="{{cyTiles}}" as="tl" hint-placeholder-count="4">
+<div class="cy-pos" style="left: {{tl.left}}; top: {{tl.top}}; width: {{tl.w}}; height: {{tl.h}};">
+<div class="cy-tile" data-i="{{tl.i}}">
+<sc-for list="{{tl.slices}}" as="sl" hint-placeholder-count="16">
+<div class="cy-sl" style="left: {{sl.slL}}; width: {{sl.slW}}; transform: {{sl.slT}};">
+<div class="cy-in" style="left: {{sl.inL}}; width: {{sl.tw2}}; height: {{sl.th2}};">
+<div class="{{sl.fcls}}" style="--a: {{sl.a}}; --b: {{sl.b}}; --ia: {{sl.ia}}; --id: {{sl.id}}; --il: {{sl.il}}; --tn: {{sl.tn}}; --ta: {{sl.ta}}; --tb: {{sl.tb}}; --bk: {{sl.bk}}; --tk: {{sl.tk}}; --pf: {{sl.pf}}; --sp: {{sl.sp}}; --ts: {{sl.ts}}; --tw: {{sl.tw}}; --isc: {{sl.isc}}; --fd: {{sl.fd}}; --bs: {{sl.bs}};">
+<div class="fc-in">
+<div class="fc-f">
+<div class="za"><svg class="ill" viewBox="0 0 200 200" preserveAspectRatio="{{sl.par}}" aria-hidden="true"><use href="{{sl.ill}}" width="200" height="200"></use><path d="{{sl.dOff}}" style="fill:var(--id)"></path><path d="{{sl.dTone}}" style="fill:var(--tn)"></path><path d="{{sl.dFull}}" style="fill:var(--ia)"></path><path d="{{sl.sBg}}" style="{{sl.sBgSt}}"></path><path d="{{sl.sFg}}" style="{{sl.sFgSt}}"></path></svg></div>
+<div class="zb"><div class="zb-f"><span class="cn c1"></span><span class="cn c2"></span><span class="cn c3"></span><span class="cn c4"></span><span class="num">{{sl.num}}</span><span class="cue">{{sl.tag}}</span><h3 class="ttl">{{sl.ttl}}</h3></div></div>
+<span class="perf"></span><span class="nt n1"></span><span class="nt n2"></span>
+</div>
+</div>
+</div>
+</div>
+</div>
+</sc-for>
+</div>
+</div>
+</sc-for>
+</div>
+<div class="cy-fade" style="background: {{cyMask}};"></div>
+</sc-if>
+<sc-if value="{{fxOn}}" hint-placeholder-val="{{ false }}">
+<button class="{{scrimCls}}" type="button" aria-label="Chiudi la card" onClick="{{closeFx}}" style="--fd: {{fx.fd}};"></button>
+<div class="fx" style="left: {{fxL}}; top: {{fxTop}}; width: {{fxW}}; height: {{fxH}}; transform: {{fxT}}; --fd: {{fx.fd}};">
+<div class="{{fx.fcls}}" style="--a: {{fx.a}}; --b: {{fx.b}}; --ia: {{fx.ia}}; --id: {{fx.id}}; --il: {{fx.il}}; --tn: {{fx.tn}}; --ta: {{fx.ta}}; --tb: {{fx.tb}}; --bk: {{fx.bk}}; --tk: {{fx.tk}}; --pf: {{fx.pf}}; --sp: {{fx.sp}}; --ts: {{fx.ts}}; --tw: {{fx.tw}}; --isc: {{fx.isc}}; --fd: {{fx.fd}}; --bs: {{fx.bs}};">
+<div class="fc-in">
+<div class="fc-f">
+<div class="za"><svg class="ill" viewBox="0 0 200 200" preserveAspectRatio="{{fx.par}}" aria-hidden="true"><use href="{{fx.ill}}" width="200" height="200"></use><path d="{{fx.dOff}}" style="fill:var(--id)"></path><path d="{{fx.dTone}}" style="fill:var(--tn)"></path><path d="{{fx.dFull}}" style="fill:var(--ia)"></path><path d="{{fx.sBg}}" style="{{fx.sBgSt}}"></path><path d="{{fx.sFg}}" style="{{fx.sFgSt}}"></path></svg></div>
+<div class="zb">
+<div class="zb-f"><span class="cn c1"></span><span class="cn c2"></span><span class="cn c3"></span><span class="cn c4"></span><span class="num">{{fx.num}}</span><span class="cue">{{fx.tag}}</span><h3 class="ttl">{{fx.ttl}}</h3></div>
+<div class="zb-b"><span class="num">{{fx.num}}</span><span class="bh">{{fx.ttl}}</span><p class="bx">{{fx.dsc}}</p></div>
+</div>
+<span class="perf"></span><span class="nt n1"></span><span class="nt n2"></span>
+</div>
+<div class="fc-b"><span class="num">{{fx.num}}</span><p class="bh">{{fx.ttl}}</p><p class="bx">{{fx.dsc}}</p><span class="nt n1"></span><span class="nt n2"></span></div>
+</div>
+</div>
+<button class="c-hit" type="button" aria-label="Mostra il fronte e chiudi" onClick="{{closeFx}}"></button>
+</div>
+</sc-if>
+<sc-if value="{{varMissing}}" hint-placeholder-val="{{ false }}"><p class="lb fv-miss">{{varCode}} non trovata in questo browser · card «Personalizzata» salvata nel laboratorio</p></sc-if>
+<div class="{{barCls}}"><span class="lb bl-l">{{barLab}}</span><span class="lb ink bl-n" ref="{{barNumRef}}">{{barNum}}</span><span class="lb bl-c">{{barCue}}</span></div>
+<sc-if value="{{dotsOn}}" hint-placeholder-val="{{ false }}"><div class="dots" ref="{{dotsRef}}" role="group" aria-label="Vai a un valore"><sc-for list="{{dots}}" as="dt" hint-placeholder-count="4"><button class="dot" type="button" aria-label="{{dt.aria}}" onClick="{{dt.go}}"><span></span></button></sc-for></div></sc-if>
+</div>
+</div>
+</section>
+
+<span class="bt" ref="{{btRef}}" aria-hidden="true">Click to learn more</span>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;arcDist&quot;:{&quot;editor&quot;:&quot;int&quot;,&quot;default&quot;:0,&quot;min&quot;:0,&quot;max&quot;:80,&quot;label&quot;:&quot;Un giro con lo scroll: % schermo per card (0 = automatico)&quot;,&quot;section&quot;:&quot;Values · fronte e retro&quot;},&quot;variant&quot;:{&quot;editor&quot;:&quot;int&quot;,&quot;default&quot;:18,&quot;label&quot;:&quot;Variante salvata (numero M)&quot;,&quot;section&quot;:&quot;Values · fronte e retro&quot;},&quot;speed&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;Breve&quot;,&quot;Accorciata (con lo scroll lento)&quot;,&quot;Media&quot;,&quot;Lunga&quot;],&quot;default&quot;:&quot;Breve&quot;,&quot;label&quot;:&quot;Durata (quanto scroll)&quot;,&quot;section&quot;:&quot;Values · fronte e retro&quot;},&quot;arcSize&quot;:{&quot;editor&quot;:&quot;range&quot;,&quot;min&quot;:140,&quot;max&quot;:460,&quot;step&quot;:10,&quot;default&quot;:290,&quot;unit&quot;:&quot;px&quot;,&quot;label&quot;:&quot;Larghezza card (la verticale è il 64%)&quot;,&quot;section&quot;:&quot;Values · fronte e retro&quot;},&quot;arcPause&quot;:{&quot;editor&quot;:&quot;range&quot;,&quot;min&quot;:0.3,&quot;max&quot;:8,&quot;step&quot;:0.1,&quot;default&quot;:1.2,&quot;unit&quot;:&quot;s&quot;,&quot;label&quot;:&quot;Pausa su ogni card&quot;,&quot;section&quot;:&quot;Values · fronte e retro&quot;},&quot;arcStepDur&quot;:{&quot;editor&quot;:&quot;range&quot;,&quot;min&quot;:0,&quot;max&quot;:3,&quot;step&quot;:0.05,&quot;default&quot;:0.5,&quot;unit&quot;:&quot;s&quot;,&quot;label&quot;:&quot;Durata dello scatto&quot;,&quot;section&quot;:&quot;Values · fronte e retro&quot;},&quot;$preview&quot;:{&quot;width&quot;:1200,&quot;height&quot;:800}}">
+class Component extends DCLogic {
+constructor(props) {
+super(props);
+this.state = { P: 0, vh: 800, vw: 1200, sel: 'v0', mine: [], store: '', msg: '', ren: null, renVal: '', del: null, ord: [0, 1, 2, 3], up: -1, flip: [], gflip: {}, fx: null, fxOpen: false, sets: [], iconSet: 'orig' };
+this._seen = new WeakSet();
+this._cyLoop = (now) => { this._cyRaf = 0; if (this._dead || !this._anyLive()) return; if (this._cy && this._cy.on) this._cyFrame(now); if (this._hx && this._hx.on) this._hxFrame(now); if (this._ar && this._ar.on) this._arFrame(now); if (this._di && this._di.on) this._diFrame(now); this._cyRaf = requestAnimationFrame(this._cyLoop); };
+}
+componentDidMount() {
+if (window.IntersectionObserver) {
+this._io = new IntersectionObserver((es) => { es.forEach((en) => { if (en.isIntersecting) { en.target.classList.add('in'); this._io.unobserve(en.target); } }); }, { threshold: 0.1 });
+}
+this.watch();
+this._initStore();
+this._loadIcons();
+this._onStore = (e) => { if (!e || !e.key || e.key === 'mm-value-icon-sets' || e.key === 'mm-flip-iconset') this._loadIcons(); if (!e || !e.key || e.key === 'mm-exp-flipcards-mie') this._initStore(); };
+window.addEventListener('storage', this._onStore);
+window.addEventListener('focus', this._onStore);
+this._onScroll = () => {
+if (this._raf) return;
+this._raf = requestAnimationFrame(() => {
+this._raf = 0; const w = this._wrap; if (!w) return; const vh = window.innerHeight || 800; const b = w.getBoundingClientRect(); const vw = b.width || 1200;
+const total = Math.max(1, b.height - vh);
+const P = Math.max(0, Math.min(1, -b.top / total));
+if (this._anyLive()) { this._cyP = P; if (vh !== this.state.vh || vw !== this.state.vw) this.setState({ vh: vh, vw: vw }); return; }
+if (Math.abs(P - this.state.P) > 0.001 || vh !== this.state.vh || vw !== this.state.vw) this.setState({ P: P, vh: vh, vw: vw });
+});
+};
+window.addEventListener('scroll', this._onScroll, { passive: true });
+window.addEventListener('resize', this._onScroll);
+this._onScroll();
+this._cyKick();
+}
+componentDidUpdate() { this.watch(); this._cyKick(); }
+_setNum(k, n) {
+const el = this._barNumEl; if (!el || !this._barNumOn) return;
+const txt = '(' + String(k + 1).padStart(2, '0') + ') / (' + String(n).padStart(2, '0') + ')';
+if (el.textContent !== txt) el.textContent = txt;
+}
+_loadIcons() {
+/* M18 e set di icone 3 dal laboratorio di Marta (4/12): valgono in ogni browser */
+const MM_BAKED_VAR = {"id": "baked-m18", "num": 18, "name": "", "style": {"fmt": "Verticale (5:7)", "ill": "Matrice di punti", "lay": "Titolo sopra, disegno sotto", "split": 45, "ticket": false, "scheme": "Un abbinamento per valore", "tsize": 28, "tw": 500, "tcase": "TUTTO MAIUSCOLO", "corners": false, "num": true, "illScale": 100}, "created": 1795694022719, "baked": true};
+const MM_BAKED_SET = {"id": "smwweki20", "num": 3, "name": "", "icons": [{"n": 15, "d": "122111222111221222101222101222222101222101222111201121102111100020020020001100001121100001222001222100222122222212222221222001222100222100002121200001100020020020001111101121101111222101222101222222101222101222122111222111221"}, {"n": 15, "d": "022222222222222021111111111112002100000000012000210000000012000021000000012000002100000012000002100000012000021000000012000210001100012002100012210012021000120021012210001200002112210012000000212211120000000022222200000000000"}, {"n": 15, "d": "022222202222220202222000222202220000000000022220100000001022220010000010022220001000100022200000101000002011111111111110200000101000002220001000100022220010000010022220100000001022220000000000022202222000222202022222202222220"}, {"n": 15, "d": "001111111111100100222202222001120022202220021120010000010021121012212210121110221000122011102220000022201012210000012210102220000022201110221000122011121012212210121120010000010021100222202222001002222202222200011111111111110"}], "created": 1795628033641};
+let sets = [], pick = 'orig';
+try { const rs = JSON.parse(localStorage.getItem('mm-value-icon-sets') || '[]'); if (Array.isArray(rs)) sets = rs.filter((x) => x && x.id && Array.isArray(x.icons) && x.icons.length === 4); } catch (_) {}
+if (!sets.some((x) => x.id === MM_BAKED_SET.id)) sets = sets.concat([MM_BAKED_SET]);
+pick = MM_BAKED_SET.id;
+try { pick = localStorage.getItem('mm-flip-iconset') || MM_BAKED_SET.id; } catch (_) {}
+if (pick !== 'orig' && !sets.some((x) => x.id === pick)) pick = 'orig';
+const key = JSON.stringify(sets) + '|' + pick;
+if (key !== this._icKey) { this._icKey = key; this._icCache = {}; this.setState({ sets: sets, iconSet: pick }); }
+}
+pickSet(id) {
+try { localStorage.setItem('mm-flip-iconset', id); } catch (_) {}
+this._icCache = {}; this._icKey = JSON.stringify(this.state.sets) + '|' + id;
+this.setState({ iconSet: id });
+}
+_anyLive() { return !!((this._cy && this._cy.on) || (this._hx && this._hx.on) || (this._ar && this._ar.on) || (this._di && this._di.on)); }
+_scrollP() {
+const w = this._wrap; const vh = window.innerHeight || 800; if (!w) return 0;
+const b = w.getBoundingClientRect(); return Math.max(0, Math.min(1, -b.top / Math.max(1, b.height - vh)));
+}
+_arFrame(now) {
+const g = this._ar; const lane = this._lane; if (!g || !g.on || !lane) return;
+const P = g.editor ? 0 : this._scrollP();
+const reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+if (this._arT0 == null) this._arT0 = now;
+const dt = this._arLast ? Math.min(0.1, (now - this._arLast) / 1000) : 0; this._arLast = now;
+let s;
+/* arcDist (dalla Home): un giro solo, l'arco segue lo scroll e si ferma un attimo su ogni card. Il numero è lo scroll per card, in % dello schermo */
+const DV = Number(this.props.arcDist) || 0;
+if (DV && !g.editor) {
+const q = P * g.n - 0.5, b0 = Math.floor(q), m = Math.max(0, Math.min(1, (q - b0 - 0.22) / 0.56));
+const T = Math.max(0, Math.min(g.n - 1, b0 + m * m * (3 - 2 * m)));
+if (this._arS == null || reduce) this._arS = T;
+this._arS += (T - this._arS) * (1 - Math.exp(-dt / 0.12)); this._arTgt = this._arS; s = this._arS;
+} else if (g.stepped) {
+const scrollSteps = g.editor ? 0 : Math.round(P * g.scrollN);
+if (this._arAuto == null) this._arAuto = 0;
+const hov = (g.hoverPause && this._arHover) || this._anyFlip;
+if (g.auto && !reduce && !g.editor && !hov && this._arS != null && Math.abs(this._arS - (this._arTgt ?? 0)) < 0.0005) {
+this._arRest = (this._arRest || 0) + dt;
+if (this._arRest >= g.pause) { this._arRest = 0; this._arAuto += 1; }
+} else if (!(this._arS != null && Math.abs(this._arS - (this._arTgt ?? 0)) < 0.0005)) { this._arRest = 0; }
+let tgt = this._arAuto + scrollSteps;
+if (!g.fill) { const m = ((tgt % g.n) + g.n) % g.n; tgt = m; }
+if (this._arS == null) { this._arS = tgt; this._arTgt = tgt; }
+if (tgt !== this._arTgt) { this._arFrom = this._arS; this._arTgt = tgt; this._arTw = 0; }
+if (this._arTw != null && this._arTw < 1) {
+this._arTw = (reduce || g.dur <= 0) ? 1 : Math.min(1, this._arTw + dt / g.dur);
+const t = this._arTw; const e = t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+this._arS = this._arFrom + (this._arTgt - this._arFrom) * e;
+} else { this._arS = this._arTgt; }
+s = this._arS;
+} else {
+const frozen = this._anyFlip;
+if (frozen && this._arSF != null) { s = this._arSF; }
+else {
+const tsec = (g.loop && !reduce && !g.editor) ? (now - this._arT0) / 1000 : 0;
+if (g.fill) { s = (g.loop ? tsec / g.speed : 0) + (g.scroll ? P * g.cols * 0.5 : 0); }
+else { const span = g.sMax - g.sMin; s = g.loop && !g.scroll ? g.sMin + ((tsec / g.speed) % span) : g.loop ? g.sMin + (((tsec / g.speed) + P * span) % span) : g.sMin + P * span; }
+this._arSF = s;
+}
+}
+const cards = lane.querySelectorAll('.card');
+for (let q = 0; q < cards.length; q++) {
+const el = cards[q];
+let pos = q - s;
+if (g.fill) { const L = g.cols; pos = ((pos % L) + L) % L; if (pos >= L / 2) pos -= L; }
+const ph = pos * g.step;
+if (Math.abs(ph) > 115) { el.style.visibility = 'hidden'; continue; }
+el.style.visibility = 'visible';
+const a = ph * Math.PI / 180;
+const x = g.R * Math.sin(a), y = g.cy - g.R * Math.cos(a);
+const f = Math.max(0, 1 - Math.abs(pos));
+const sc = g.big ? 1 + 0.1 * f : 1;
+el.style.transform = 'translate3d(' + x.toFixed(1) + 'px, ' + y.toFixed(1) + 'px, 0px) rotateZ(' + ph.toFixed(2) + 'deg) scale(' + sc.toFixed(3) + ')';
+el.style.opacity = g.dim ? (0.4 + 0.6 * f).toFixed(3) : '1';
+el.style.zIndex = el.classList.contains('fl') ? '80' : String(10 + Math.round(f * 10));
+}
+{ const r = Math.round(s); const k = g.fill ? ((r % g.n) + g.n) % g.n : Math.max(0, Math.min(g.n - 1, r)); this._setNum(k, g.n); }
+}
+_diFrame(now) {
+const g = this._di; const lane = this._lane; if (!g || !g.on || !lane) return;
+const P = g.editor ? 0.2 : this._scrollP();
+if (this._diLastP == null) this._diLastP = P;
+if (Math.abs(P - this._diLastP) > 0.002) { this._dHov = -1; this._diLastP = P; }
+const dt = this._diT ? Math.min(0.1, (now - this._diT) / 1000) : 0.016; this._diT = now;
+const k = 1 - Math.exp(-dt / 0.12);
+const s = P * (g.n - 1);
+const cards = lane.querySelectorAll('.card');
+const hov = g.hover ? (this._dHov == null ? -1 : this._dHov) : -1;
+this._dH = this._dH || [];
+let any = 0;
+for (let i = 0; i < cards.length; i++) { const want = (hov === i || cards[i].classList.contains('fl')) ? 1 : 0; this._dH[i] = (this._dH[i] || 0) + (want - (this._dH[i] || 0)) * k; any = Math.max(any, this._dH[i]); }
+const lerp = (a, b, t) => a + (b - a) * t;
+for (let i = 0; i < cards.length; i++) {
+const el = cards[i];
+const d = i - s;
+let x, y, z, op;
+if (d >= 0) { x = g.bx + d * g.gx; y = g.by - d * g.gy; z = -d * g.gz; op = Math.max(0, Math.min(1, g.vis + 1 - d)); }
+else { const e = Math.min(1, -d); x = g.bx - e * g.vw * 0.22; y = g.by + e * 60; z = e * 120; op = 1 - e; }
+const h = this._dH[i] || 0;
+const fx = lerp(x, 0, h), fy = lerp(y, -10, h), fz = lerp(z, 180, h), ry = lerp(g.tilt, 0, h), rx = lerp(g.tiltX, 0, h), sc = lerp(1, 1.08, h);
+const dim = lerp(1, 0.3, Math.max(0, any - h));
+el.style.transform = 'translate3d(' + fx.toFixed(1) + 'px, ' + fy.toFixed(1) + 'px, ' + fz.toFixed(1) + 'px) rotateY(' + ry.toFixed(2) + 'deg) rotateX(' + rx.toFixed(2) + 'deg) scale(' + sc.toFixed(3) + ')';
+el.style.opacity = (Math.max(op, h) * dim).toFixed(3);
+el.style.zIndex = String(h > 0.02 ? 900 : 200 - Math.round(d * 10));
+el.style.visibility = Math.max(op, h) <= 0.001 ? 'hidden' : 'visible';
+}
+const dots = this._dotsEl;
+const act = Math.max(0, Math.min(g.n - 1, Math.round(s)));
+this._setNum(act, g.n);
+if (dots) { const bs = dots.querySelectorAll('.dot'); for (let j = 0; j < bs.length; j++) bs[j].classList.toggle('on', j === act); }
+}
+_diGo(k, n) {
+const w = this._wrap; if (!w) return;
+const vh = window.innerHeight || 800; const b = w.getBoundingClientRect();
+const top = window.scrollY + b.top + (n > 1 ? k / (n - 1) : 0) * Math.max(0, b.height - vh) + 1;
+this._dHov = -1;
+try { window.scrollTo({ top: top, behavior: 'smooth' }); } catch (_) { window.scrollTo(0, top); }
+}
+_cyKick() {
+const on = this._anyLive();
+if (!on) { if (this._cyRaf) { cancelAnimationFrame(this._cyRaf); this._cyRaf = 0; } return; }
+if (this._cyT0 == null) this._cyT0 = performance.now();
+if (!this._cyRaf) this._cyRaf = requestAnimationFrame(this._cyLoop);
+}
+_hxFrame(now) {
+const g = this._hx; const lane = this._lane; if (!g || !g.on || !lane) return;
+const w = this._wrap; const vh = window.innerHeight || 800;
+let P = 0;
+if (w) { const b = w.getBoundingClientRect(); P = Math.max(0, Math.min(1, -b.top / Math.max(1, b.height - vh))); }
+if (g.editor) P = 0.35;
+const dt = this._hxT ? Math.min(0.1, (now - this._hxT) / 1000) : 0; this._hxT = now;
+const reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+if (this._hxP == null || g.smooth <= 0 || reduce || g.editor) this._hxP = P;
+else { const k = 1 - Math.exp(-dt / (g.smooth * 0.3)); this._hxP += (P - this._hxP) * k; if (Math.abs(P - this._hxP) < 0.00005) this._hxP = P; }
+const Ps = this._hxP;
+const cards = lane.querySelectorAll('.card');
+const trackX = -Ps * g.travel;
+const lerp = (a, b, t) => a + (b - a) * t;
+let best = 0, bd = 1e9;
+for (let i = 0; i < g.n; i++) { const c0 = trackX + g.pad + i * (g.w + g.gap) + g.w / 2; const dd = Math.abs(c0 - g.vw / 2); if (dd < bd) { bd = dd; best = i; } }
+this._setNum(best, g.n);
+for (let i = 0; i < cards.length && i < g.n; i++) {
+const el = cards[i];
+const cx = trackX + g.pad + i * (g.w + g.gap) + g.w / 2;
+const L = cx - g.w / 2;
+const q = Math.max(0, Math.min(1, (g.vw - L) / (g.vw + g.w)));
+const off = g.off[i] * vh / 100;
+const rx = g.off[i] < 0 ? 5 * g.rs : -5 * g.rs;
+let ry, rX, y, op;
+if (q < 0.5) { const t = q / 0.5; ry = lerp(g.rin, 0, t); rX = lerp(rx, 0, t); y = lerp(off, 0, t); op = lerp(0.8, 1, t); }
+else { const t = (q - 0.5) / 0.5; ry = lerp(0, g.rout, t); rX = 0; y = lerp(0, -off, t); op = lerp(1, 0.9, t); }
+el.style.transform = 'translate3d(' + (cx - g.vw / 2).toFixed(1) + 'px, ' + y.toFixed(1) + 'px, 0px) rotateY(' + ry.toFixed(2) + 'deg) rotateX(' + rX.toFixed(2) + 'deg)';
+el.style.opacity = op.toFixed(3);
+}
+}
+_cyFrame(now) {
+const g = this._cy; const root = this._cyEl; if (!g || !g.on || !root) return;
+const tiles = root.querySelectorAll('.cy-tile');
+const w = this._wrap;
+let P = this._cyP;
+if (w) { const b = w.getBoundingClientRect(); const vh = window.innerHeight || 800; P = Math.max(0, Math.min(1, -b.top / Math.max(1, b.height - vh))); }
+if (g.editor) P = 0.45;
+const reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+const tsec = (g.loop && !reduce && !g.editor) ? (now - this._cyT0) / 1000 : 0;
+let s = 0;
+if (g.once) {
+const span = g.sMax - g.sMin;
+if (g.loop && !g.scroll) s = g.sMin + ((tsec / g.speed) % span);
+else if (g.loop && g.scroll) s = g.sMin + (((tsec / g.speed) + P * span) % span);
+else s = g.sMin + P * span;
+} else {
+if (g.loop && !g.scroll) s = tsec / g.speed;
+else if (g.loop && g.scroll) s = tsec / g.speed + P * g.cols * g.laps;
+else s = P * g.cols * g.laps;
+}
+{ const r = Math.round(s); this._setNum(g.once ? Math.max(0, Math.min(g.n - 1, r)) : ((r % g.n) + g.n) % g.n, g.n); }
+for (let q = 0; q < tiles.length; q++) {
+const el = tiles[q]; const t = Number(el.getAttribute('data-i')) || 0;
+let pos = t - s;
+if (!g.once) { const L = g.cols; pos = ((pos % L) + L) % L; if (pos >= L / 2) pos -= L; }
+const th = -pos * g.pitch;
+const vis = Math.abs(th) <= g.limit;
+el.style.visibility = vis ? 'visible' : 'hidden';
+if (!vis) continue;
+el.style.transform = 'translateZ(' + g.R + 'px) rotateY(' + th.toFixed(3) + 'deg) translateZ(-' + g.R + 'px)';
+const tx = g.center ? Math.max(0, Math.min(1, 1 - (Math.abs(th) - g.unit * 0.25) / (g.unit * 0.6))) : 1;
+el.style.setProperty('--tx', tx.toFixed(3));
+}
+}
+componentWillUnmount() { this._dead = true; if (this._cyRaf) cancelAnimationFrame(this._cyRaf); clearTimeout(this._ft); if (this._io) this._io.disconnect(); clearTimeout(this._ut); clearTimeout(this._fxT); clearTimeout(this._fxT2); window.removeEventListener('storage', this._onStore); window.removeEventListener('focus', this._onStore); window.removeEventListener('scroll', this._onScroll); window.removeEventListener('resize', this._onScroll); }
+watch() {
+const r = this._root; if (!r) return;
+r.querySelectorAll('.ob').forEach((s) => { if (this._seen.has(s)) return; this._seen.add(s); if (this._io) this._io.observe(s); else s.classList.add('in'); });
+}
+/* clic su una card del palco: si gira (e, nelle pile, viene anche in cima) */
+onCard(key, i, bring, n, e) {
+if (this._grow && n) { this.openFx(key, n, e, i, bring); return; }
+const one = this.props.one ?? true;
+const cur = this.state.flip || [];
+const has = cur.indexOf(key) >= 0;
+const next = has ? cur.filter((k) => k !== key) : (one ? [key] : cur.concat([key]));
+const st = { flip: next };
+if (bring && i >= 0) {
+st.ord = this.state.ord.filter((k) => k !== i).concat(i); st.up = i;
+clearTimeout(this._ut);
+this._ut = setTimeout(() => { if (!this._dead) this.setState({ up: -1 }); }, 560);
+}
+this.setState(st);
+if (this._bt) this._bt.textContent = has ? this._cueTxt : 'Click to close';
+}
+openFx(key, n, e, i, bring) {
+const f = this.state.fx;
+if (f && f.key === key) { this.closeFx(); return; }
+const art = e && e.currentTarget ? e.currentTarget.parentElement : null;
+const st = this._stageEl;
+let dx = 0, dy = 0;
+if (art && st) { const r = art.getBoundingClientRect(); const sr = st.getBoundingClientRect(); dx = Math.round(r.left + r.width / 2 - (sr.left + sr.width / 2)); dy = Math.round(r.top + r.height / 2 - (sr.top + sr.height / 2)); }
+const nx = { fx: { key: key, n: n, dx: dx, dy: dy }, fxOpen: false };
+if (bring && i >= 0) { nx.ord = this.state.ord.filter((k) => k !== i).concat(i); }
+clearTimeout(this._fxT); clearTimeout(this._fxT2);
+this.hideBt();
+this.setState(nx);
+this._fxT2 = setTimeout(() => { if (!this._dead) this.setState({ fxOpen: true }); }, 40);
+}
+closeFx() {
+if (!this.state.fx) return;
+clearTimeout(this._fxT); clearTimeout(this._fxT2);
+this.setState({ fxOpen: false });
+const ms = Math.round((this._fdS || 0.7) * 1000) + 60;
+this._fxT = setTimeout(() => { if (!this._dead) this.setState({ fx: null }); }, ms);
+}
+toggleG(key) {
+const g = Object.assign({}, this.state.gflip || {});
+if (g[key]) delete g[key]; else g[key] = true;
+this.setState({ gflip: g });
+}
+moveBt(e, txt) {
+const b = this._bt; if (!b) return;
+if (!(this.props.bubble ?? false) || e.pointerType !== 'mouse') { b.classList.remove('on'); return; }
+if (b.textContent !== txt) b.textContent = txt;
+b.style.left = e.clientX + 'px'; b.style.top = e.clientY + 'px'; b.classList.add('on');
+}
+hideBt() { if (this._bt) this._bt.classList.remove('on'); }
+flash(m) { clearTimeout(this._ft); this.setState({ msg: m }); this._ft = setTimeout(() => { if (!this._dead) this.setState({ msg: '' }); }, 2800); }
+_local(list) { try { localStorage.setItem('mm-exp-flipcards-mie', JSON.stringify(list.filter((m) => !(m && m.baked)))); } catch (_) {} this.setState({ mine: list }); }
+_initStore() {
+let list = [];
+try { list = JSON.parse(localStorage.getItem('mm-exp-flipcards-mie') || '[]') || []; } catch (_) { list = []; }
+if (!Array.isArray(list)) list = [];
+const bk = {"id": "baked-m18", "num": 18, "name": "", "style": {"fmt": "Verticale (5:7)", "ill": "Matrice di punti", "lay": "Titolo sopra, disegno sotto", "split": 45, "ticket": false, "scheme": "Un abbinamento per valore", "tsize": 28, "tw": 500, "tcase": "TUTTO MAIUSCOLO", "corners": false, "num": true, "illScale": 100}, "created": 1795694022719, "baked": true};
+if (!list.some((m) => m && Number(m.num) === bk.num)) list = list.concat([bk]);
+this.setState({ mine: list, store: 'local' });
+}
+saveMine() {
+const st = Object.assign({}, this._cur);
+const list = this.state.mine || [];
+const num = list.reduce((a, m) => Math.max(a, Number(m.num) || 0), 0) + 1;
+const id = 'm' + Date.now().toString(36);
+const code = 'M' + String(num).padStart(2, '0');
+this._local(list.concat([{ id: id, num: num, name: '', style: st, created: Date.now() }]));
+this.flash(code + ' salvata in questo browser');
+this.setState({ sel: 'm:' + id });
+}
+renameMine(m, code, name) {
+const nm = String(name || '').trim().slice(0, 60);
+this._local((this.state.mine || []).map((x) => x.id === m.id ? Object.assign({}, x, { name: nm }) : x));
+this.setState({ ren: null });
+this.flash(code + ' rinominata');
+}
+overwriteMine(m, code) {
+const st = Object.assign({}, this._cur);
+this._local((this.state.mine || []).map((x) => x.id === m.id ? Object.assign({}, x, { style: st }) : x)); this.flash(code + ' sovrascritta');
+}
+removeMine(m, code) {
+this._local((this.state.mine || []).filter((x) => x.id !== m.id));
+this.setState({ del: null, sel: this.state.sel === 'm:' + m.id ? 'v0' : this.state.sel });
+this.flash(code + ' eliminata');
+}
+renderVals() {
+const FIX = {"flip": "Gira sull’asse verticale", "flipDur": 0.7, "one": true, "back": "Colore della parte del titolo", "bsize": 14.5, "grow": "Medio (×1,5)", "others": "Si attenuano", "tag": "Parola chiave del valore", "backTitle": "Grande come sul fronte", "bubble": false, "anim": "No", "barPos": "Al centro, una sotto l’altra", "barLabel": false, "barNum": true, "cue": "Click to learn more", "mode": "Arco (ruota panoramica)", "speed": "Media", "size": 450, "rot": 0, "tilt": 70, "word": "No", "cover": "Un terzo della parola", "stackSize": "Larga (8 colonne)", "stackStep": 0, "stackDim": true, "cylStyle": "Curvo a strisce (21st.dev)", "cylMove": "Loop + lo scroll lo spinge", "cylRow": "Ripetute in loop (fila infinita)", "cylText": "Si piega con la card", "cylCurve": 60, "cylFade": 20, "cylH": 38, "cylAxis": 54, "cylGap": 4, "cylSpeed": 4, "cylDir": "Concavo (i lati vengono verso di te)", "sideBlur": 0, "rotStyle": "Hyperiux (girano sul bordo destro, quasi di taglio)", "rotSize": "Larghezza dal tweak «Larghezza card»", "rotAmt": 65, "rotDrift": 120, "rotSmooth": 1.5, "rotPersp": 1700, "rotGap": 5.5, "arcCount": "Ripetute in loop (riempiono l'arco)", "arcMove": "A scatti · automatico, lo scroll avanza di una card", "arcSpeed": 5, "arcPause": 1.5, "arcStepDur": 0.6, "arcFocus": "In cima un po' più grande", "arcHoverPause": false, "arcSize": 290, "arcRadius": 44, "arcStep": 28, "arcTop": 34, "diaDots": true, "diaHover": true, "diaShadow": false, "diaSize": 510, "diaTilt": 5, "diaGap": 20, "diaPersp": 4000, "src": "Variante scelta nella griglia (clic)", "fmt": "Verticale (5:7)", "ill": "Matrice di punti", "lay": "Titolo sopra, disegno sotto", "split": 45, "ticket": false, "scheme": "Bianco sopra, bianco sotto · disegno nero, accenti colorati", "whBg": "Va bene così", "v4Bg": "Colorato", "v4Gr": "#e9e9e6 e #1c1c1b", "v4Ink": "Colore del valore, scurito", "tsize": 28, "tw": 500, "tcase": "TUTTO MAIUSCOLO", "corners": false, "num": true, "illScale": 100, "offCells": "Griglia tenue", "toneMode": "Un altro colore della palette", "toneOp": 45, "border": false, "bg": "Chiaro"};
+const p0 = this.props || {};
+const p = Object.assign({}, FIX);
+if (p0.speed != null && p0.speed !== '') p.speed = p0.speed;
+if (p0.arcSize != null && p0.arcSize !== '') p.arcSize = p0.arcSize;
+if (p0.arcPause != null && p0.arcPause !== '') p.arcPause = p0.arcPause;
+if (p0.arcStepDur != null && p0.arcStepDur !== '') p.arcStepDur = p0.arcStepDur;
+const VAR = Math.max(1, Math.round(Number(p0.variant ?? 18) || 18));
+const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+const SEG = (() => {
+/* ---------- linguaggio a segmenti: reticolo 8 × 8 celle in uno spazio 200 × 200 ---------- */
+const f = (v) => (Math.round(v * 10) / 10).toString();
+const LS = 22, LO = 12;
+const LP = (q) => [LO + q[0] * LS, LO + q[1] * LS];
+const steps = (a, b) => { const dx = b[0] - a[0], dy = b[1] - a[1], n = Math.max(Math.abs(dx), Math.abs(dy)); const o = []; let pr = a; for (let k = 1; k <= n; k++) { const c = [Math.round(a[0] + dx * k / n), Math.round(a[1] + dy * k / n)]; o.push([pr, c]); pr = c; } return o; };
+const segsOf = (fig, ortho) => { const o = [], seen = {}; const add = (a, b) => { const k = [String(a), String(b)].sort().join('|'); if (seen[k]) return; seen[k] = 1; o.push([a, b]); }; fig.forEach((pl) => { for (let k = 1; k < pl.length; k++) steps(pl[k - 1], pl[k]).forEach((s) => { const a = s[0], b = s[1]; if (ortho && a[0] !== b[0] && a[1] !== b[1]) { const m = [b[0], a[1]]; add(a, m); add(m, b); } else add(a, b); }); }); return o; };
+const gl = (a, b, g) => { const A = LP(a), B = LP(b), L = Math.hypot(B[0] - A[0], B[1] - A[1]), ux = (B[0] - A[0]) / L, uy = (B[1] - A[1]) / L; return 'M' + f(A[0] + ux * g) + ' ' + f(A[1] + uy * g) + 'L' + f(B[0] - ux * g) + ' ' + f(B[1] - uy * g); };
+const LANG = {
+  trat: { ortho: true, g: LS * 0.2, bw: 1.5, fw: 3, bg: () => { let d = ''; for (let j = 0; j <= 8; j++) for (let i = 0; i < 8; i++) d += gl([i, j], [i + 1, j], LS * 0.2); for (let i = 0; i <= 8; i++) for (let j = 0; j < 8; j++) d += gl([i, j], [i, j + 1], LS * 0.2); return d; } },
+  mod: { ortho: false, g: LS * 0.13, bw: 4.2, fw: 4.2, bg: () => { let d = ''; for (let j = 0; j < 8; j++) for (let i = 0; i < 8; i++) d += gl([i, j], [i + 1, j], LS * 0.13) + gl([i, j], [i, j + 1], LS * 0.13) + gl([i, j + 1], [i + 1, j], LS * 0.13); return d; } },
+  cro: { ortho: false, g: -1.6, bw: 1.4, fw: 3.2, bg: () => { let d = ''; const a = LS * 0.18; for (let j = 0; j <= 8; j++) for (let i = 0; i <= 8; i++) { const q = LP([i, j]); d += 'M' + f(q[0] - a) + ' ' + f(q[1]) + 'h' + f(2 * a) + 'M' + f(q[0]) + ' ' + f(q[1] - a) + 'v' + f(2 * a); } return d; } }
+};
+const BGC = {};
+const bgOf = (key) => BGC[key] || (BGC[key] = LANG[key].bg());
+const latDraw = (fig, key) => { const L = LANG[key]; return { bg: bgOf(key), bgSt: 'fill:none;stroke:var(--id);stroke-width:' + L.bw, fg: segsOf(fig, L.ortho).map((s) => gl(s[0], s[1], L.g)).join(''), fgW: 'stroke-width:' + L.fw }; };
+
+/* i disegni, come polilinee sul reticolo (punti 0–8) */
+const FIG = {
+  v1: [[[3, 3], [5, 3], [5, 5], [3, 5], [3, 3]], [[4, 3], [4, 0]], [[5, 3], [8, 0]], [[5, 4], [8, 4]], [[5, 5], [8, 8]], [[4, 5], [4, 8]], [[3, 5], [0, 8]], [[3, 4], [0, 4]], [[3, 3], [0, 0]]],
+  v2: [[[4, 7], [2, 5], [2, 2], [3, 1], [5, 1], [6, 2], [6, 5], [4, 7]], [[4, 2], [5, 3], [4, 4], [3, 3], [4, 2]], [[0, 7], [8, 7]]],
+  v3: [[[4, 4], [5, 4], [5, 5], [3, 5], [3, 3], [6, 3], [6, 6], [2, 6], [2, 2], [7, 2], [7, 7], [1, 7], [1, 1]]],
+  v4: [[[0, 7], [1, 6], [2, 7], [3, 6], [4, 7], [6, 5], [8, 7]], [[0, 8], [8, 8]], [[6, 1], [6, 3]], [[4, 2], [5, 3]], [[8, 2], [7, 3]]],
+  a1: [[[0, 4], [2, 2], [6, 2], [8, 4], [6, 6], [2, 6], [0, 4]], [[4, 3], [5, 4], [4, 5], [3, 4], [4, 3]]],
+  a2: [[[3, 3], [5, 3], [5, 5], [3, 5], [3, 3]], [[0, 2], [0, 0], [2, 0]], [[6, 0], [8, 0], [8, 2]], [[8, 6], [8, 8], [6, 8]], [[2, 8], [0, 8], [0, 6]]],
+  a3: [[[0, 8], [1, 7], [2, 8], [3, 7], [8, 2]], [[5, 2], [8, 2], [8, 5]]],
+  a4: [[[1, 1], [5, 1], [5, 5], [1, 5], [1, 1]], [[3, 3], [7, 3], [7, 7], [3, 7], [3, 3]]]
+};
+
+
+return { latDraw: latDraw, FIG: FIG };
+})();
+const T = ['People’s agency', 'Connection to place', 'Design as learning', 'Attention to the everyday'];
+const D = [
+'I believe people should have a say in the things that affect their lives. Their contribution deserves to shape a project’s direction and the decisions behind it.',
+'I value the relationships between people, materials and the places they come from. Design can help these relationships grow, giving local knowledge and resources an active role.',
+'Design can help us understand the world and our place in it. The things we use can make complex ideas tangible, raise questions and encourage more conscious choices.',
+'Ordinary life deserves as much care as exceptional things. Gestures, rituals and habits reveal how people live: design can protect them, reinvent them or help us see them anew.'
+];
+/* palette delle card + nero, bianco e grigio del design system */
+const VC = ['#86bd5c', '#c4d8e6', '#f0b3a1', '#e85d2e'];
+const K = '#111111', W = '#ffffff', Y = '#767676', LT = '#f2f2f0';
+const G = '#1c1c1b';
+const ink = (c) => (c === K || c === G) ? LT : K;
+const mut = (c) => (c === K || c === G) ? 'rgba(242,242,240,.5)' : 'rgba(17,17,17,.45)';
+const dimOf = (c) => (c === K || c === G) ? 'rgba(242,242,240,.16)' : c === Y ? 'rgba(255,255,255,.24)' : 'rgba(17,17,17,.12)';
+const SCH = (key, i) => {
+const c = VC[i];
+const DK = ['#4f8a2c', '#4f7896', '#c0634a', '#c8461a'];
+if (key === 'wwDk') return { a: W, b: W, ia: DK[i], il: K };
+if (key === 'wwAc') return { a: W, b: W, ia: K, il: K, ac: DK[i] };
+if (key === 'neroW') return { a: K, b: W, ia: c, il: LT };
+if (key === 'neroWm') return { a: K, b: W, ia: LT, il: LT };
+if (key === 'grigioW') return { a: G, b: W, ia: c, il: LT };
+if (key === 'grigioWm') return { a: G, b: W, ia: LT, il: LT };
+if (key === 'nero') return { a: K, b: c, ia: c, il: LT };
+if (key === 'colore') return { a: c, b: W, ia: K, il: K };
+if (key === 'bianco') return { a: W, b: K, ia: c, il: K };
+if (key === 'pieno') return { a: c, b: c, ia: K, il: K };
+if (key === 'incr') return { a: c, b: VC[(i + 2) % 4], ia: K, il: K };
+if (key === 'grigio') return { a: Y, b: c, ia: c, il: K };
+/* un abbinamento diverso per ogni valore */
+return [{ a: K, b: VC[0], ia: VC[0], il: LT }, { a: VC[3], b: W, ia: K, il: K }, { a: VC[1], b: K, ia: K, il: K }, { a: VC[2], b: Y, ia: K, il: K }][i];
+};
+const flV4 = (i) => { const P4 = (this.props || {}); const bgT = String(P4.v4Bg ?? 'Colorato'), g1 = String(P4.v4Gr ?? '#e9').startsWith('#e9'); const c = ['#86bd5c', '#c4d8e6', '#f0b3a1', '#e85d2e'][i]; let a = bgT.startsWith('Bianco') ? '#ffffff' : bgT.startsWith('Grigio chiaro') ? (g1 ? '#e9e9e6' : '#d9d9d6') : bgT.startsWith('Grigio scuro') ? (g1 ? '#1c1c1b' : '#767676') : c; if (a === c && String(P4.whBg ?? '').startsWith('Fondi')) { if (i === 1 || i === 2) a = ['#4f8a2c', '#4f7896', '#c0634a', '#c8461a'][i]; } const light = a === '#ffffff' || a === '#e9e9e6' || a === '#d9d9d6'; const ia = light ? (String(P4.v4Ink ?? 'Colore del valore, scurito').indexOf('scurito') > -1 ? ['#4f8a2c', '#4f7896', '#c0634a', '#c8461a'][i] : c) : '#ffffff'; return { a: a, b: '#ffffff', ia: ia, il: ia }; };
+const flWh = (c, i, txt, key) => { if (!(/· disegno bianco$/.test(txt) && ['mix', 'colore', 'pieno', 'incr', 'grigio'].indexOf(key) > -1)) return c; const o = Object.assign({}, c, { ia: '#ffffff', il: '#ffffff' }); delete o.ac; if (String((this.props || {}).whBg ?? '').startsWith('Fondi')) { const V = ['#86bd5c', '#c4d8e6', '#f0b3a1', '#e85d2e'], DKs = ['#4f8a2c', '#4f7896', '#c0634a', '#c8461a']; if (o.a === V[1]) o.a = DKs[1]; else if (o.a === V[2]) o.a = DKs[2]; } return o; };
+const schKey = (v) => { const t = String(v ?? ''); if (t.startsWith('Bianco sopra, bianco')) return t.includes('tinte') ? 'wwDk' : 'wwAc'; if (t.startsWith('Nero sopra, bianco')) return t.endsWith('disegno bianco') ? 'neroWm' : 'neroW'; if (t.startsWith('Grigio scuro')) return t.endsWith('disegno bianco') ? 'grigioWm' : 'grigioW'; return t.startsWith('Nero') ? 'nero' : t.startsWith('Colore') ? 'colore' : t.startsWith('Bianco') ? 'bianco' : t.startsWith('Tutto') ? 'pieno' : t.startsWith('Colori incr') ? 'incr' : t.startsWith('Grigio') ? 'grigio' : 'mix'; };
+const pad = (x) => '(' + String(x).padStart(2, '0') + ')';
+/* impostazioni di fronte e retro (valgono per griglia e palco) */
+const fl = String(p.flip ?? 'Gira');
+const FM = fl.startsWith('Si piega') ? 'fold' : fl.startsWith('Si alza') ? 'lift' : 'turn';
+const fd = clamp(Number(p.flipDur ?? 0.7), 0.3, 1.6);
+this._fdS = fd;
+const KW = ['People', 'Place', 'Learning', 'Everyday'];
+const tagO = String(p.tag ?? 'Parola chiave');
+const btl = String(p.backTitle ?? 'Grande').startsWith('Grande');
+const grO = String(p.grow ?? 'Medio');
+const grow = grO.startsWith('No') ? 0 : grO.startsWith('Poco') ? 1.25 : grO.startsWith('Grande') ? -1 : 1.5;
+this._grow = grow !== 0;
+const bo = String(p.back ?? 'Colore della parte del titolo');
+const bs = clamp(Number(p.bsize ?? 14.5), 11, 20);
+const cue = String(p.cue ?? 'Click to learn more').trim();
+this._cueTxt = cue || 'Click to learn more';
+const anim = String(p.anim ?? 'No').startsWith('Sì');
+const allBorder = p.border ?? false;
+/* icone disegnate nell'editor (salvate in questo browser) */
+const offOn = String(p.offCells ?? 'Griglia tenue').startsWith('Griglia');
+const tmO = String(p.toneMode ?? 'Accento');
+const tOp = clamp(Number(p.toneOp ?? 45), 20, 80) / 100;
+const hexA = (h, o) => { const r = parseInt(h.slice(1, 3), 16), g = parseInt(h.slice(3, 5), 16), b = parseInt(h.slice(5, 7), 16); return 'rgba(' + r + ',' + g + ',' + b + ',' + o + ')'; };
+const toneOf = (c, i) => {
+if (tmO.startsWith('Grigio')) return Y;
+if (tmO.startsWith('Un altro')) { const cand = [VC[(i + 1) % 4], VC[(i + 2) % 4], VC[(i + 3) % 4], W, K]; for (let q = 0; q < cand.length; q++) if (cand[q] !== c.a && cand[q] !== c.ia) return cand[q]; return Y; }
+if (c.ac) return tmO.startsWith('Accento') ? c.ac : hexA(c.ac, tOp);
+return c.ia.startsWith('#') ? hexA(c.ia, tOp) : c.ia;
+};
+const SETS = this.state.sets || [];
+const curSet = SETS.find((x) => x.id === this.state.iconSet) || null;
+const ICS = curSet ? curSet.icons : null;
+const setCode = (x, j) => 'S' + String(Number(x.num) || j + 1).padStart(2, '0');
+const setName = curSet ? setCode(curSet, SETS.indexOf(curSet)) + (curSet.name ? ' ' + curSet.name : '') : 'originali';
+this._icCache = this._icCache || {};
+const f1 = (v) => String(Math.round(v * 10) / 10);
+const drawn = (n, ik) => {
+if (!ICS) return null;
+const icn = ICS[n - 1];
+if (!icn || typeof icn.d !== 'string' || !/[12]/.test(icn.d) || icn.d.length !== icn.n * icn.n) return null;
+const ck = n + ik + (offOn ? 1 : 0);
+if (this._icCache[ck]) return this._icCache[ck];
+const N = icn.n, cell = 200 / N; let d0 = '', d1 = '', d2 = '';
+for (let r = 0; r < N; r++) for (let cc = 0; cc < N; cc++) {
+const v = icn.d[r * N + cc]; if (v === '0' && !offOn) continue;
+const x = cell * (cc + 0.5), y = cell * (r + 0.5); const lit = v !== '0'; let sp;
+if (ik === 'dm') { const q = cell * (lit ? 0.37 : 0.33); sp = 'M' + f1(x - q) + ' ' + f1(y) + 'a' + f1(q) + ' ' + f1(q) + ' 0 1 0 ' + f1(2 * q) + ' 0a' + f1(q) + ' ' + f1(q) + ' 0 1 0 ' + f1(-2 * q) + ' 0'; }
+else { const q = cell * (lit ? 0.76 : 0.7); sp = 'M' + f1(x - q / 2) + ' ' + f1(y - q / 2) + 'h' + f1(q) + 'v' + f1(q) + 'h' + f1(-q) + 'z'; }
+if (v === '2') d2 += sp; else if (v === '1') d1 += sp; else d0 += sp;
+}
+return (this._icCache[ck] = [d0 || 'M0 0', d1 || 'M0 0', d2 || 'M0 0']);
+};
+const isVert = (s) => String(s.fmt ?? 'Verticale').startsWith('Vert');
+const card = (s, n, on) => {
+const i = n - 1;
+const vert = isVert(s);
+const il = String(s.ill ?? 'Linee');
+const ik = il.startsWith('Pixel') ? 'px' : 'dm';
+const sk = il.startsWith('Segmenti') ? (il.includes('Moduli') ? 'mod' : il.includes('Croci') ? 'cro' : 'trat') : '';
+const sg = sk ? SEG.latDraw(SEG.FIG['v' + n], sk) : null;
+const ly = String(s.lay ?? 'Divisa · disegno sopra');
+const lk = ly.includes('sinistra') ? 'side' : ly.startsWith('Titolo') ? 'over' : (ly.includes('tutto fondo') || ly.startsWith('Disegno sopra')) ? 'under' : 'top';
+const c = String(s.scheme ?? '').startsWith('Disegno bianco') ? flV4(i) : flWh(SCH(schKey(s.scheme), i), i, String(s.scheme ?? ''), schKey(s.scheme));
+const bk = bo.startsWith('Nero') ? K : bo.startsWith('Bianco') ? W : bo.includes('disegno') ? c.a : ((lk === 'over' || lk === 'under') ? c.a : c.b);
+const split = lk === 'top' || lk === 'side';
+const fm = FM === 'fold' && !split ? 'turn' : FM;
+const tc = String(s.tcase ?? 'Come scritto');
+const cc = tc.startsWith('tutto') ? 'c-low' : tc.startsWith('TUTTO') ? 'c-up' : '';
+const tk = split && (s.ticket === true || s.ticket === 'true');
+const hw = allBorder || c.a === W || (split && c.b === W) || bk === W;
+const dr = sk ? null : drawn(n, ik);
+return {
+tn: toneOf(c, i), dOff: dr ? dr[0] : 'M0 0', dTone: dr ? dr[1] : 'M0 0', dFull: dr ? dr[2] : 'M0 0',
+fcls: ['fc', vert ? 'f-v' : 'f-h', 'l-' + lk, 'm-' + fm, tk ? 'tk' : '', s.corners === true ? 'crn' : '', cc, on ? 'on' : '', hw ? 'hw' : '', (c.a === W && c.b === W) ? 'ww' : '', s.num === false ? 'nn' : '', btl ? 'btl' : ''].filter(Boolean).join(' '),
+a: c.a, b: c.b, ia: c.ia, id: dimOf(c.a), il: c.il, ta: ink(c.a), tb: ink(c.b), bk: bk, tk: ink(bk), pf: mut(c.b),
+sp: clamp(Number(s.split ?? 56) || 56, 35, 75) + '%', ts: String(clamp(Number(s.tsize ?? 28) || 28, 14, 48)), tw: String(Number(s.tw ?? 500) || 500),
+isc: (clamp(Number(s.illScale ?? 100) || 100, 50, 140) / 100).toFixed(2), fd: fd + 's', bs: String(bs),
+sBg: sg ? sg.bg : 'M0 0', sBgSt: sg ? sg.bgSt : 'fill:none', sFg: sg ? sg.fg : 'M0 0', sFgSt: sg ? 'fill:none;stroke:var(--ia);stroke-linecap:butt;stroke-linejoin:miter;' + sg.fgW : 'fill:none',
+par: 'xMidYMid meet', ill: (dr || sk) ? '#none' : '#i-' + ik + '-' + n + (anim ? '-a' : ''),
+num: pad(n), ttl: T[i], dsc: D[i], tag: tagO.startsWith('Parola') ? KW[i] : tagO.startsWith('(Values)') ? '(Values)' : '', bcue: 'Click to close', fpr: on ? 'true' : 'false'
+};
+};
+const D0 = { split: 56, ticket: false, tw: 500, tcase: 'Come scritto', corners: false, num: true, illScale: 100 };
+const PR = [
+{ name: 'Circuit', fmt: 'Verticale', ill: 'Matrice di punti', lay: 'Divisa · disegno sopra', split: 62, scheme: 'Nero sopra, colore sotto', tsize: 28, corners: true },
+{ name: 'Circuit orizzontale', fmt: 'Orizzontale', ill: 'Matrice di punti', lay: 'Divisa · disegno a sinistra', split: 46, scheme: 'Un abbinamento per valore', tsize: 26, corners: true },
+{ name: 'Pixel', fmt: 'Verticale', ill: 'Pixel', lay: 'Titolo sopra, disegno sotto', scheme: 'Tutto colore', tsize: 26, tcase: 'tutto minuscolo' },
+{ name: 'Pixel orizzontale', fmt: 'Orizzontale', ill: 'Pixel', lay: 'Divisa · disegno sopra', split: 60, scheme: 'Colore sopra, bianco sotto', tsize: 24 },
+{ name: 'Biglietto orizzontale', fmt: 'Orizzontale', ill: 'Matrice di punti', lay: 'Divisa · disegno a sinistra', split: 50, ticket: true, scheme: 'Colori incrociati', tsize: 26, tcase: 'tutto minuscolo' },
+{ name: 'Biglietto pixel', fmt: 'Verticale', ill: 'Pixel', lay: 'Divisa · disegno sopra', split: 56, ticket: true, scheme: 'Nero sopra, colore sotto', tsize: 28, tcase: 'tutto minuscolo' },
+{ name: 'Disegno sopra', fmt: 'Verticale', ill: 'Matrice di punti', lay: 'Disegno sopra, titolo sotto', scheme: 'Nero sopra, colore sotto', tsize: 30, corners: true },
+{ name: 'Grigio maiuscolo', fmt: 'Orizzontale', ill: 'Pixel', lay: 'Divisa · disegno a sinistra', split: 42, scheme: 'Grigio + colore', tsize: 22, tw: 600, tcase: 'TUTTO MAIUSCOLO', corners: true },
+{ name: 'Tratteggio', fmt: 'Verticale', ill: 'Segmenti · Tratteggio', lay: 'Titolo sopra, disegno sotto', scheme: 'Un abbinamento per valore', tsize: 26, tcase: 'TUTTO MAIUSCOLO' },
+{ name: 'Moduli', fmt: 'Verticale', ill: 'Segmenti · Moduli', lay: 'Titolo sopra, disegno sotto', scheme: 'Un abbinamento per valore', tsize: 26, tcase: 'TUTTO MAIUSCOLO' },
+{ name: 'Croci', fmt: 'Verticale', ill: 'Segmenti · Croci', lay: 'Titolo sopra, disegno sotto', scheme: 'Un abbinamento per valore', tsize: 26, tcase: 'TUTTO MAIUSCOLO' }
+].map((s) => Object.assign({}, D0, s));
+const short = (v) => String(v ?? '').replace(' (5:7)', '').replace(' (3:2)', '');
+const capOf = (s) => {
+const bits = [short(s.fmt), s.ill, s.lay, s.scheme];
+const lk = String(s.lay ?? '');
+if (s.ticket === true && (lk.startsWith('Divisa'))) bits.push('biglietto');
+if (s.corners === true) bits.push('angoli a squadra');
+const tc = String(s.tcase ?? 'Come scritto');
+if (!tc.startsWith('Come')) bits.push(tc.startsWith('tutto') ? 'minuscolo' : 'maiuscolo');
+return bits.join(' · ');
+};
+
+/* griglia */
+const mineAll = (this.state.mine || []).filter((m) => m && m.id && m.style);
+const mV = mineAll.find((m) => Number(m.num) === VAR) || null;
+const sel = mV ? 'm:' + mV.id : 'v0';
+const custom = !mV;
+this._varFound = !!mV;
+const gfl = this.state.gflip || {};
+const noMine = { mineOn: false, renOn: false, renOff: true, renVal: '', ovOn: false, delAsk: false, delTxt: '', delCls: 'gv-a' };
+const grid = [].map((s, k) => {
+const key = 'v' + k;
+const on = key === sel;
+const g = !!gfl[key];
+const code = 'V' + String(k + 1).padStart(2, '0');
+return Object.assign(card(s, (k % 4) + 1, g), noMine, {
+gcls: 'gv-cd ' + (isVert(s) ? 'v' : 'h') + (on ? ' sel' : ''),
+code: code, cap: s.name + ' · ' + capOf(s),
+aria: 'Usa la variante ' + code + ' nel palco',
+ucls: 'btn' + (on ? ' sel' : ''), utxt: on ? '(In uso nel palco)' : 'Usa nel palco',
+use: () => this.setState({ sel: key }),
+ftxt: g ? 'Fronte' : 'Gira', flipG: () => this.toggleG(key)
+});
+});
+const mine = (this.state.mine || []).filter((m) => m && m.id && m.style);
+[].forEach((m, j) => {
+const key = 'm:' + m.id;
+const on = key === sel;
+const g = !!gfl[key];
+const code = 'M' + String(Number(m.num) || j + 1).padStart(2, '0');
+const ren = this.state.ren === m.id;
+const ask = this.state.del === m.id;
+const st = Object.assign({}, D0, m.style);
+grid.push(Object.assign(card(st, ((PR.length + j) % 4) + 1, g), {
+gcls: 'gv-cd ' + (isVert(st) ? 'v' : 'h') + (on ? ' sel' : ''),
+code: code, cap: (m.name ? m.name + ' · ' : '') + capOf(st),
+aria: 'Usa la variante ' + code + ' nel palco',
+ucls: 'btn' + (on ? ' sel' : ''), utxt: on ? '(In uso nel palco)' : 'Usa nel palco',
+use: () => this.setState({ sel: key }),
+ftxt: g ? 'Fronte' : 'Gira', flipG: () => this.toggleG(key),
+mineOn: true, renOn: ren, renOff: !ren, renVal: ren ? this.state.renVal : '',
+ren: () => this.setState({ ren: m.id, renVal: m.name || code, del: null }),
+renIn: (e) => this.setState({ renVal: e.target.value }),
+renKey: (e) => { if (e.key === 'Enter') { e.preventDefault(); this.renameMine(m, code, this.state.renVal); } else if (e.key === 'Escape') { this.setState({ ren: null }); } },
+renOk: () => this.renameMine(m, code, this.state.renVal),
+renNo: () => this.setState({ ren: null }),
+ovOn: custom, ov: () => this.overwriteMine(m, code),
+delAsk: ask, delTxt: ask ? 'Sì, elimina' : 'Elimina', delCls: 'gv-a' + (ask ? ' warn' : ''),
+del: () => { if (ask) this.removeMine(m, code); else this.setState({ del: m.id, ren: null }); },
+delNo: () => this.setState({ del: null })
+}));
+});
+
+/* stile del palco */
+const curStyle = {
+fmt: p.fmt ?? 'Verticale (5:7)', ill: p.ill ?? 'Pixel', lay: p.lay ?? 'Titolo sopra, disegno sotto', split: p.split ?? 50, ticket: p.ticket ?? false,
+scheme: p.scheme ?? 'Un abbinamento per valore', tsize: p.tsize ?? 28, tw: p.tw ?? 500, tcase: p.tcase ?? 'TUTTO MAIUSCOLO',
+corners: p.corners ?? false, num: p.num ?? true, illScale: p.illScale ?? 100
+};
+this._cur = curStyle;
+const found = sel.startsWith('m:') ? mine.find((m) => 'm:' + m.id === sel) : null;
+const idx = sel.startsWith('v') ? clamp(parseInt(sel.slice(1), 10) || 0, 0, PR.length - 1) : 0;
+const cs = custom ? curStyle : (found ? Object.assign({}, D0, found.style) : PR[idx]);
+const vert = isVert(cs);
+const ar = vert ? 1.4 : 2 / 3;
+const fw = (w) => vert ? Math.round(w * 0.64) : Math.round(w);
+const msg = this.state.msg || (custom ? '(Le varianti salvate restano in questo browser)' : 'Per salvare: Tweaks → Card nel palco → Personalizzata');
+const flips = this.state.fx || this._grow ? [] : (this.state.flip || []);
+const fxS = this.state.fx;
+this._anyFlip = flips.length > 0 || !!fxS;
+
+/* movimento: tutto guidato dallo scroll */
+const n = 4;
+const mode = String(p.mode ?? 'Arco');
+const M = mode.startsWith('Orizzontale') ? 'hor' : mode.startsWith('Ruotano') ? 'rot' : mode.startsWith('Si impilano') ? 'stk' : mode.startsWith('Ventaglio') ? 'fan' : mode.startsWith('Cilindro') ? 'cyl' : mode.startsWith('Arco') ? 'arc' : mode.startsWith('Pila diagonale') ? 'dia' : mode.startsWith('Sparse') ? 'spa' : mode.startsWith('Passano') ? 'pas' : 'pil';
+const live = M === 'rot' || M === 'stk' || M === 'fan' || M === 'cyl' || M === 'arc' || M === 'dia';
+const sparse = M === 'spa';
+const pass = M === 'pas' || mode.includes('escono del tutto');
+const spd = String(p.speed ?? 'Media');
+const unit = spd.startsWith('Breve') ? 0.7 : spd.startsWith('Accorciata') ? 0.75 : spd.startsWith('Lunga') ? 1.4 : 1;
+const unitsBy = { arc: n * 0.7 + 1, dia: n * 0.9 + 0.4, hor: n * 0.5 + 1, rot: n * 0.7 + 0.8, stk: n * 0.9 + 0.6, fan: n * 0.6 + 0.8, cyl: n * 0.6 + 0.8, spa: n * 0.35 + (pass ? 1.6 : 1.2), pas: n + 1, pil: n + 1 };
+const units = unitsBy[M];
+const editor = typeof document !== 'undefined' && document.body && document.body.hasAttribute('data-dc-editor-on') && document.body.getAttribute('data-dc-editor-tool') !== 'interact';
+const P = editor ? (M === 'hor' ? 0.4 : sparse ? 0.62 : live ? 0.45 : 1) : this.state.P;
+const vh = this.state.vh, vw = this.state.vw;
+const ease = (t) => 1 - Math.pow(1 - t, 3);
+const ease2 = (t) => t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+const rk = clamp(Number(p.rot ?? 2.5), 0, 6) / 2.5;
+const tk = clamp(Number(p.tilt ?? 100), 0, 150) / 100;
+const ROT = [-2.5, 1.8, -1.2, 2.4];
+const OY = [-10, 26, -18, 14];
+let cwN = fw(clamp(Number(p.size ?? 450) || 450, 280, 560));
+if (M === 'stk') {
+const ss = String(p.stackSize ?? 'Larga');
+const colW = (vw - 32 - 11 * 20) / 12;
+const want = ss.startsWith('Larga') ? fw(colW * 8 + 7 * 20) : ss.startsWith('Quasi') ? fw(vw - 32) : cwN;
+const maxH = vh - 140;
+cwN = Math.round(Math.min(want, maxH / ar));
+}
+const hxOn = M === 'rot' && String(p.rotStyle ?? 'Hyperiux').startsWith('Hyperiux');
+if (hxOn) {
+const big = String(p.rotSize ?? 'Come la reference').startsWith('Come');
+let w = big ? fw(vw * 0.38) : cwN;
+if (w * ar > vh * 0.62) w = vh * 0.62 / ar;
+cwN = Math.round(w);
+const gapV = clamp(Number(p.rotGap ?? 5), 1, 15) / 100 * vw;
+const padX = (vw - cwN) / 2;
+const scrollW = padX * 2 + n * cwN + (n - 1) * gapV;
+const amt = clamp(Number(p.rotAmt ?? 110), 0, 200) / 100;
+const drift = clamp(Number(p.rotDrift ?? 120), 0, 300) / 100;
+const mid = Math.floor(n / 2);
+const off = [];
+for (let i = 0; i < n; i++) off.push((i < mid ? -(mid - i) : (i - mid + 1)) * 10 * drift);
+this._hx = { on: true, editor: editor, n: n, vw: vw, w: cwN, gap: gapV, pad: padX, travel: Math.max(0, scrollW - vw), off: off, rin: -100 * amt, rout: 80 * amt, rs: Math.min(1, amt), smooth: clamp(Number(p.rotSmooth ?? 1), 0, 3) };
+} else { this._hx = { on: false }; }
+if (M === 'arc') cwN = fw(clamp(Number(p.arcSize ?? 260), 140, 460));
+if (M === 'dia') cwN = fw(clamp(Number(p.diaSize ?? 380), 220, 600));
+const chN = Math.round(cwN * ar);
+const sc = cwN / 420;
+const OX = [-150, 160, -40, 120];
+const SX = [-0.55, 0.5, -0.15, 0.58];
+const SY = [-0.22, -0.3, 0.2, 0.14];
+const SP = [1, 1.18, 0.9, 1.1];
+const covO = String(p.cover ?? 'Un terzo');
+const cov = covO.startsWith('No') ? null : covO.startsWith('Un angolo') ? [0.18, 0.45] : covO.startsWith('Metà') ? [0.5, 0.9] : [0.33, 0.75];
+const covXY = () => { const WS = 180, wW = WS * 3.1, wH = WS * 0.86, wTop = vh - 20 - wH; const left = 16 + wW * (1 - cov[0]); const top = wTop + wH * cov[1] - chN; return [left + cwN / 2 - vw / 2, top + chN / 2 - vh / 2]; };
+const gap = 20;
+const rowW = 16 + n * cwN + (n - 1) * gap + 16;
+const maxX = Math.max(0, rowW - vw);
+const blurK = clamp(Number(p.sideBlur ?? 2), 0, 8);
+const stStep = clamp(Number(p.stackStep ?? 14), 0, 40);
+const stDim = p.stackDim ?? true;
+const concave = String(p.cylDir ?? 'Concavo').startsWith('Concavo');
+const ordA = (this.state.ord || [0, 1, 2, 3]).filter((k) => k < n);
+const topI = ordA[ordA.length - 1];
+const sPos = -0.6 + P * (n - 1 + 1.2);
+const items = [];
+const isOpen = (key) => flips.indexOf(key) >= 0 || (fxS && fxS.key === key);
+const hov = (key) => (e) => this.moveBt(e, isOpen(key) ? 'Click to close' : this._cueTxt);
+
+for (let i = 0; i < n; i++) {
+let x = 0, y = 0, op = 1, z = 10 + ordA.indexOf(i), t3 = '', flt = '', sh = 0, rz = ROT[i] * rk;
+if (M === 'hor') {
+x = -vw / 2 + 16 + cwN / 2 + i * (cwN + gap);
+y = OY[i] * rk + 20;
+} else if (M === 'arc' || M === 'dia') {
+x = 0; y = 0; rz = 0; t3 = ''; z = 10;
+} else if (M === 'rot' && hxOn) {
+x = 0; y = 0; rz = 0; t3 = ''; z = 10 + (n - i);
+} else if (M === 'rot') {
+const d = i - sPos;
+const ad = Math.abs(d);
+const k = Math.sign(d) * Math.max(0, ad - 0.12) / 0.88;
+const ry = clamp(-k * 38 * tk, -70, 70);
+const rzz = -k * 6 * tk + ROT[i] * rk * 0.3;
+const tz = -Math.min(ad, 2) * 140 * tk;
+x = d * (cwN * 0.95 + gap * 3);
+y = Math.min(ad, 2) * 24 * tk + 10;
+t3 = 'translate3d(' + Math.round(x) + 'px, ' + Math.round(y) + 'px, ' + Math.round(tz) + 'px) rotateY(' + ry.toFixed(2) + 'deg) rotateZ(' + rzz.toFixed(2) + 'deg)';
+x = 0; y = 0; rz = 0;
+op = clamp(1.6 - ad * 0.45, 0, 1);
+z = 100 - Math.round(ad * 10);
+} else if (M === 'stk') {
+const ps = P * (n + 0.3);
+const tI = ease2(clamp(ps - i, 0, 1));
+let depth = 0;
+for (let j = i + 1; j < n; j++) depth += ease2(clamp(ps - j, 0, 1));
+const baseY = 24;
+const yIn = (1 - tI) * (vh / 2 + chN / 2 + 40);
+const sY = stDim ? 1 - depth * 0.045 : 1;
+y = baseY + yIn - depth * stStep - (stDim ? (chN * (1 - sY)) / 2 : 0);
+t3 = 'translate3d(0px, ' + Math.round(y) + 'px, 0px) scale(' + sY.toFixed(4) + ') rotateZ(' + (ROT[i] * rk * 0.25 * (1 - tI * 0.5)).toFixed(2) + 'deg)';
+y = 0; rz = 0;
+sh = stDim ? Math.min(0.35, depth * 0.12) : 0;
+z = 10 + i;
+} else if (M === 'fan') {
+const d = i - sPos;
+const ad = Math.abs(d);
+const a = d * 15 * tk * Math.PI / 180;
+const R = Math.max(vh * 1.4, cwN * 2.2);
+x = R * Math.sin(a);
+y = R * (1 - Math.cos(a)) + 30;
+const tz = -Math.min(ad, 2.5) * 90 * tk;
+t3 = 'translate3d(' + Math.round(x) + 'px, ' + Math.round(y) + 'px, ' + Math.round(tz) + 'px) rotateZ(' + (d * 15 * tk).toFixed(2) + 'deg) rotateY(' + (-d * 12 * tk).toFixed(2) + 'deg)';
+x = 0; y = 0; rz = 0;
+op = clamp(1.7 - ad * 0.4, 0, 1);
+flt = blurK ? 'blur(' + (Math.max(0, ad - 0.4) * blurK * 0.6).toFixed(2) + 'px)' : '';
+z = 100 - Math.round(ad * 10);
+} else if (M === 'cyl') {
+const d = i - sPos;
+const ad = Math.abs(d);
+const R = cwN * (1.35 / Math.max(0.35, tk));
+const step = 2 * Math.asin(Math.min(0.95, (cwN + gap * 2) / 2 / R));
+const a = d * step;
+const deg = a * 180 / Math.PI;
+const cx = R * Math.sin(a), cz = R * (1 - Math.cos(a));
+t3 = 'translate3d(' + Math.round(cx) + 'px, 0px, ' + Math.round(concave ? cz * 0.8 : -cz) + 'px) rotateY(' + (concave ? -deg : deg).toFixed(2) + 'deg)';
+rz = 0;
+op = clamp(1.8 - ad * 0.45, 0, 1);
+flt = blurK ? 'blur(' + (Math.max(0, ad - 0.35) * blurK).toFixed(2) + 'px)' : '';
+z = 100 - Math.round(ad * 10);
+} else if (sparse) {
+const t = Math.max(0, Math.min(2, P * units - i * 0.35));
+let rx = SX[i] * vw * 0.5, ry = SY[i] * vh * 0.5;
+if (cov && !pass && i === n - 1) { const c2 = covXY(); rx = c2[0]; ry = c2[1]; }
+const e = ease(Math.min(1, t));
+y = (1 - e) * (vh * 0.75 + ry + 300) * SP[i] + ry; x = rx;
+if (t > 1 && pass) { const e2 = ease(t - 1); y = ry - e2 * (vh * 0.75 + 320) * SP[i]; op = 1 - e2 * 0.15; }
+} else {
+const t = Math.max(0, Math.min(2, P * units - i));
+const rx = OX[i] * sc; const ry = (-40 + i * 34) * sc;
+if (t <= 1) { const e = ease(t); y = (1 - e) * (vh * 0.6 + 240) + ry * e; x = rx * e; }
+else if (pass) { const e = ease(t - 1); y = ry - e * (vh * 0.6 + 320); x = rx; op = 1 - e * 0.2; }
+else { y = ry; x = rx; }
+}
+const key = 's' + i;
+const on = flips.indexOf(key) >= 0;
+const bring = M === 'pil' || (sparse && !pass);
+const isTop = !bring || i === topI;
+items.push(Object.assign(card(cs, i + 1, on), {
+tr: Math.round(x) + 'px ' + Math.round(y) + 'px',
+r: rz.toFixed(2),
+op: op.toFixed(2),
+z: on ? z + 300 : z,
+t3: t3,
+flt: flt,
+sh: sh.toFixed(3),
+cls: 'card' + (isTop ? ' top' : '') + (live ? ' live' : '') + (hxOn ? ' hx' : '') + (M === 'dia' && (p.diaShadow ?? true) ? ' dsh' : '') + (this.state.up === i ? ' up' : '') + (on ? ' fl' : '') + (fxS && fxS.key === key ? ' fxh' : ''),
+aria: (isOpen(key) ? 'Mostra il fronte: ' : 'Leggi il valore: ') + T[i],
+pick: (e) => this.onCard(key, i, bring && !isTop, i + 1, e),
+mv: M === 'arc' ? ((e) => { this._arHover = true; hov(key)(e); }) : M === 'dia' ? ((e) => { if (this._dHov !== i) { this._dHov = i; this._diLastP = this._scrollP(); } hov(key)(e); }) : hov(key),
+lv: M === 'arc' ? (() => { this._arHover = false; this.hideBt(); }) : () => this.hideBt()
+}));
+}
+/* cilindro a strisce: solo il fronte */
+const cyStrip = M === 'cyl' && String(p.cylStyle ?? 'Curvo a strisce').startsWith('Curvo');
+let cyTiles = [], cyPersp = '1000px', cyMask = 'none', cyAxis = 52;
+if (cyStrip) {
+items.length = 0;
+const SL = 16, CAM = 1.6, AS = 1 / ar;
+const bend = clamp(Number(p.cylCurve ?? 80), 5, 85) * Math.PI / 180;
+const arcF = (CAM - 1 + Math.cos(bend)) / (2 * CAM * Math.sin(bend));
+const hPct = clamp(Number(p.cylH ?? 34), 14, 60);
+cyAxis = clamp(Number(p.cylAxis ?? 54), 30, 75);
+const gp = clamp(Number(p.cylGap ?? 6), 0, 40);
+const fdv = clamp(Number(p.cylFade ?? 12), 0, 35);
+const h = Math.min(hPct / 100 * vh * (vert ? 1.35 : 1), 0.55 * vw / AS, vh * 0.8);
+const R = vw * arcF;
+const deg = (r) => r * 180 / Math.PI;
+const unitD = deg(h / R);
+const pitch = (AS + gp / 100) * unitD;
+const limit = deg(bend) + AS * unitD / 2;
+const once = String(p.cylRow ?? 'Ripetute in loop').startsWith('Passano');
+let cols = n;
+if (!once) { const need = Math.max(2, Math.ceil((2 * limit) / pitch)); cols = Math.min(n * 3, Math.ceil(need / n) * n); }
+const mv = String(p.cylMove ?? 'Loop + lo scroll');
+const Lr = limit / pitch;
+this._cy = { on: true, n: n, editor: editor, R: Math.round(R * 100) / 100, pitch: pitch, unit: unitD, limit: limit, cols: cols, laps: 1, once: once, sMin: -Lr, sMax: n - 1 + Lr,
+  loop: !mv.startsWith('Solo scroll'), scroll: !mv.startsWith('Loop continuo'), speed: clamp(Number(p.cylSpeed ?? 4), 1, 15), center: String(p.cylText ?? 'Si piega').startsWith('Solo') };
+cyPersp = Math.round(R * CAM) + 'px';
+cyMask = fdv ? 'linear-gradient(90deg, var(--bg) 0%, transparent ' + fdv + '%, transparent ' + (100 - fdv) + '%, var(--bg) 100%)' : 'none';
+const share = AS / SL;
+const px = (v) => (Math.round(v * 100) / 100) + 'px';
+for (let t = 0; t < cols; t++) {
+const ci = (t % n) + 1;
+const slc = [];
+for (let k = 0; k < SL; k++) {
+slc.push(Object.assign(card(cs, ci, false), {
+slL: px((AS - share) / 2 * h),
+slW: k === SL - 1 ? px(share * h) : px(share * h + 1),
+slT: 'translateZ(' + px(R) + ') rotateY(' + ((AS / 2 - (k + 0.5) * share) * unitD).toFixed(4) + 'deg) translateZ(-' + px(R) + ')',
+inL: px(-k * share * h),
+tw2: px(AS * h), th2: px(h)
+}));
+}
+cyTiles.push({ i: t, left: 'calc(50% - ' + px(AS * h / 2) + ')', top: 'calc(' + cyAxis + '% - ' + px(h / 2) + ')', w: px(AS * h), h: px(h), slices: slc });
+}
+} else { this._cy = { on: false }; }
+/* Arco */
+if (M === 'arc') {
+const fill = String(p.arcCount ?? 'Ripetute').startsWith('Ripetute');
+const R = clamp(Number(p.arcRadius ?? 45), 20, 90) / 100 * vw;
+let step = clamp(Number(p.arcStep ?? 22), 8, 60);
+let cols = n;
+if (fill) { cols = Math.max(n, Math.round(360 / step / n) * n); step = 360 / cols; }
+const apex = clamp(Number(p.arcTop ?? 34), 15, 60) / 100 * vh + (vert ? chN * 0.18 : 0);
+const mvA = String(p.arcMove ?? 'A scatti · automatico');
+const stepped = mvA.startsWith('A scatti');
+const foc = String(p.arcFocus ?? 'Uguale');
+const span = 115 / step;
+this._ar = { on: true, editor: editor, fill: fill, R: R, step: step, cols: cols, cy: apex + R - vh / 2, sMin: -span, sMax: n - 1 + span,
+  loop: !mvA.startsWith('Solo scroll'), scroll: !mvA.startsWith('Loop lento'), speed: clamp(Number(p.arcSpeed ?? 5), 1, 20),
+  stepped: stepped, auto: stepped && mvA.includes('automatico'), n: n, scrollN: n * 2, pause: clamp(Number(p.arcPause ?? 1.5), 0.3, 8), dur: clamp(Number(p.arcStepDur ?? 0.6), 0, 3),
+  hoverPause: p.arcHoverPause ?? true, dim: foc.startsWith('Le altre') || foc.startsWith('Entrambe'), big: foc.startsWith('In cima') || foc.startsWith('Entrambe') };
+if (!stepped) { this._arS = null; this._arAuto = 0; }
+if (fill) {
+items.length = 0;
+for (let t = 0; t < cols; t++) {
+const key = 'a' + t;
+const on = flips.indexOf(key) >= 0;
+items.push(Object.assign(card(cs, (t % n) + 1, on), { tr: '0px 0px', r: '0', op: '1', z: 10, t3: '', flt: '', sh: '0', cls: 'card top live' + (on ? ' fl' : '') + (fxS && fxS.key === key ? ' fxh' : ''), aria: (isOpen(key) ? 'Mostra il fronte: ' : 'Leggi il valore: ') + T[t % n], pick: (e) => this.onCard(key, -1, false, (t % n) + 1, e), mv: (e) => { this._arHover = true; hov(key)(e); }, lv: () => { this._arHover = false; this.hideBt(); } }));
+}
+}
+} else { this._ar = { on: false }; }
+/* Pila diagonale */
+let dotsOn = false; const dots = [];
+if (M === 'dia') {
+const gxP = clamp(Number(p.diaGap ?? 45), 10, 100) / 100;
+this._di = { on: true, editor: editor, n: n, vw: vw, bx: -cwN * gxP * (n - 1) / 2 * 0.9, by: chN * 0.18 * (n - 1) / 2 + 20, gx: cwN * gxP, gy: chN * 0.2, gz: 140,
+  tilt: clamp(Number(p.diaTilt ?? 30), 0, 70), tiltX: clamp(Number(p.diaTilt ?? 30), 0, 70) * 0.18, vis: n, hover: p.diaHover ?? true };
+dotsOn = p.diaDots ?? true;
+for (let k = 0; k < n; k++) dots.push({ aria: 'Vai al valore ' + (k + 1) + ': ' + T[k], go: () => this._diGo(k, n) });
+} else { this._di = { on: false }; }
+const lx = M === 'hor' ? Math.round(-P * maxX) : 0;
+/* in fondo allo schermo */
+const frameNum = M === 'arc' || M === 'dia' || hxOn || cyStrip;
+let ci0 = 0;
+if (M === 'hor') ci0 = Math.round(P * (n - 1));
+else if (M === 'stk') ci0 = Math.ceil(P * (n + 0.3)) - 1;
+else if (M === 'fan' || M === 'rot' || M === 'cyl') ci0 = Math.round(sPos);
+else if (sparse) ci0 = Math.floor(P * units / 0.35);
+else ci0 = Math.floor(P * units);
+ci0 = clamp(ci0, 0, n - 1);
+this._barNumOn = p.barNum ?? true;
+const bpO = String(p.barPos ?? 'Come in About');
+const anyOpen = flips.length > 0 || !!fxS;
+/* card aperta al centro */
+let fxV = { fd: fd + 's' }, fxW = '0px', fxH = '0px', fxL = '0px', fxTop = '0px', fxT = 'none';
+if (fxS) {
+let kk = grow === -1 ? 0.7 * vh / chN : grow || 1;
+kk = Math.max(1, Math.min(kk, 0.9 * vw / cwN, 0.88 * vh / chN));
+const W2 = Math.round(cwN * kk), H2 = Math.round(chN * kk);
+fxW = W2 + 'px'; fxH = H2 + 'px'; fxL = Math.round((vw - W2) / 2) + 'px'; fxTop = Math.round((vh - H2) / 2) + 'px';
+fxT = this.state.fxOpen ? 'translate(0px, 0px) scale(1)' : 'translate(' + fxS.dx + 'px, ' + fxS.dy + 'px) scale(' + (1 / kk).toFixed(4) + ')';
+fxV = card(cs, fxS.n, !!this.state.fxOpen);
+}
+const otO = String(p.others ?? 'Si attenuano');
+const bg = String(p.bg ?? 'Chiaro').startsWith('Scuro');
+const wordOn = String(p.word ?? 'No').startsWith('Sì');
+const MN = { arc: 'Arco', dia: 'Pila diagonale', hor: 'Orizzontale', rot: 'Ruotano sulla fila', stk: 'Si impilano', fan: 'Ventaglio', cyl: 'Cilindro curvo', spa: 'Sparse', pas: 'Passano', pil: 'Impilate' };
+const FMN = { turn: 'si gira', fold: 'si piega', lift: 'si alza e si gira' };
+return {
+rootCls: ['vr', 'fvx', bg ? 'dk' : 'lt', 'ln-draw', vert ? 'cv' : 'ch'].filter(Boolean).join(' '),
+rootRef: (this._rr = this._rr || ((el) => { this._root = el; })),
+wrapRef: (this._wr = this._wr || ((el) => { this._wrap = el; })),
+laneRef: (this._lr = this._lr || ((el) => { this._lane = el; })),
+btRef: (this._br = this._br || ((el) => { this._bt = el; })),
+grid: grid,
+setBtns: [{ cls: 'ib' + (!curSet ? ' on' : ''), pr: !curSet ? 'true' : 'false', name: 'Originali', go: () => this.pickSet('orig') }].concat(SETS.map((x, j) => ({ cls: 'ib' + (curSet && curSet.id === x.id ? ' on' : ''), pr: curSet && curSet.id === x.id ? 'true' : 'false', name: setCode(x, j) + (x.name ? ' · ' + x.name : ''), go: () => this.pickSet(x.id) }))),
+barCls: 'sbar ' + (bpO.startsWith('Al centro, una sotto') ? 'col' : bpO.startsWith('Al centro') ? 'row' : 'sab'),
+barLab: (p.barLabel ?? true) ? '(Values)' : '',
+barNum: (p.barNum ?? true) ? (frameNum ? (this._barNumEl && this._barNumEl.textContent) || '(01) / (04)' : '(' + String(ci0 + 1).padStart(2, '0') + ') / (04)') : '',
+barCue: anyOpen ? 'Click to close' : cue,
+barNumRef: (this._bnr = this._bnr || ((el) => { this._barNumEl = el; })),
+stageRef: (this._sr = this._sr || ((el) => { this._stageEl = el; })),
+fxOn: !!fxS, fx: fxV, fxW: fxW, fxH: fxH, fxL: fxL, fxTop: fxTop, fxT: fxT,
+scrimCls: 'scrim' + (this.state.fxOpen ? ' in' : '') + (otO.startsWith('Si attenuano') ? ' dim' : otO.startsWith('Si sfocano') ? ' blur' : ''),
+closeFx: () => this.closeFx(),
+dotsOn: dotsOn, dots: dots, dotsRef: (this._dor = this._dor || ((el) => { this._dotsEl = el; })),
+cyOn: cyStrip, cyTiles: cyTiles, cyPersp: cyPersp, cyMask: cyMask, cyAxis: cyAxis,
+cyRef: (this._cyr = this._cyr || ((el) => { this._cyEl = el; })),
+gridCount: grid.length + (grid.length === 1 ? ' variante' : ' varianti'),
+items: items,
+lx: lx,
+persp: (M === 'cyl' ? Math.round(cwN * 2.6) : M === 'dia' ? clamp(Number(p.diaPersp ?? 1600), 600, 4000) : hxOn ? clamp(Number(p.rotPersp ?? 1000), 400, 3000) : 1400) + 'px',
+laneCls: 'lane' + (live ? ' p3' : ''),
+modeName: MN[M] + (cyStrip ? ' a strisce' : '') + (hxOn ? ' · Hyperiux' : '') + ' · clic: ' + FMN[FM] + ' · icone: ' + setName,
+count: pad(n) + ' values',
+wordCls: 'word' + (wordOn ? '' : ' off') + (P > 0.02 ? ' on' : ''),
+cw: cwN + 'px', chh: chN + 'px', car: vert ? '5 / 7' : '3 / 2',
+wrap: hxOn ? Math.round(this._hx.travel * unit * 1.4 + vh) + 'px' : 'calc(' + (Number(this.props.arcDist) ? this.props.arcDist * n / 100 : units * unit).toFixed(3) + ' * 100vh + 100vh)',
+saveOn: custom,
+save: () => this.saveMine(),
+msg: msg,
+varMissing: !this._varFound,
+varCode: 'M' + String(VAR).padStart(2, '0')
+};
+}
+}
+</script>
+</body>
+</html>
