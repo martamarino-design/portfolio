@@ -897,7 +897,7 @@ html:root body .svl:not(#v5a):not(#v5b):not(#v5c){--lo:0px!important}html:root b
 <div class="{{mainCls}}" ref="{{mainRef}}" data-k-main="1" style="position: relative; z-index: 1; background-color: #ffffff">
 
 <section class="sec hero{{secCls}}" data-tone="{{secTn}}" ref="{{heroRef}}" aria-label="Intro">
-<sc-if value="{{heroBlur}}" hint-placeholder-val="{{ false }}"><div class="hero-bl" aria-hidden="true"><img src="assets/hold.svg" alt=""></div></sc-if>
+<sc-if value="{{heroBlur}}" hint-placeholder-val="{{ false }}"><div class="hero-bl" aria-hidden="true"><img src="assets/f72d859a169d198707ceb1e991319d6c.webp" alt=""></div></sc-if>
 <sc-if value="{{ph.tl}}" hint-placeholder-val="{{ true }}"><h1 class="ph ph-tl{{phCls}}" ref="{{phRef}}" style="width: 360px; max-width: none"><span class="ph-ln"><b>Marta Marino,</b> a product designer</span><br><span class="ph-ln">with a (photo)graphic eye</span></h1></sc-if>
 <sc-if value="{{ph.mid}}" hint-placeholder-val="{{ false }}"><h1 class="ph ph-mid{{phCls}}" style="width: 645px"><span class="ph-ln"><b>Marta Marino,</b> a product designer</span><br><span class="ph-ln">with a (photo)graphic eye</span></h1></sc-if>
 <sc-if value="{{ph.ab}}" hint-placeholder-val="{{ false }}"><h1 class="ph ph-ab{{phCls}}" style="width: 317px"><span class="ph-ln"><b>Marta Marino,</b> a product designer</span><br><span class="ph-ln">with a (photo)graphic eye</span></h1></sc-if>
@@ -1749,7 +1749,7 @@ hout: () => { if (this.state.hov !== -1) this.setState({ hov: -1 }); }
 }));
 
 const P = [
-{ title: "Còr: a Material System", href: './cor.html', img: 'assets/hold.svg', pos: '50% 45%', alt: "A person holding the Fallo col còr! workshop poster in front of a brick wall", d1: 'Material Research', d2: 'Circular Design', year: '2026' },
+{ title: "Còr: a Material System", href: './cor.html', img: 'assets/9f4e72cb042d5d708fc5c75b1cce361f.webp', pos: '50% 45%', alt: "A person holding the Fallo col còr! workshop poster in front of a brick wall", d1: 'Material Research', d2: 'Circular Design', year: '2026' },
 { title: "Non Sedia", href: './non-sedia.html', img: 'assets/5337db184a725ac18af37ff8edbbb2a0.webp', pos: '50% 76%', alt: "A woman tilting Non Sedia, a black steel valet chair with an oak tray", d1: 'Furniture Design', d2: 'Product Design', year: '2024' },
 { title: "Kiwipedia", href: './kiwipedia.html', img: 'assets/f8f3d8bc5a78b11b344cf412f48f3b76.webp', pos: '50% 50%', alt: "Three Kiwipedia boxes floating among cards, pawns and kiwifruit", d1: 'Packaging Design', d2: 'Product-service Design', year: '2023' },
 { title: "Humans being Hum(ai)ns", href: './humans.html', img: 'assets/05e4ba21450d9eadede80c4e82def509.webp', pos: '50% 50%', alt: "The Humans being Hum(ai)ns installation: perforated panel, turntable and two hands holding a photograph", d1: 'Art Direction', d2: 'Storytelling', year: '2024–2025' }
@@ -1829,7 +1829,7 @@ mrSt: '--mrs: ' + ({ '0,4 s': '.4s', '0,9 s': '.9s', '1,5 s': '1.5s' }[String(pr
 mr: [
 { title: "Demetro", href: "./demetro.html", img: 'assets/74a2f3a7bbac5632f526060f094aed2f.webp' },
 { title: "The Three Faces of Munari", href: "./munari.html", img: 'assets/1b4b3294c1e7169330a91a58ec6b0232.webp' },
-{ title: "Growy", href: "./growy.html", img: 'assets/8bcb4958dacaf43e0a50c85b2fc6e1af.webp' }
+{ title: "Growy", href: "./growy.html", img: 'assets/cae4927c7caff44310f43ab7e8202c37.webp' }
 ].map((x, i) => Object.assign({}, x, { i: String(i) })),
 mwSt: '--mwn: ' + (parseInt(String(pr.mwPer ?? '4'), 10) || 4) + '; --mwar: ' + ({ '4:3': '4 / 3', '1:1': '1 / 1', '4:5': '4 / 5' }[String(pr.mwFmt ?? '3:2').slice(0, 3)] || '3 / 2') + '; --mwgi: ' + (parseInt(String(pr.mwGapI ?? '10'), 10) || 10) + 'px',
 mwCls: 'mw-vp ' + ((s) => s.startsWith('Si trascina') ? 'drag' : s.startsWith('Segue') ? 'scr' : 'auto')(String(pr.moreMove ?? '')) + ' n' + (parseInt(String(pr.mwPer ?? '4'), 10) || 4) + ({ '4:3': ' r43', '1:1': ' r11', '4:5': ' r45' }[String(pr.mwFmt ?? '3:2').slice(0, 3)] || '') + ({ '6': ' g6', '4': ' g4' }[String(parseInt(String(pr.mwGapI ?? '10'), 10))] || ''),
@@ -1838,7 +1838,7 @@ mwClick: (this._mwC = this._mwC || ((e) => { if (this._mwMoved) { e.preventDefau
 mw: ((L) => L.concat(L, L, L).map((x, i) => Object.assign({}, x, { dup: i >= L.length })).map((x) => Object.assign({}, x, { cls: 'mw-i' + (x.dup ? ' dup' : ''), tab: x.dup ? '-1' : '0' })))([
 { title: "Demetro", href: "./demetro.html", img: 'assets/74a2f3a7bbac5632f526060f094aed2f.webp', alt: "A woman in a young plantation reading the Demetro module, with Demetro beside her" },
 { title: "The Three Faces of Munari", href: "./munari.html", img: 'assets/1b4b3294c1e7169330a91a58ec6b0232.webp', alt: "A reader behind the red cover of The Three Faces of Munari, in a sunlit kitchen" },
-{ title: "Growy", href: "./growy.html", img: 'assets/8bcb4958dacaf43e0a50c85b2fc6e1af.webp', alt: "Two hands placing Growy in the soil of a raised bed, next to a lettuce" }
+{ title: "Growy", href: "./growy.html", img: 'assets/cae4927c7caff44310f43ab7e8202c37.webp', alt: "Two hands placing Growy in the soil of a raised bed, next to a lettuce" }
 ]), caps: caps, picY: picY,
 accCls: 'acc' + (st.open >= 0 ? ' has-op' : ''),
 cards: cards,

@@ -111,7 +111,7 @@ class Component extends DCLogic {
       if (m.closest('.np,.mw-vp,.val,.wid,.about,.ix-strip,.az-rt,.mm,.cx-st') || !vis(m)) return;
       const fg = m.closest('figure'), box = m.closest('.fr-box,.wk-m,.hp-ph') || (fg && fg.querySelectorAll('img,video').length > 1 ? fg : null), un = m.closest('.cg,.cb') || box || m; if (seen.has(un)) return; seen.add(un);
       const r = un.getBoundingClientRect(), full = r.width > window.innerWidth * 0.94, photo = un === m && m.tagName === 'IMG' && !/jt-gif|mx/.test(m.className);
-      const par = photo && !this._small() && (S.par === 'all' || (S.par === 'full' && full));
+      const par = photo && !m.hasAttribute('data-fermo') && !this._small() && (S.par === 'all' || (S.par === 'full' && full));
       if (S.img === 'no' && !par) return;
       add(un, 'img', { par: par, p: S.img === 'no' ? 1 : 0, st: S.img === 'no' ? 3 : 0 });
     });
@@ -197,7 +197,8 @@ class Component extends DCLogic {
     const s = u.el.style, p = u.p, I = this.S.img; let t = 0, b = 0, l = 0;
     if (u.par) {
       const q = 0.05, z = 1 + 2 * q, h = u.el.offsetHeight, vh = window.innerHeight, y = this._top(u), c = Math.max(-1, Math.min(1, ((y + h / 2) - vh / 2) / ((vh + h) / 2))), ty = -c * q * h;
-      s.transform = 'translate3d(0,' + ty.toFixed(1) + 'px,0) scale(' + z + ')';
+      /* translate semplice, non translate3d: cosi' la foto si disegna alla misura vera e resta nitida */
+      s.transform = 'translate(0,' + ty.toFixed(1) + 'px) scale(' + z + ')';
       const e = (1 - 1 / z) / 2 * 100, d = ty / h / z * 100; t = e - d; b = e + d; l = e;
     }
     const vis = 100 - t - b;
