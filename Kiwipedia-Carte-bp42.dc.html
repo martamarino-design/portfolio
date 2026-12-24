@@ -33,7 +33,9 @@ body{margin:0;background:#fff;font-family:"Aspekta",system-ui,-apple-system,"Seg
 .btn:hover .ul{text-decoration:underline}
 
 /* cerchio: mazzo di retri, carte che escono, scritta finale */
-.cl.ring .cc{transition:left var(--exd,.8s) cubic-bezier(.2,.8,.2,1),top var(--exd,.8s) cubic-bezier(.2,.8,.2,1),transform var(--exd,.8s) cubic-bezier(.2,.8,.2,1),opacity .2s ease}
+/* cerchio: posizione e rotazione in un solo transform, cosi' su telefono non scatta a fine movimento */
+.cl.ring{container-type:size;perspective:none}
+.cl.ring .cc{left:50%;top:50%;transform:translate(calc(-50% + (var(--xn) - 50) * 1cqw),calc(-50% + (var(--yn) - 50) * 1cqh)) rotate(var(--r));transition:transform var(--exd,.8s) cubic-bezier(.2,.8,.2,1),opacity .2s ease}
 .cl.ring .cc:not(.on){left:50%;top:50%;transform:translate(-50%,calc(-50% - var(--k,0) * 1px)) rotate(calc(var(--pr) * .35))}
 .cl.ring.st-tri .cc:not(.on){opacity:0}
 .stk-c{position:absolute;left:50%;top:50%;width:calc(12.5% * var(--sz,1));aspect-ratio:1404/2042;transform:translate(-50%,-50%);z-index:60;opacity:0;transition:opacity .3s ease;pointer-events:none}
@@ -50,7 +52,6 @@ body{margin:0;background:#fff;font-family:"Aspekta",system-ui,-apple-system,"Seg
 <div class="{{clCls}}" ref="{{labRef}}" style="{{clSt}}" role="img" aria-label="Kiwipedia quiz, character and challenge cards, fronts and colour-coded backs, on a dark surface">
 <sc-for list="{{cards}}" as="c" hint-placeholder-count="12"><div class="cc" style="{{c.st}}" data-i="{{c.i}}"><div class="cc-m"><div class="cc-in"><img class="cc-a" src="{{c.a}}" alt="" draggable="false"><img class="cc-b" src="{{c.b}}" alt="" draggable="false"></div></div></div></sc-for>
 <div class="stk-c" aria-hidden="true"><img class="s1" src="{{stkY}}" alt=""><img class="s2" src="{{stkR}}" alt=""><img class="s3" src="{{stkG}}" alt=""></div>
-<div class="ring-t" aria-hidden="true">27 cards, 3 colours</div>
 </div>
 </div>
 </x-dc>
@@ -202,7 +203,7 @@ list = pts.map((q) => Object.assign({}, q.c, { x: Math.round(q.x * 10) / 10, y: 
 }
 const cards = list.map((c, i) => ({
 i: String(i), a: c.a, b: c.b,
-st: "--x: " + c.x + "%; --y: " + c.y + "%; --w: " + c.w + "%; --r: " + c.r + "deg; --pr: " + (((i * 37) % 13) - 6) + "deg; --z: " + (i + 1) + "; --k: " + (key === "E" ? (i * 0.9).toFixed(1) : 0) + "; --sz: " + sz,
+st: "--x: " + c.x + "%; --y: " + c.y + "%; --xn: " + c.x + "; --yn: " + c.y + "; --w: " + c.w + "%; --r: " + c.r + "deg; --pr: " + (((i * 37) % 13) - 6) + "deg; --z: " + (i + 1) + "; --k: " + (key === "E" ? (i * 0.9).toFixed(1) : 0) + "; --sz: " + sz,
 }));
 const m = this._mode();
 const inn = String(p.inn ?? "Pop");

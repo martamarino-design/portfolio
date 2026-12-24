@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Mobile · menu e regole per telefono di tutte le pagine</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+/* regole comuni per telefono: unico posto da cambiare. Scelte di Marta, 24/12/2026 */
+.mb-b,.mb{display:none}
+.mb-b,.mb,.mb *{box-sizing:border-box;font-family:"Aspekta",system-ui,-apple-system,"Segoe UI",sans-serif}
+@media (max-width:760px){
+.mb-b{display:block;position:fixed;right:16px;top:8px;z-index:96;height:36px;padding:0 0 0 16px;margin:0;border:0;background:none;color:#fff;mix-blend-mode:difference;font-size:13px;line-height:36px;font-weight:600;letter-spacing:.03em;text-transform:uppercase;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.mb-b:focus-visible,.mb a:focus-visible{outline:2px solid currentColor;outline-offset:4px}
+.mb{display:flex;flex-direction:column;position:fixed;inset:0;z-index:95;background:#fff;color:#111;padding:16px;height:100dvh;overflow-y:auto;visibility:hidden;opacity:0;transition:opacity .3s cubic-bezier(.22,.61,.36,1),visibility 0s .3s}
+.mb.on{visibility:visible;opacity:1;transition:opacity .3s cubic-bezier(.22,.61,.36,1)}
+.mb-m{display:block;width:58px;height:15px;color:#111;flex-shrink:0}
+.mb-m svg{display:block;width:100%;height:100%;fill:currentColor}
+.mb a{color:inherit;text-decoration:none}
+.mb-l{list-style:none;margin:auto 0;padding:40px 0}
+.mb-l a{display:block;padding:7px 0;font-size:45px;line-height:1.05;font-weight:450;letter-spacing:-.025em}
+.mb-l a.is{color:#767676}
+.mb-f{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:0 16px;align-items:end;border-top:1px solid rgba(17,17,17,.16);padding-top:10px;flex-shrink:0;font-size:13px;line-height:1.3;font-weight:600;letter-spacing:.03em}
+.mb-f a{display:block;padding:6px 0;text-transform:uppercase}
+.mb-t{color:#767676;padding:6px 0;font-variant-numeric:tabular-nums;white-space:nowrap}
+html.mb-lock,html.mb-lock body{overflow:hidden!important}
+html:has(.rm.op) .mb-b{display:none}
+/* barra: restano monogramma e Menu */
+html:root body .nav-links:not(#t1):not(#t2):not(#t3):not(#t4):not(#t5):not(#t6),html:root body .nav .ck:not(#t1):not(#t2):not(#t3):not(#t4):not(#t5):not(#t6),html:root body .nav .mm-ck:not(#t1):not(#t2):not(#t3):not(#t4):not(#t5):not(#t6),html:root body .mm-ck:not(#t1):not(#t2):not(#t3):not(#t4):not(#t5):not(#t6){display:none!important}
+/* testi grandi */
+html:root body .sec-t .big:not(#t1):not(#t2):not(#t3):not(#t4):not(#t5):not(#t6),html:root body .sec-t .big .w:not(#t1):not(#t2):not(#t3):not(#t4):not(#t5):not(#t6),html:root body .ab-p:not(#t1):not(#t2):not(#t3):not(#t4):not(#t5):not(#t6),html:root body .ab-p .w:not(#t1):not(#t2):not(#t3):not(#t4):not(#t5):not(#t6),html:root body .ap-st:not(#t1):not(#t2):not(#t3):not(#t4):not(#t5):not(#t6),html:root body .ap-st .w:not(#t1):not(#t2):not(#t3):not(#t4):not(#t5):not(#t6),html:root body .mo-p:not(#t1):not(#t2):not(#t3):not(#t4):not(#t5):not(#t6),html:root body .mo .mo-p .w:not(#t1):not(#t2):not(#t3):not(#t4):not(#t5):not(#t6){font-size:24px!important;line-height:1.18!important;letter-spacing:-.012em!important}
+html:root body .big .sup:not(#t1):not(#t2):not(#t3):not(#t4):not(#t5):not(#t6),html:root body .ab-p sup:not(#t1):not(#t2):not(#t3):not(#t4):not(#t5):not(#t6),html:root body .ap-st sup:not(#t1):not(#t2):not(#t3):not(#t4):not(#t5):not(#t6){font-size:11px!important}
+html:root body .ttl:not(#t1):not(#t2):not(#t3):not(#t4):not(#t5):not(#t6){align-items:last baseline!important;gap:16px!important}
+html:root body .ttl h1:not(#t1):not(#t2):not(#t3):not(#t4):not(#t5):not(#t6){font-size:30px!important;line-height:1.06!important}
+html:root body .ttl .yr:not(#t1):not(#t2):not(#t3):not(#t4):not(#t5):not(#t6){align-self:last baseline!important;flex-shrink:0!important;padding:0!important;margin:0 0 0 auto!important;transform:none!important}
+/* tra testo e immagine c'e' meno vuoto */
+html:root body .sec:not(.sec-ov) .sec-in:not(#t1):not(#t2):not(#t3):not(#t4):not(#t5):not(#t6){padding-bottom:64px!important}
+html:root body .np2-n .nt-rec p:not(#t1):not(#t2):not(#t3):not(#t4):not(#t5):not(#t6){font-size:16px!important;line-height:1.35!important;letter-spacing:-.01em!important}
+/* tabella del progetto: righe della stessa altezza */
+html:root body .mrows > div:not(#t1):not(#t2):not(#t3):not(#t4):not(#t5):not(#t6){padding:14px 0!important;min-height:0!important;align-items:baseline!important}
+html:root body .mrows .mr-l:not(#t1):not(#t2):not(#t3):not(#t4):not(#t5):not(#t6){min-height:0!important;margin:0!important;padding:0!important;row-gap:8px!important}
+html:root body .mrows .mr-l .btn:not(#t1):not(#t2):not(#t3):not(#t4):not(#t5):not(#t6){min-height:0!important;height:auto!important;padding:0!important;margin:0!important;line-height:1.3!important}
+/* copertine verticali */
+html:root body .cover img:not(#t1):not(#t2):not(#t3):not(#t4):not(#t5):not(#t6){width:100%!important;height:auto!important;min-height:0!important;aspect-ratio:3 / 4!important;object-fit:cover!important}
+html:root body .cover img[alt^="Growy standing"]:not(#t1):not(#t2):not(#t3):not(#t4):not(#t5):not(#t6){object-position:66% 50%!important}
+html:root body .cover img[alt^="Demetro standing"]:not(#t1):not(#t2):not(#t3):not(#t4):not(#t5):not(#t6){aspect-ratio:3 / 4.5!important;margin-bottom:-16.7vw!important}
+html:root body .cover:has(img[alt^="Demetro standing"]):not(#t1):not(#t2):not(#t3):not(#t4):not(#t5):not(#t6){position:relative!important}
+/* note: sempre a tutta larghezza, una sotto l'altra */
+html:root body .n-map-c:not(#t1):not(#t2):not(#t3):not(#t4):not(#t5):not(#t6),html:root body .free > .nt:not(#t1):not(#t2):not(#t3):not(#t4):not(#t5):not(#t6),html:root body .free > .dm-uc:not(#t1):not(#t2):not(#t3):not(#t4):not(#t5):not(#t6),html:root body .np2-n .dm-ns:not(#t1):not(#t2):not(#t3):not(#t4):not(#t5):not(#t6),html:root body .np2-n .dm-st:not(#t1):not(#t2):not(#t3):not(#t4):not(#t5):not(#t6),html:root body .gj-ns:not(#t1):not(#t2):not(#t3):not(#t4):not(#t5):not(#t6),html:root body .gj-ns .gj-s:not(#t1):not(#t2):not(#t3):not(#t4):not(#t5):not(#t6){grid-column:1 / -1!important;width:auto!important;max-width:none!important;position:static!important;margin-left:0!important;margin-right:0!important}
+html:root body .nt3:not(#t1):not(#t2):not(#t3):not(#t4):not(#t5):not(#t6){row-gap:24px!important}
+html:root body .n-map-c:not(#t1):not(#t2):not(#t3):not(#t4):not(#t5):not(#t6),html:root body .free > .nt:not(#t1):not(#t2):not(#t3):not(#t4):not(#t5):not(#t6){padding-left:0!important;padding-right:0!important}
+html:root body .nt:not(#t1):not(#t2):not(#t3):not(#t4):not(#t5):not(#t6),html:root body .nt-b:not(#t1):not(#t2):not(#t3):not(#t4):not(#t5):not(#t6),html:root body .nt-b p:not(#t1):not(#t2):not(#t3):not(#t4):not(#t5):not(#t6),html:root body .nt-h:not(#t1):not(#t2):not(#t3):not(#t4):not(#t5):not(#t6){width:auto!important;max-width:none!important}
+html:root body .fr-side .nt:not(#t1):not(#t2):not(#t3):not(#t4):not(#t5):not(#t6),html:root body .gj-ns .nt:not(#t1):not(#t2):not(#t3):not(#t4):not(#t5):not(#t6){padding-left:6px!important;padding-right:6px!important}
+html:root body .gj-ns .gj-s:not(#t1):not(#t2):not(#t3):not(#t4):not(#t5):not(#t6){padding:0!important;margin:0 0 24px!important}
+/* immagini: solo 16:9 e 8:9 */
+html:root body .h-full:not(#t1):not(#t2):not(#t3):not(#t4):not(#t5):not(#t6),html:root body .h-full :is(img,video):not(#t1):not(#t2):not(#t3):not(#t4):not(#t5):not(#t6){height:auto!important;min-height:0!important;aspect-ratio:16 / 9!important}
+html:root body .row2.h-pair > :is(img,video):not(#t1):not(#t2):not(#t3):not(#t4):not(#t5):not(#t6){height:auto!important;min-height:0!important;aspect-ratio:8 / 9!important}
+/* gallerie */
+html:root body .mw-vp .mw-i img:not(#t1):not(#t2):not(#t3):not(#t4):not(#t5):not(#t6){width:68vw!important}
+html:root body .ix-ph:not(#t1):not(#t2):not(#t3):not(#t4):not(#t5):not(#t6){width:calc(68vw + 10px)!important;box-sizing:border-box!important}
+html:root body .ix-pm:not(#t1):not(#t2):not(#t3):not(#t4):not(#t5):not(#t6){width:68vw!important}
+html:root body .ix-strip:not(#t1):not(#t2):not(#t3):not(#t4):not(#t5):not(#t6){overflow-x:auto!important;overscroll-behavior-x:contain!important}
+html:root body .ix-tr:not(#t1):not(#t2):not(#t3):not(#t4):not(#t5):not(#t6){animation:none!important}
+html:root body .ix-ph.dup:not(#t1):not(#t2):not(#t3):not(#t4):not(#t5):not(#t6){display:none!important}
+/* Index: titolo e numero sopra, discipline e anno sotto */
+html:root body .ix-h:not(#t1):not(#t2):not(#t3):not(#t4):not(#t5):not(#t6){display:grid!important;grid-template-columns:minmax(0,1fr) auto!important;column-gap:16px!important;row-gap:10px!important;padding:28px 0 16px!important}
+html:root body .ix-t:not(#t1):not(#t2):not(#t3):not(#t4):not(#t5):not(#t6){grid-column:1!important;grid-row:1!important;font-size:24px!important;line-height:1.1!important}
+html:root body .ix-n:not(#t1):not(#t2):not(#t3):not(#t4):not(#t5):not(#t6){grid-column:2!important;grid-row:1!important;justify-self:end!important}
+html:root body .ix-d:not(#t1):not(#t2):not(#t3):not(#t4):not(#t5):not(#t6){grid-column:1!important;grid-row:2!important;white-space:normal!important;line-height:1.3!important}
+html:root body .ix-y:not(#t1):not(#t2):not(#t3):not(#t4):not(#t5):not(#t6){grid-column:2!important;grid-row:2!important;justify-self:end!important;white-space:nowrap!important;line-height:1.3!important}
+/* Index: apertura piu' corta */
+html:root body .hero:has(h1.hp):not(#t1):not(#t2):not(#t3):not(#t4):not(#t5):not(#t6){height:46svh!important;min-height:260px!important;justify-content:flex-end!important;padding-bottom:40px!important}
+html:root body .hero h1.hp:not(#t1):not(#t2):not(#t3):not(#t4):not(#t5):not(#t6){grid-column:1 / -1!important;margin:0!important;width:auto!important;max-width:none!important;white-space:normal!important;font-size:24px!important;line-height:1.18!important}
+html:root body .hero h1.hp .hp-br:not(#t1):not(#t2):not(#t3):not(#t4):not(#t5):not(#t6){display:none!important}
+/* Values: una serie sola, in attesa della soluzione definitiva */
+html:root body .val .lane > .card:nth-of-type(n+5):not(#t1):not(#t2):not(#t3):not(#t4):not(#t5):not(#t6){display:none!important}
+/* Home */
+html:root body .sec.hero:has(.mm-slot):not(#t1):not(#t2):not(#t3):not(#t4):not(#t5):not(#t6){height:100svh!important;min-height:480px!important}
+html:root body .hero .ph-tl:not(#t1):not(#t2):not(#t3):not(#t4):not(#t5):not(#t6),html:root body .hero .ph-tl .ph-ln:not(#t1):not(#t2):not(#t3):not(#t4):not(#t5):not(#t6),html:root body .hero .ph-tl .ph-ln *:not(#t1):not(#t2):not(#t3):not(#t4):not(#t5):not(#t6){font-size:min(20px,4.9vw)!important}
+html:root body .wk-grid:not(#t1):not(#t2):not(#t3):not(#t4):not(#t5):not(#t6),html:root body .gr:not(#t1):not(#t2):not(#t3):not(#t4):not(#t5):not(#t6){grid-template-columns:minmax(0,1fr)!important;row-gap:48px!important}
+html:root body .wk-grid .wk:not(#t1):not(#t2):not(#t3):not(#t4):not(#t5):not(#t6),html:root body .gr .wk:not(#t1):not(#t2):not(#t3):not(#t4):not(#t5):not(#t6){grid-column:1 / -1!important;width:100%!important;margin:0!important}
+html:root body .wk-c:not(#t1):not(#t2):not(#t3):not(#t4):not(#t5):not(#t6){display:grid!important;grid-template-columns:minmax(0,1fr) auto!important;column-gap:16px!important;row-gap:4px!important}
+html:root body .wk-t:not(#t1):not(#t2):not(#t3):not(#t4):not(#t5):not(#t6){grid-column:1!important;grid-row:1!important}
+html:root body .wk-y:not(#t1):not(#t2):not(#t3):not(#t4):not(#t5):not(#t6){grid-column:2!important;grid-row:1!important;justify-self:end!important;white-space:nowrap!important}
+html:root body .wk-d:not(#t1):not(#t2):not(#t3):not(#t4):not(#t5):not(#t6){grid-column:1 / -1!important;grid-row:2!important}
+html:root body .wk-d br:not(#t1):not(#t2):not(#t3):not(#t4):not(#t5):not(#t6){display:none!important}
+html:root body .wk-d .sc-interp + br + .sc-interp:not(#t1):not(#t2):not(#t3):not(#t4):not(#t5):not(#t6)::before{content:", "!important}
+html:root body .about .ab-l:not(#t1):not(#t2):not(#t3):not(#t4):not(#t5):not(#t6),html:root body .ap > h2.sl:not(#t1):not(#t2):not(#t3):not(#t4):not(#t5):not(#t6),html:root body .mo > h2.sl:not(#t1):not(#t2):not(#t3):not(#t4):not(#t5):not(#t6){position:static!important;margin:0 0 20px!important}
+html:root body .about .ab-p:not(#t1):not(#t2):not(#t3):not(#t4):not(#t5):not(#t6),html:root body .ap .ap-st:not(#t1):not(#t2):not(#t3):not(#t4):not(#t5):not(#t6),html:root body .mo .mo-p:not(#t1):not(#t2):not(#t3):not(#t4):not(#t5):not(#t6){text-indent:0!important;margin-top:0!important}
+html:root body .sl-pc:not(#t1):not(#t2):not(#t3):not(#t4):not(#t5):not(#t6){display:block!important}
+html:root body .sl-pc .sl-tx:not(#t1):not(#t2):not(#t3):not(#t4):not(#t5):not(#t6){width:auto!important;max-width:none!important;margin:0!important}
+html:root body .sl-ls:not(#t1):not(#t2):not(#t3):not(#t4):not(#t5):not(#t6){grid-template-columns:repeat(2,minmax(0,1fr))!important;column-gap:20px!important;row-gap:8px!important}
+html:root body .sl-ls li:not(#t1):not(#t2):not(#t3):not(#t4):not(#t5):not(#t6){overflow-wrap:break-word!important}
+/* About: frase con rientro, dati subito sotto */
+html:root body .mn .mn-hd .ab-p:not(#t1):not(#t2):not(#t3):not(#t4):not(#t5):not(#t6){text-indent:25%!important;margin:0!important}
+html:root body .mn .mn-hd:not(#t1):not(#t2):not(#t3):not(#t4):not(#t5):not(#t6),html:root body .mn .ab-pw:not(#t1):not(#t2):not(#t3):not(#t4):not(#t5):not(#t6){margin-bottom:0!important}
+html:root body .mn .mn-sp .mn-info:not(#t1):not(#t2):not(#t3):not(#t4):not(#t5):not(#t6){margin-top:40px!important;padding-top:0!important}
+/* Approach: icona quadrata intera, testo accanto */
+html:root body .ap .az-wr:not(#t1):not(#t2):not(#t3):not(#t4):not(#t5):not(#t6){grid-template-columns:112px minmax(0,1fr)!important;grid-template-rows:auto 1fr!important;column-gap:16px!important;padding:14px 0 18px!important;align-items:start!important}
+html:root body .ap .az-wr .az-rt:not(#t1):not(#t2):not(#t3):not(#t4):not(#t5):not(#t6){grid-column:1!important;grid-row:1 / span 2!important;aspect-ratio:1 / 1!important;height:auto!important;width:100%!important;padding:8%!important;align-self:start!important}
+html:root body .ap .az-wr .az-rh:not(#t1):not(#t2):not(#t3):not(#t4):not(#t5):not(#t6){grid-column:2!important;grid-row:1!important;height:auto!important;gap:6px!important;justify-content:flex-start!important;padding:0!important}
+html:root body .ap .az-wr > .az-p:not(#t1):not(#t2):not(#t3):not(#t4):not(#t5):not(#t6){grid-column:2!important;grid-row:2!important;padding:8px 0 0!important;align-self:start!important}
+/* Cor: niente cornice grigia dove c'e' gia' una foto o un video */
+html:root body .fr.tk .fr-box:not(#t1):not(#t2):not(#t3):not(#t4):not(#t5):not(#t6),html:root body .fr-box.wide:has(.col2):not(#t1):not(#t2):not(#t3):not(#t4):not(#t5):not(#t6),html:root body .gj-fu .fr-box:not(#t1):not(#t2):not(#t3):not(#t4):not(#t5):not(#t6){padding:0!important;background:none!important}
+html:root body .fr.tk .tk-b:not(#t1):not(#t2):not(#t3):not(#t4):not(#t5):not(#t6),html:root body .fr.tk .tk-b video:not(#t1):not(#t2):not(#t3):not(#t4):not(#t5):not(#t6){width:100%!important;height:auto!important;aspect-ratio:8 / 9!important;margin:0!important}
+html:root body .fr-box.wide .col2:not(#t1):not(#t2):not(#t3):not(#t4):not(#t5):not(#t6){display:grid!important;grid-template-columns:minmax(0,1fr)!important;gap:10px!important}
+html:root body .fr-box.wide .col2 .cg:not(#t1):not(#t2):not(#t3):not(#t4):not(#t5):not(#t6),html:root body .fr-box.wide .col2 .cg > *:not(#t1):not(#t2):not(#t3):not(#t4):not(#t5):not(#t6){aspect-ratio:8 / 9!important;height:auto!important;width:100%!important}
+html:root body .fr-box.wide .col2 .cb:not(#t1):not(#t2):not(#t3):not(#t4):not(#t5):not(#t6),html:root body .fr-box.wide .col2 .cb > *:not(#t1):not(#t2):not(#t3):not(#t4):not(#t5):not(#t6){aspect-ratio:16 / 9!important;height:auto!important;width:100%!important;transform:none!important}
+html:root body .gj-fu .fr-box :is(video,img):not(#t1):not(#t2):not(#t3):not(#t4):not(#t5):not(#t6){width:100%!important;height:auto!important;aspect-ratio:8 / 9!important;object-fit:cover!important}
+/* Cor: ciclo di vita a tutta cornice */
+html:root body .fr.lc .fr-box:not(#t1):not(#t2):not(#t3):not(#t4):not(#t5):not(#t6){padding:0!important;aspect-ratio:8 / 9!important;display:block!important}
+html:root body .fr.lc .fr-box .mx:not(#t1):not(#t2):not(#t3):not(#t4):not(#t5):not(#t6){width:100%!important;height:100%!important;max-width:none!important;max-height:none!important;object-fit:contain!important}
+/* schemi: grandi, si scorrono di lato */
+html:root body figure.dm-dg:not(#t1):not(#t2):not(#t3):not(#t4):not(#t5):not(#t6),html:root body figure.dg:not(#t1):not(#t2):not(#t3):not(#t4):not(#t5):not(#t6),html:root body figure.an-w:not(#t1):not(#t2):not(#t3):not(#t4):not(#t5):not(#t6){height:360px!important;margin:0!important;aspect-ratio:auto!important;overflow-x:auto!important;overflow-y:hidden!important;-webkit-overflow-scrolling:touch!important;scrollbar-width:none!important}
+html:root body figure.dm-dg > svg:not(#t1):not(#t2):not(#t3):not(#t4):not(#t5):not(#t6),html:root body figure.dg > svg:not(#t1):not(#t2):not(#t3):not(#t4):not(#t5):not(#t6),html:root body figure.an-w > svg:not(#t1):not(#t2):not(#t3):not(#t4):not(#t5):not(#t6){width:640px!important;height:360px!important;max-width:none!important}
+/* Read more: titolo a tutta larghezza */
+html:root body .pn .st:not(#t1):not(#t2):not(#t3):not(#t4):not(#t5):not(#t6),html:root body .pn .st *:not(#t1):not(#t2):not(#t3):not(#t4):not(#t5):not(#t6){font-size:24px!important;line-height:1.18!important;letter-spacing:-.012em!important}
+html:root body .pn .st:not(#t1):not(#t2):not(#t3):not(#t4):not(#t5):not(#t6){grid-column:1 / -1!important;max-width:none!important;width:auto!important;margin-bottom:48px!important}
+/* footer: le pagine sono gia' nel menu */
+html:root body nav.k-c7:not(#t1):not(#t2):not(#t3):not(#t4):not(#t5):not(#t6){display:none!important}
+html:root body .cover:has(img[alt^="Demetro standing"]):not(#t1):not(#t2):not(#t3):not(#t4):not(#t5):not(#t6)::after{content:"With Distributed Design and Polifactory. Co-funded by the European Union.";display:block;position:relative;z-index:1;background:#fff;padding:10px 16px 0;min-height:16.7vw;box-sizing:border-box;font-size:11px;line-height:1.3;font-weight:500;color:#767676}
+}
+@media (max-width:760px) and (prefers-reduced-motion:reduce){.mb,.mb.on{transition:none}}
+</style>
+</helmet>
+<button type="button" class="mb-b" data-k-nav="1" ref="{{bRef}}" onClick="{{toggle}}" onKeyDown="{{key}}" aria-expanded="{{exp}}" aria-controls="mb-menu">{{label}}</button>
+<div class="{{cls}}" id="mb-menu" ref="{{mRef}}" role="dialog" aria-modal="true" aria-label="Menu" onKeyDown="{{key}}">
+<a class="mb-m" href="./" onClick="{{shut}}" aria-label="Marta Marino, home"><svg viewBox="0 0 392 100" aria-hidden="true"><path d="M0 0H14.73V100H0Z M85.27 0H100V100H85.27Z M0 0H16.47L58.24 100H41.76Z M83.53 0H100L58.24 100H41.76Z M116 43.15H276V56.85H116Z M292 0H306.73V100H292Z M377.27 0H392V100H377.27Z M292 0H308.47L350.24 100H333.76Z M375.53 0H392L350.24 100H333.76Z"></path></svg></a>
+<ul class="mb-l"><li><a class="{{cHome}}" href="./" onClick="{{shut}}">Home</a></li><li><a class="{{cIndex}}" href="./works.html" onClick="{{shut}}">Index</a></li><li><a class="{{cAbout}}" href="./about.html" onClick="{{shut}}">About</a></li><li><a href="#contact" onClick="{{contact}}">Get in touch</a></li></ul>
+<div class="mb-f"><div><a href="mailto:martamarino.design@gmail.com">E-mail</a><a href="https://www.linkedin.com/in/marta-marino-401014255/" target="_blank" rel="noopener">LinkedIn</a><a href="https://www.instagram.com/rtamarino.design/" target="_blank" rel="noopener">Instagram</a></div><div class="mb-t">Milan, {{time}}</div></div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{}">
+class Component extends DCLogic {
+  constructor(p) {
+    super(p);
+    this.state = { open: false, time: this._time() };
+    this._b = (e) => { this._be = e; }; this._m = (e) => { this._me = e; };
+    this._toggle = () => this._set(!this.state.open);
+    this._shut = () => this._set(false);
+    /* prima si chiude il menu, poi si scorre al footer */
+    this._contact = (e) => { e.preventDefault(); this._set(false); setTimeout(() => { const c = document.getElementById('contact'); if (c) c.scrollIntoView({ block: 'start' }); }, 60); };
+    this._key = (e) => {
+      if (e.key === 'Escape') { this._set(false); return; }
+      if (e.key !== 'Tab' || !this._me) return;
+      const a = [this._be].concat([...this._me.querySelectorAll('a')]), i = a.indexOf(document.activeElement);
+      if (!e.shiftKey && i === a.length - 1) { e.preventDefault(); a[0].focus(); }
+      if (e.shiftKey && i === 1) { e.preventDefault(); a[0].focus(); }
+    };
+    this._rs = () => { if (this.state.open && window.innerWidth > 760) this._set(false); };
+  }
+  _time() { try { return new Intl.DateTimeFormat('en-GB', { hour: '2-digit', minute: '2-digit', timeZone: 'Europe/Rome' }).format(new Date()); } catch (e) { return ''; } }
+  _set(v) {
+    if (v === this.state.open) return;
+    this.setState({ open: v, time: this._time() }); document.documentElement.classList.toggle('mb-lock', v);
+    if (!v && this._be && this._me && this._me.contains(document.activeElement)) this._be.focus({ preventScroll: true });
+  }
+  componentDidMount() { window.addEventListener('resize', this._rs); this._i = setInterval(() => { if (this.state.open) this.setState({ time: this._time() }); }, 20000); this._ps = () => this._set(false); window.addEventListener('pageshow', this._ps); }
+  componentWillUnmount() { window.removeEventListener('resize', this._rs); window.removeEventListener('pageshow', this._ps); clearInterval(this._i); document.documentElement.classList.remove('mb-lock'); }
+  renderVals() {
+    const o = this.state.open, g = String((this.props || {}).page || '');
+    const c = (n) => (n === g ? 'is' : '');
+    return { bRef: this._b, mRef: this._m, toggle: this._toggle, shut: this._shut, contact: this._contact, key: this._key, exp: o ? 'true' : 'false', label: o ? 'Close' : 'Menu', cls: 'mb' + (o ? ' on' : ''), time: this.state.time, cHome: c('Home'), cIndex: c('Index'), cAbout: c('About') };
+  }
+}
+</script>
+</body>
+</html>

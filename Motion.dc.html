@@ -132,7 +132,7 @@ class Component extends DCLogic {
   _clear(u) {
     if (u.own) { u.own.style.borderBottomColor = ''; u.el.remove(); return; }
     if (u.t === 'row') { const q = u.el.style; q.removeProperty('border-' + u.side + '-color'); q.background = ''; q.transition = ''; if (u.ps) u.el.removeAttribute('data-ml-ln'); return; }
-    if (u.dash) u.el.style.transformBox = ''; if (u.ps) u.el.removeAttribute('data-ml-ln'); const s = u.el.style; ['opacity', 'transform', 'transformOrigin', 'clipPath', 'borderTopColor', 'borderBottomColor', 'background', 'willChange', 'transition'].forEach((k) => { s[k] = ''; }); }
+    if (u.dash) u.el.style.transformBox = ''; if (u.ps) u.el.removeAttribute('data-ml-ln'); const s = u.el.style; ['opacity', 'transform', 'transformOrigin', 'clipPath', 'borderTopColor', 'borderBottomColor', 'background', 'willChange', 'transition'].forEach((k) => { if (k === 'background' && u.t === 'img') return; /* lo sfondo degli schemi resta */ s[k] = ''; }); }
   _reset() { (this.U || []).forEach((u) => { if (u.an) u.an.forEach((a) => { try { a.cancel(); } catch (e) {} }); if (u.back) u.back(); u.dead = true; this._clear(u); }); this.U = []; }
   _again() { this._reset(); this._collect(); this._check(); this._par(); }
 
