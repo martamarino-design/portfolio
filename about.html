@@ -1183,6 +1183,7 @@ html:root body .xa.mnbio-l #bio .ab-nt{grid-column:1 / span 6!important}
 /* Background · colonne in piccolo, misure del design system (etichette CV 13/550/1,3/+0,03 maiuscolo · righe elenco 13/550/1,3/-0,01 · scala 20/40/80/160) */
 .jk{padding:40px 0 160px;row-gap:40px;align-items:start}
 .jk-c{grid-column:span 3}
+.jk-t,.jk-y{display:none}
 .jk-h{margin:0 0 20px;font-size:13px;line-height:1.3;font-weight:550;letter-spacing:.03em;text-transform:uppercase;color:var(--fg);display:flex;gap:6px;align-items:baseline}
 .jk-h .n{color:var(--mu);font-variant-numeric:tabular-nums}
 .jk-l{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:20px;font-size:13px;line-height:1.3;font-weight:550;letter-spacing:-.01em}
@@ -1387,7 +1388,7 @@ html:root body .ic[data-i="play"] i{font-size:.8em}
 <div class="{{bgHdCls}}"><h2 class="hk">Background</h2><a href="#" class="hk" download=""><span class="ic" data-i="down" aria-hidden="true"><span><i>↓</i><i>↓</i></span></span><span class="ul">Download full CV</span></a></div>
 <div class="rule"></div>
 <sc-if value="{{cvJk}}" hint-placeholder-val="{{ false }}"><div class="g12 jk jk-{{jkV}}">
-<sc-for list="{{jkCols}}" as="g" hint-placeholder-count="4"><div class="jk-c"><h3 class="jk-h"><span class="t">{{g.label}}</span> <span class="n">{{g.count}}</span></h3><ul class="jk-l"><sc-for list="{{g.items}}" as="r" hint-placeholder-count="3"><li><span class="a">{{r.a}}</span><span class="b">{{r.b}}</span></li></sc-for></ul></div></sc-for>
+<sc-for list="{{jkCols}}" as="g" hint-placeholder-count="4"><div class="{{g.cls}}"><h3 class="jk-h"><span class="t">{{g.label}}</span> <span class="n">{{g.count}}</span><button type="button" class="jk-t" aria-expanded="{{g.exp}}" aria-label="{{g.label}}" onClick="{{g.tap}}"></button></h3><ul class="jk-l"><sc-for list="{{g.items}}" as="r" hint-placeholder-count="3"><li><span class="a">{{r.a}}</span><span class="b">{{r.bt}}<span class="by">{{r.bs}}</span></span><span class="jk-y">{{r.y}}</span></li></sc-for></ul></div></sc-for>
 </div></sc-if>
 <sc-if value="{{cvAcc}}" hint-placeholder-val="{{ true }}">
 <div class="{{ctaCls}}" style="{{ctaStyle}}">
@@ -2693,7 +2694,9 @@ v.mnPwS = '';
 v.cvb3 = CVB3;
 if (jk || CVB3) {
   const cv = v.cv || [];
-  v.jkCols = cv.map((g) => ({ label: String(g.label || '').replace(/\n/g, ' '), count: g.count, items: (g.trows || []).map((r) => ({ a: r.a, b: r.y ? [r.b, r.y].filter(Boolean).join(', ') : r.b })) }));
+  /* telefono: tendine indipendenti, la prima parte aperta; gli anni vanno a destra. Al computer resta tutto come prima */
+  const jo = this.state.jkO || { 0: true };
+  v.jkCols = cv.map((g, gi) => ({ label: String(g.label || '').replace(/\n/g, ' '), count: g.count, cls: 'jk-c' + (jo[gi] ? ' op' : ''), exp: jo[gi] ? 'true' : 'false', tap: () => this.setState((s) => { const q = s.jkO || { 0: true }; return { jkO: { ...q, [gi]: !q[gi] } }; }), items: (g.trows || []).map((r) => ({ a: r.a, b: r.y ? [r.b, r.y].filter(Boolean).join(', ') : r.b, bt: r.b || r.y || '', bs: r.b && r.y ? ', ' + r.y : '', y: r.b && r.y ? r.y : '' })) }));
 }
 if (jk) { v.cvJk = true; v.jkV = jv; v.cvTab = false; v.cvAcc = false; v.cvOld = false; } else { v.cvJk = false; v.jkV = 'c'; }
 return v;

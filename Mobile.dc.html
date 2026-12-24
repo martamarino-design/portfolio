@@ -13,19 +13,20 @@
 .mb-b,.mb{display:none}
 .mb-b,.mb,.mb *{box-sizing:border-box;font-family:"Aspekta",system-ui,-apple-system,"Segoe UI",sans-serif}
 @media (max-width:760px){
-.mb-b{display:block;position:fixed;right:16px;top:8px;z-index:96;height:36px;padding:0 0 0 16px;margin:0;border:0;background:none;color:#fff;mix-blend-mode:difference;font-size:13px;line-height:36px;font-weight:600;letter-spacing:.03em;text-transform:uppercase;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.mb-b{display:block;position:fixed;right:4px;top:0;z-index:96;height:47px;min-width:44px;padding:0 12px;margin:0;border:0;background:none;color:#fff;mix-blend-mode:difference;font-size:20.5px;line-height:47px;font-weight:500;letter-spacing:-.02em;cursor:pointer;-webkit-tap-highlight-color:transparent}
 .mb-b:focus-visible,.mb a:focus-visible{outline:2px solid currentColor;outline-offset:4px}
 .mb{display:flex;flex-direction:column;position:fixed;inset:0;z-index:95;background:#fff;color:#111;padding:16px;height:100dvh;overflow-y:auto;visibility:hidden;opacity:0;transition:opacity .3s cubic-bezier(.22,.61,.36,1),visibility 0s .3s}
 .mb.on{visibility:visible;opacity:1;transition:opacity .3s cubic-bezier(.22,.61,.36,1)}
 .mb-m{display:block;width:58px;height:15px;color:#111;flex-shrink:0}
 .mb-m svg{display:block;width:100%;height:100%;fill:currentColor}
 .mb a{color:inherit;text-decoration:none}
-.mb-l{list-style:none;margin:auto 0;padding:40px 0}
-.mb-l a{display:block;padding:7px 0;font-size:45px;line-height:1.05;font-weight:450;letter-spacing:-.025em}
+.mb-l{list-style:none;margin:clamp(72px,19vh,190px) 0 0;padding:0;counter-reset:mb;flex-shrink:0}
+.mb-l li{counter-increment:mb;border-bottom:1px solid rgba(17,17,17,.24)}
+.mb-l a{display:flex;justify-content:space-between;align-items:baseline;padding:11px 0 10px;font-size:30px;line-height:1.1;font-weight:450;letter-spacing:-.025em}
+.mb-l a::after{content:"(" counter(mb,decimal-leading-zero) ")";font-size:13px;letter-spacing:0;font-weight:500;color:#111}
 .mb-l a.is{color:#767676}
-.mb-f{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:0 16px;align-items:end;border-top:1px solid rgba(17,17,17,.16);padding-top:10px;flex-shrink:0;font-size:13px;line-height:1.3;font-weight:600;letter-spacing:.03em}
-.mb-f a{display:block;padding:6px 0;text-transform:uppercase}
-.mb-t{color:#767676;padding:6px 0;font-variant-numeric:tabular-nums;white-space:nowrap}
+.mb-f{margin:32px 0 24px;flex-shrink:0;font-size:16px;line-height:1.3;letter-spacing:-.01em;font-weight:450;color:#6b6b6b}
+.mb-f a{display:block;padding:6px 0}
 html.mb-lock,html.mb-lock body{overflow:hidden!important}
 html:has(.rm.op) .mb-b{display:none}
 /* barra: restano monogramma e Menu */
@@ -96,15 +97,43 @@ html:root body .sl-pc:not(#t1):not(#t2):not(#t3):not(#t4):not(#t5):not(#t6){disp
 html:root body .sl-pc .sl-tx:not(#t1):not(#t2):not(#t3):not(#t4):not(#t5):not(#t6){width:auto!important;max-width:none!important;margin:0!important}
 html:root body .sl-ls:not(#t1):not(#t2):not(#t3):not(#t4):not(#t5):not(#t6){grid-template-columns:repeat(2,minmax(0,1fr))!important;column-gap:20px!important;row-gap:8px!important}
 html:root body .sl-ls li:not(#t1):not(#t2):not(#t3):not(#t4):not(#t5):not(#t6){overflow-wrap:break-word!important}
-/* About: frase con rientro, dati subito sotto */
+/* About, scelte di Marta 24/12: frase, ritratto grande, niente biglietto da visita (contatti e "open to work" sono nel footer) */
 html:root body .mn .mn-hd .ab-p:not(#t1):not(#t2):not(#t3):not(#t4):not(#t5):not(#t6){text-indent:25%!important;margin:0!important}
 html:root body .mn .mn-hd:not(#t1):not(#t2):not(#t3):not(#t4):not(#t5):not(#t6),html:root body .mn .ab-pw:not(#t1):not(#t2):not(#t3):not(#t4):not(#t5):not(#t6){margin-bottom:0!important}
-html:root body .mn .mn-sp .mn-info:not(#t1):not(#t2):not(#t3):not(#t4):not(#t5):not(#t6){margin-top:40px!important;padding-top:0!important}
-/* Approach: icona quadrata intera, testo accanto */
-html:root body .ap .az-wr:not(#t1):not(#t2):not(#t3):not(#t4):not(#t5):not(#t6){grid-template-columns:112px minmax(0,1fr)!important;grid-template-rows:auto 1fr!important;column-gap:16px!important;padding:14px 0 18px!important;align-items:start!important}
-html:root body .ap .az-wr .az-rt:not(#t1):not(#t2):not(#t3):not(#t4):not(#t5):not(#t6){grid-column:1!important;grid-row:1 / span 2!important;aspect-ratio:1 / 1!important;height:auto!important;width:100%!important;padding:8%!important;align-self:start!important}
-html:root body .ap .az-wr .az-rh:not(#t1):not(#t2):not(#t3):not(#t4):not(#t5):not(#t6){grid-column:2!important;grid-row:1!important;height:auto!important;gap:6px!important;justify-content:flex-start!important;padding:0!important}
-html:root body .ap .az-wr > .az-p:not(#t1):not(#t2):not(#t3):not(#t4):not(#t5):not(#t6){grid-column:2!important;grid-row:2!important;padding:8px 0 0!important;align-self:start!important}
+html:root body .mn .mn-info:not(#t1):not(#t2):not(#t3):not(#t4):not(#t5):not(#t6){display:none!important}
+html:root body .mn .mn-scr:not(#t1):not(#t2):not(#t3):not(#t4):not(#t5):not(#t6){min-height:0!important;padding-bottom:0!important}
+html:root body .mn .mn-sp:not(#t1):not(#t2):not(#t3):not(#t4):not(#t5):not(#t6){display:block!important;min-height:0!important}
+html:root body .mn .mn-pr:not(#t1):not(#t2):not(#t3):not(#t4):not(#t5):not(#t6){margin:32px 0 0!important;padding:0!important}
+html:root body .mn .mn-pf:not(#t1):not(#t2):not(#t3):not(#t4):not(#t5):not(#t6){width:100%!important;grid-column:1 / -1!important;height:auto!important;aspect-ratio:4 / 5!important}
+html:root body .mn .mn-pf img:not(#t1):not(#t2):not(#t3):not(#t4):not(#t5):not(#t6){width:100%!important;height:100%!important;object-fit:cover!important}
+html:root body #bio.ab:not(#t1):not(#t2):not(#t3):not(#t4):not(#t5):not(#t6){padding-top:0!important;margin-top:0!important}
+html:root body #bio .ab-b:not(#t1):not(#t2):not(#t3):not(#t4):not(#t5):not(#t6){padding-top:72px!important;padding-bottom:96px!important}
+/* CV: una colonna a tendine, anni a destra. Lo stato sta in About (jkO) */
+html:root body #background.bg:not(#t1):not(#t2):not(#t3):not(#t4):not(#t5):not(#t6){padding-bottom:0!important}
+html:root body .bg .jk:not(#t1):not(#t2):not(#t3):not(#t4):not(#t5):not(#t6){grid-template-columns:minmax(0,1fr)!important;row-gap:0!important;padding:0!important;margin:0!important}
+html:root body .jk > .jk-c:not(#t1):not(#t2):not(#t3):not(#t4):not(#t5):not(#t6){grid-column:1 / -1!important;display:grid!important;grid-template-columns:minmax(0,1fr)!important;grid-template-rows:auto 0fr!important;border-bottom:1px solid rgba(17,17,17,.2)!important;padding:0!important;margin:0!important;overflow-anchor:none!important;transition:grid-template-rows .45s cubic-bezier(.22,.61,.36,1),opacity .6s cubic-bezier(.22,.61,.36,1),transform .6s cubic-bezier(.22,.61,.36,1)!important}
+html:root body .jk > .jk-c.op:not(#t1):not(#t2):not(#t3):not(#t4):not(#t5):not(#t6){grid-template-rows:auto 1fr!important}
+html:root body .jk-h:not(#t1):not(#t2):not(#t3):not(#t4):not(#t5):not(#t6){position:relative!important;display:flex!important;align-items:center!important;gap:6px!important;padding:18px 0!important;margin:0!important}
+html:root body .jk-t:not(#t1):not(#t2):not(#t3):not(#t4):not(#t5):not(#t6){display:block!important;position:absolute!important;inset:0!important;width:100%!important;height:100%!important;margin:0!important;padding:0!important;border:0!important;cursor:pointer!important;-webkit-tap-highlight-color:transparent!important;background:linear-gradient(#111,#111) 100% 50% / 13px 1.5px no-repeat,linear-gradient(#111,#111) calc(100% - 5.75px) 50% / 1.5px 13px no-repeat!important;transition:background-size .3s!important}
+html:root body .jk-c.op .jk-t:not(#t1):not(#t2):not(#t3):not(#t4):not(#t5):not(#t6){background-size:13px 1.5px,1.5px 0px!important}
+html:root body .jk-t:focus-visible:not(#t1):not(#t2):not(#t3):not(#t4):not(#t5):not(#t6){outline:2px solid #111!important;outline-offset:-2px!important}
+html:root body .jk-l:not(#t1):not(#t2):not(#t3):not(#t4):not(#t5):not(#t6){margin:0!important;padding:0!important;gap:20px!important;min-height:0!important;overflow:hidden!important;visibility:hidden!important;transition:visibility 0s .45s!important}
+html:root body .jk-c.op .jk-l:not(#t1):not(#t2):not(#t3):not(#t4):not(#t5):not(#t6){visibility:visible!important;transition:none!important}
+html:root body .jk-l:not(#t1):not(#t2):not(#t3):not(#t4):not(#t5):not(#t6)::after{content:""!important;height:8px!important;flex-shrink:0!important}
+html:root body .jk-l > li:not(#t1):not(#t2):not(#t3):not(#t4):not(#t5):not(#t6){display:grid!important;grid-template-columns:minmax(0,1fr) auto!important;column-gap:16px!important}
+html:root body .jk-l .a:not(#t1):not(#t2):not(#t3):not(#t4):not(#t5):not(#t6),html:root body .jk-l .b:not(#t1):not(#t2):not(#t3):not(#t4):not(#t5):not(#t6){grid-column:1!important}
+html:root body .jk-l .by:not(#t1):not(#t2):not(#t3):not(#t4):not(#t5):not(#t6){display:none!important}
+html:root body .jk-l .jk-y:not(#t1):not(#t2):not(#t3):not(#t4):not(#t5):not(#t6){display:block!important;grid-column:2!important;grid-row:1!important;color:#767676!important;font-variant-numeric:tabular-nums!important;white-space:nowrap!important}
+/* Approach: una illustrazione grande e intera per volta, si scorre con il dito */
+html:root body #approach.ap:not(#t1):not(#t2):not(#t3):not(#t4):not(#t5):not(#t6){padding-top:80px!important}
+html:root body .ap .ap-st:not(#t1):not(#t2):not(#t3):not(#t4):not(#t5):not(#t6){margin-bottom:56px!important}
+html:root body .ap .az-wv:not(#t1):not(#t2):not(#t3):not(#t4):not(#t5):not(#t6){display:flex!important;flex-direction:row!important;align-items:flex-start!important;gap:12px!important;overflow-x:auto!important;overflow-y:hidden!important;margin:0!important;padding:0 16px!important;scroll-snap-type:x mandatory!important;scroll-padding:0 16px!important;scrollbar-width:none!important;overscroll-behavior-x:contain!important}
+html:root body .ap .az-wv:not(#t1):not(#t2):not(#t3):not(#t4):not(#t5):not(#t6)::-webkit-scrollbar{display:none!important}
+html:root body .ap .az-wr:not(#t1):not(#t2):not(#t3):not(#t4):not(#t5):not(#t6){flex:0 0 76vw!important;scroll-snap-align:start!important;grid-template-columns:minmax(0,1fr)!important;grid-template-rows:none!important;border:0!important;padding:0!important}
+html:root body .ap .az-wr .az-rt:not(#t1):not(#t2):not(#t3):not(#t4):not(#t5):not(#t6){grid-column:1!important;grid-row:1!important;aspect-ratio:1 / 1!important;height:auto!important;width:100%!important;overflow:hidden!important;padding:12%!important;align-items:center!important;justify-content:center!important;transform:none!important;opacity:1!important}
+html:root body .ap .az-wr .az-rt > svg:not(.az-gr):not(#t1):not(#t2):not(#t3):not(#t4):not(#t5):not(#t6){width:100%!important;height:100%!important;margin:0!important;transform:none!important}
+html:root body .ap .az-wr .az-rh:not(#t1):not(#t2):not(#t3):not(#t4):not(#t5):not(#t6){grid-column:1!important;grid-row:2!important;height:auto!important;gap:6px!important;justify-content:flex-start!important;padding:20px 0 0!important}
+html:root body .ap .az-wr > .az-p:not(#t1):not(#t2):not(#t3):not(#t4):not(#t5):not(#t6){grid-column:1!important;grid-row:3!important;padding:8px 0 0!important;align-self:start!important}
 /* Cor: niente cornice grigia dove c'e' gia' una foto o un video */
 html:root body .fr.tk .fr-box:not(#t1):not(#t2):not(#t3):not(#t4):not(#t5):not(#t6),html:root body .fr-box.wide:has(.col2):not(#t1):not(#t2):not(#t3):not(#t4):not(#t5):not(#t6),html:root body .gj-fu .fr-box:not(#t1):not(#t2):not(#t3):not(#t4):not(#t5):not(#t6){padding:0!important;background:none!important}
 html:root body .fr.tk .tk-b:not(#t1):not(#t2):not(#t3):not(#t4):not(#t5):not(#t6),html:root body .fr.tk .tk-b video:not(#t1):not(#t2):not(#t3):not(#t4):not(#t5):not(#t6){width:100%!important;height:auto!important;aspect-ratio:8 / 9!important;margin:0!important}
@@ -132,7 +161,7 @@ html:root body .cover:has(img[alt^="Demetro standing"]):not(#t1):not(#t2):not(#t
 <div class="{{cls}}" id="mb-menu" ref="{{mRef}}" role="dialog" aria-modal="true" aria-label="Menu" onKeyDown="{{key}}">
 <a class="mb-m" href="./" onClick="{{shut}}" aria-label="Marta Marino, home"><svg viewBox="0 0 392 100" aria-hidden="true"><path d="M0 0H14.73V100H0Z M85.27 0H100V100H85.27Z M0 0H16.47L58.24 100H41.76Z M83.53 0H100L58.24 100H41.76Z M116 43.15H276V56.85H116Z M292 0H306.73V100H292Z M377.27 0H392V100H377.27Z M292 0H308.47L350.24 100H333.76Z M375.53 0H392L350.24 100H333.76Z"></path></svg></a>
 <ul class="mb-l"><li><a class="{{cHome}}" href="./" onClick="{{shut}}">Home</a></li><li><a class="{{cIndex}}" href="./works.html" onClick="{{shut}}">Index</a></li><li><a class="{{cAbout}}" href="./about.html" onClick="{{shut}}">About</a></li><li><a href="#contact" onClick="{{contact}}">Get in touch</a></li></ul>
-<div class="mb-f"><div><a href="mailto:martamarino.design@gmail.com">E-mail</a><a href="https://www.linkedin.com/in/marta-marino-401014255/" target="_blank" rel="noopener">LinkedIn</a><a href="https://www.instagram.com/rtamarino.design/" target="_blank" rel="noopener">Instagram</a></div><div class="mb-t">Milan, {{time}}</div></div>
+<div class="mb-f"><div><a href="mailto:martamarino.design@gmail.com">E-mail</a><a href="https://www.linkedin.com/in/marta-marino-401014255/" target="_blank" rel="noopener">LinkedIn</a><a href="https://www.instagram.com/rtamarino.design/" target="_blank" rel="noopener">Instagram</a></div></div>
 </div>
 </x-dc>
 <script type="text/x-dc" data-dc-script data-props="{}">
