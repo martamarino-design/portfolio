@@ -163,13 +163,28 @@
 body[data-dc-editor-on]:not([data-dc-editor-tool="interact"]) .vr .rl{transform:none !important}
 @media (prefers-reduced-motion:reduce){.vr *{transition:none !important}.vr .rl{transform:none !important}}
 
+/* telefono · scelte di Marta 24/12: quattro carte in cerchio che gira piano, «Values» al centro; al tocco la carta va al centro, si ingrandisce e si gira */
+.vr .vr-c{display:none}
+@keyframes vr-ring{0.0%{transform:translate(calc(var(--rx) * 0.0000),calc(var(--ry) * -1.0000)) rotate(var(--tl))}2.778%{transform:translate(calc(var(--rx) * 0.1736),calc(var(--ry) * -0.9848)) rotate(var(--tl))}5.556%{transform:translate(calc(var(--rx) * 0.3420),calc(var(--ry) * -0.9397)) rotate(var(--tl))}8.333%{transform:translate(calc(var(--rx) * 0.5000),calc(var(--ry) * -0.8660)) rotate(var(--tl))}11.111%{transform:translate(calc(var(--rx) * 0.6428),calc(var(--ry) * -0.7660)) rotate(var(--tl))}13.889%{transform:translate(calc(var(--rx) * 0.7660),calc(var(--ry) * -0.6428)) rotate(var(--tl))}16.667%{transform:translate(calc(var(--rx) * 0.8660),calc(var(--ry) * -0.5000)) rotate(var(--tl))}19.444%{transform:translate(calc(var(--rx) * 0.9397),calc(var(--ry) * -0.3420)) rotate(var(--tl))}22.222%{transform:translate(calc(var(--rx) * 0.9848),calc(var(--ry) * -0.1736)) rotate(var(--tl))}25.0%{transform:translate(calc(var(--rx) * 1.0000),calc(var(--ry) * -0.0000)) rotate(var(--tl))}27.778%{transform:translate(calc(var(--rx) * 0.9848),calc(var(--ry) * 0.1736)) rotate(var(--tl))}30.556%{transform:translate(calc(var(--rx) * 0.9397),calc(var(--ry) * 0.3420)) rotate(var(--tl))}33.333%{transform:translate(calc(var(--rx) * 0.8660),calc(var(--ry) * 0.5000)) rotate(var(--tl))}36.111%{transform:translate(calc(var(--rx) * 0.7660),calc(var(--ry) * 0.6428)) rotate(var(--tl))}38.889%{transform:translate(calc(var(--rx) * 0.6428),calc(var(--ry) * 0.7660)) rotate(var(--tl))}41.667%{transform:translate(calc(var(--rx) * 0.5000),calc(var(--ry) * 0.8660)) rotate(var(--tl))}44.444%{transform:translate(calc(var(--rx) * 0.3420),calc(var(--ry) * 0.9397)) rotate(var(--tl))}47.222%{transform:translate(calc(var(--rx) * 0.1736),calc(var(--ry) * 0.9848)) rotate(var(--tl))}50.0%{transform:translate(calc(var(--rx) * 0.0000),calc(var(--ry) * 1.0000)) rotate(var(--tl))}52.778%{transform:translate(calc(var(--rx) * -0.1736),calc(var(--ry) * 0.9848)) rotate(var(--tl))}55.556%{transform:translate(calc(var(--rx) * -0.3420),calc(var(--ry) * 0.9397)) rotate(var(--tl))}58.333%{transform:translate(calc(var(--rx) * -0.5000),calc(var(--ry) * 0.8660)) rotate(var(--tl))}61.111%{transform:translate(calc(var(--rx) * -0.6428),calc(var(--ry) * 0.7660)) rotate(var(--tl))}63.889%{transform:translate(calc(var(--rx) * -0.7660),calc(var(--ry) * 0.6428)) rotate(var(--tl))}66.667%{transform:translate(calc(var(--rx) * -0.8660),calc(var(--ry) * 0.5000)) rotate(var(--tl))}69.444%{transform:translate(calc(var(--rx) * -0.9397),calc(var(--ry) * 0.3420)) rotate(var(--tl))}72.222%{transform:translate(calc(var(--rx) * -0.9848),calc(var(--ry) * 0.1736)) rotate(var(--tl))}75.0%{transform:translate(calc(var(--rx) * -1.0000),calc(var(--ry) * 0.0000)) rotate(var(--tl))}77.778%{transform:translate(calc(var(--rx) * -0.9848),calc(var(--ry) * -0.1736)) rotate(var(--tl))}80.556%{transform:translate(calc(var(--rx) * -0.9397),calc(var(--ry) * -0.3420)) rotate(var(--tl))}83.333%{transform:translate(calc(var(--rx) * -0.8660),calc(var(--ry) * -0.5000)) rotate(var(--tl))}86.111%{transform:translate(calc(var(--rx) * -0.7660),calc(var(--ry) * -0.6428)) rotate(var(--tl))}88.889%{transform:translate(calc(var(--rx) * -0.6428),calc(var(--ry) * -0.7660)) rotate(var(--tl))}91.667%{transform:translate(calc(var(--rx) * -0.5000),calc(var(--ry) * -0.8660)) rotate(var(--tl))}94.444%{transform:translate(calc(var(--rx) * -0.3420),calc(var(--ry) * -0.9397)) rotate(var(--tl))}97.222%{transform:translate(calc(var(--rx) * -0.1736),calc(var(--ry) * -0.9848)) rotate(var(--tl))}100.0%{transform:translate(calc(var(--rx) * -0.0000),calc(var(--ry) * -1.0000)) rotate(var(--tl))}}
 @media (max-width:760px){
-.vr .stage-wrap{height:auto !important;margin:0}
-.vr .stage{position:relative;height:auto;overflow:visible;padding:96px 0 48px}
-.vr .lane{position:relative;inset:auto;transform:none !important}
-.vr .card{position:relative;left:auto;top:auto;margin:0 auto 16px;width:100%;height:auto;aspect-ratio:var(--car);translate:none !important;rotate:none !important;transform:none !important;opacity:1 !important;visibility:visible !important}
-.vr.cv .card{max-width:340px}
+.vr{--q:calc(min(100vw,460px) / 100);--rw:calc(var(--q) * 34);--rhh:calc(var(--q) * 47.6);--rx:calc(var(--q) * 29.5);--ry:calc(var(--q) * 46)}
+.vr .stage-wrap{height:auto !important;margin:0 0 40px}
+.vr .stage{position:relative;height:calc(var(--q) * 139.6 + 48px);overflow:visible;padding:0}
+.vr .lane{position:absolute;inset:0;transform:none !important;perspective:none;z-index:2}
+.vr .lane > .card{position:absolute;left:50%;top:50%;width:var(--rw);height:var(--rhh);margin:calc(var(--rhh) / -2) 0 0 calc(var(--rw) / -2);translate:none !important;rotate:none !important;opacity:1 !important;visibility:visible !important;z-index:1 !important;animation:vr-ring 48s linear infinite}
+.vr .lane > .card:nth-of-type(1){--tl:-8deg;animation-delay:0s}
+.vr .lane > .card:nth-of-type(2){--tl:9deg;animation-delay:-12s}
+.vr .lane > .card:nth-of-type(3){--tl:-7deg;animation-delay:-24s}
+.vr .lane > .card:nth-of-type(4){--tl:8deg;animation-delay:-36s}
+.vr .lane > .card:nth-of-type(n+5){display:none}
+.vr.fxon .lane > .card{animation-play-state:paused}
+.vr .lane .zb-f .num,.vr .lane .zb-f .cue{display:none}
+.vr .c-hit{-webkit-tap-highlight-color:transparent}
+.vr .sbar.sbar{display:none}
+.vr .vr-c{display:flex;flex-direction:column;align-items:center;gap:10px;position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);z-index:1;pointer-events:none;white-space:nowrap}
+.vr .vr-c b{font-size:calc(var(--q) * 9);line-height:1;font-weight:450;letter-spacing:-.025em;color:var(--fg)}
 }
+@media (max-width:760px) and (prefers-reduced-motion:reduce){.vr .lane > .card{animation-play-state:paused}}
 
 /* Home · Values fronte e retro: la sezione resta a tutta larghezza; niente riga di chiusura */
 .vr.fvx{min-height:0;background:transparent}
@@ -200,6 +215,7 @@ body[data-dc-editor-on]:not([data-dc-editor-tool="interact"]) .vr .rl{transform:
 <section class="sx" aria-label="Values">
 <div class="stage-wrap" ref="{{wrapRef}}">
 <div class="stage" ref="{{stageRef}}">
+<div class="vr-c" aria-hidden="true"><b>Values</b><span class="lb">Tap a card</span></div>
 <div class="{{laneCls}}" ref="{{laneRef}}" style="transform: translateX({{lx}}px); --persp: {{persp}};">
 <sc-for list="{{items}}" as="it" hint-placeholder-count="4">
 <article class="{{it.cls}}" style="translate: {{it.tr}}; --r: {{it.r}}deg; opacity: {{it.op}}; z-index: {{it.z}}; transform: {{it.t3}}; filter: {{it.flt}}; --sh: {{it.sh}};">
@@ -248,7 +264,7 @@ body[data-dc-editor-on]:not([data-dc-editor-tool="interact"]) .vr .rl{transform:
 <div class="cy-fade" style="background: {{cyMask}};"></div>
 </sc-if>
 <sc-if value="{{fxOn}}" hint-placeholder-val="{{ false }}">
-<button class="{{scrimCls}}" type="button" aria-label="Chiudi la card" onClick="{{closeFx}}" style="--fd: {{fx.fd}};"></button>
+<button class="{{scrimCls}}" type="button" aria-label="Close the card" onClick="{{closeFx}}" style="--fd: {{fx.fd}};"></button>
 <div class="fx" style="left: {{fxL}}; top: {{fxTop}}; width: {{fxW}}; height: {{fxH}}; transform: {{fxT}}; --fd: {{fx.fd}};">
 <div class="{{fx.fcls}}" style="--a: {{fx.a}}; --b: {{fx.b}}; --ia: {{fx.ia}}; --id: {{fx.id}}; --il: {{fx.il}}; --tn: {{fx.tn}}; --ta: {{fx.ta}}; --tb: {{fx.tb}}; --bk: {{fx.bk}}; --tk: {{fx.tk}}; --pf: {{fx.pf}}; --sp: {{fx.sp}}; --ts: {{fx.ts}}; --tw: {{fx.tw}}; --isc: {{fx.isc}}; --fd: {{fx.fd}}; --bs: {{fx.bs}};">
 <div class="fc-in">
@@ -263,7 +279,7 @@ body[data-dc-editor-on]:not([data-dc-editor-tool="interact"]) .vr .rl{transform:
 <div class="fc-b"><span class="num">{{fx.num}}</span><p class="bh">{{fx.ttl}}</p><p class="bx">{{fx.dsc}}</p><span class="nt n1"></span><span class="nt n2"></span></div>
 </div>
 </div>
-<button class="c-hit" type="button" aria-label="Mostra il fronte e chiudi" onClick="{{closeFx}}"></button>
+<button class="c-hit" type="button" aria-label="Close the card" onClick="{{closeFx}}"></button>
 </div>
 </sc-if>
 <sc-if value="{{varMissing}}" hint-placeholder-val="{{ false }}"><p class="lb fv-miss">{{varCode}} non trovata in questo browser · card «Personalizzata» salvata nel laboratorio</p></sc-if>
@@ -537,7 +553,9 @@ const art = e && e.currentTarget ? e.currentTarget.parentElement : null;
 const st = this._stageEl;
 let dx = 0, dy = 0;
 if (art && st) { const r = art.getBoundingClientRect(); const sr = st.getBoundingClientRect(); dx = Math.round(r.left + r.width / 2 - (sr.left + sr.width / 2)); dy = Math.round(r.top + r.height / 2 - (sr.top + sr.height / 2)); }
-const nx = { fx: { key: key, n: n, dx: dx, dy: dy }, fxOpen: false };
+const ring = art && window.innerWidth <= 760; let rot = 0;
+if (ring) { try { const m = new DOMMatrix(getComputedStyle(art).transform); rot = Math.round(Math.atan2(m.b, m.a) * 1800 / Math.PI) / 10; } catch (_) {} }
+const nx = { fx: { key: key, n: n, dx: dx, dy: dy, w: ring ? art.offsetWidth : 0, sh: ring && st ? st.clientHeight : 0, rot: rot }, fxOpen: false };
 if (bring && i >= 0) { nx.ord = this.state.ord.filter((k) => k !== i).concat(i); }
 clearTimeout(this._fxT); clearTimeout(this._fxT2);
 this.hideBt();
@@ -1008,7 +1026,7 @@ t3: t3,
 flt: flt,
 sh: sh.toFixed(3),
 cls: 'card' + (isTop ? ' top' : '') + (live ? ' live' : '') + (hxOn ? ' hx' : '') + (M === 'dia' && (p.diaShadow ?? true) ? ' dsh' : '') + (this.state.up === i ? ' up' : '') + (on ? ' fl' : '') + (fxS && fxS.key === key ? ' fxh' : ''),
-aria: (isOpen(key) ? 'Mostra il fronte: ' : 'Leggi il valore: ') + T[i],
+aria: (isOpen(key) ? 'Show the front: ' : 'Read the value: ') + T[i],
 pick: (e) => this.onCard(key, i, bring && !isTop, i + 1, e),
 mv: M === 'arc' ? ((e) => { this._arHover = true; hov(key)(e); }) : M === 'dia' ? ((e) => { if (this._dHov !== i) { this._dHov = i; this._diLastP = this._scrollP(); } hov(key)(e); }) : hov(key),
 lv: M === 'arc' ? (() => { this._arHover = false; this.hideBt(); }) : () => this.hideBt()
@@ -1080,7 +1098,7 @@ items.length = 0;
 for (let t = 0; t < cols; t++) {
 const key = 'a' + t;
 const on = flips.indexOf(key) >= 0;
-items.push(Object.assign(card(cs, (t % n) + 1, on), { tr: '0px 0px', r: '0', op: '1', z: 10, t3: '', flt: '', sh: '0', cls: 'card top live' + (on ? ' fl' : '') + (fxS && fxS.key === key ? ' fxh' : ''), aria: (isOpen(key) ? 'Mostra il fronte: ' : 'Leggi il valore: ') + T[t % n], pick: (e) => this.onCard(key, -1, false, (t % n) + 1, e), mv: (e) => { this._arHover = true; hov(key)(e); }, lv: () => { this._arHover = false; this.hideBt(); } }));
+items.push(Object.assign(card(cs, (t % n) + 1, on), { tr: '0px 0px', r: '0', op: '1', z: 10, t3: '', flt: '', sh: '0', cls: 'card top live' + (on ? ' fl' : '') + (fxS && fxS.key === key ? ' fxh' : ''), aria: (isOpen(key) ? 'Show the front: ' : 'Read the value: ') + T[t % n], pick: (e) => this.onCard(key, -1, false, (t % n) + 1, e), mv: (e) => { this._arHover = true; hov(key)(e); }, lv: () => { this._arHover = false; this.hideBt(); } }));
 }
 }
 } else { this._ar = { on: false }; }
@@ -1114,6 +1132,12 @@ kk = Math.max(1, Math.min(kk, 0.9 * vw / cwN, 0.88 * vh / chN));
 const W2 = Math.round(cwN * kk), H2 = Math.round(chN * kk);
 fxW = W2 + 'px'; fxH = H2 + 'px'; fxL = Math.round((vw - W2) / 2) + 'px'; fxTop = Math.round((vh - H2) / 2) + 'px';
 fxT = this.state.fxOpen ? 'translate(0px, 0px) scale(1)' : 'translate(' + fxS.dx + 'px, ' + fxS.dy + 'px) scale(' + (1 / kk).toFixed(4) + ')';
+/* telefono: parte dalla carta nel cerchio, con la sua inclinazione */
+if (fxS.w) {
+const Wm = Math.round(Math.min(vw - 48, 330)), Hm = Math.round(Wm * 1.4);
+fxW = Wm + 'px'; fxH = Hm + 'px'; fxL = Math.round((vw - Wm) / 2) + 'px'; fxTop = Math.round((fxS.sh - Hm) / 2) + 'px';
+fxT = this.state.fxOpen ? 'translate(0px, 0px) rotate(0deg) scale(1)' : 'translate(' + fxS.dx + 'px, ' + fxS.dy + 'px) rotate(' + fxS.rot + 'deg) scale(' + (fxS.w / Wm).toFixed(4) + ')';
+}
 fxV = card(cs, fxS.n, !!this.state.fxOpen);
 }
 const otO = String(p.others ?? 'Si attenuano');
@@ -1122,7 +1146,7 @@ const wordOn = String(p.word ?? 'No').startsWith('Sì');
 const MN = { arc: 'Arco', dia: 'Pila diagonale', hor: 'Orizzontale', rot: 'Ruotano sulla fila', stk: 'Si impilano', fan: 'Ventaglio', cyl: 'Cilindro curvo', spa: 'Sparse', pas: 'Passano', pil: 'Impilate' };
 const FMN = { turn: 'si gira', fold: 'si piega', lift: 'si alza e si gira' };
 return {
-rootCls: ['vr', 'fvx', bg ? 'dk' : 'lt', 'ln-draw', vert ? 'cv' : 'ch'].filter(Boolean).join(' '),
+rootCls: ['vr', 'fvx', fxS ? 'fxon' : '', bg ? 'dk' : 'lt', 'ln-draw', vert ? 'cv' : 'ch'].filter(Boolean).join(' '),
 rootRef: (this._rr = this._rr || ((el) => { this._root = el; })),
 wrapRef: (this._wr = this._wr || ((el) => { this._wrap = el; })),
 laneRef: (this._lr = this._lr || ((el) => { this._lane = el; })),
