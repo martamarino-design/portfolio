@@ -7,7 +7,7 @@
 <meta name="description" content="Seven projects across product, furniture, packaging and editorial design by Marta Marino.">
 <meta name="robots" content="noindex">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
-<script src="./support.js?v=30a306af"></script>
+<script src="./support.js?v=ae86ff7e"></script>
 </head>
 <body>
 <x-dc>
@@ -374,6 +374,31 @@ html:root body .ic[data-i="play"] i{font-size:.8em}
 @media (prefers-reduced-motion:reduce){.ix-ph.dup{display:none}}
 .gr{grid-template-columns:repeat(12,minmax(0,1fr))}
 @media (max-width:760px){.gr{grid-template-columns:minmax(0,1fr)}.gr .wk{grid-column:auto !important}}
+/* Grid a provini, 25/12 (scelta di Marta): quattro foto per progetto, una riga ciascuno; le info escono sotto la riga. Al computer dipende dal tweak «Grid al computer» */
+.gq{display:none}
+.gq-r{min-width:0}
+.gq-p{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;transition:opacity .4s ease;-webkit-tap-highlight-color:transparent}
+.gq.has .gq-r:not(.op) .gq-p{opacity:.16}
+.gq-i{display:block;overflow:hidden;aspect-ratio:1 / 1}
+.gq-i img{display:block;width:100%;height:100%;object-fit:cover}
+.gq-w{display:grid;grid-template-rows:0fr;visibility:hidden;transition:grid-template-rows .45s cubic-bezier(.22,.61,.36,1),visibility 0s .45s}
+.gq-r.op .gq-w{grid-template-rows:1fr;visibility:visible;transition:grid-template-rows .45s cubic-bezier(.22,.61,.36,1)}
+.gq-a{display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:16px;row-gap:4px;align-items:baseline;min-height:0;overflow:hidden;color:var(--fg);text-decoration:none}
+.gq-a::before{content:"";grid-column:1 / -1;height:6px}.gq-a::after{content:"";grid-column:1 / -1;height:10px}
+.gq-t{font-size:20px;line-height:1.1;font-weight:450;letter-spacing:-.005em}
+.gq-ar{display:inline-block;margin-left:8px;font-size:.8em;color:var(--mu)}
+.gq-y,.gq-d{font-size:13px;line-height:1.3;font-weight:500;letter-spacing:-.01em;color:var(--mu)}
+.gq-d{grid-column:1 / -1}
+@media (max-width:760px){.xw .works .gr.gr{display:none}.xw .works .gq{display:grid;grid-template-columns:minmax(0,1fr);row-gap:12px;padding:12px 0 72px;overflow-anchor:none}}
+@media (min-width:761px){
+.xw.gq1 .works .gr.gr,.xw.gq2 .works .gr.gr{display:none}
+.xw.gq1 .works .gq,.xw.gq2 .works .gq{display:grid;padding:16px 0 64px}
+.xw.gq2 .works .gq{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:20px;row-gap:0}
+.gq-p{gap:6px}.gq-i{aspect-ratio:3 / 2}
+/* lo spazio delle info e' sempre riservato: passando con il mouse le righe non si spostano */
+.gq-w{grid-template-rows:1fr;opacity:0;transition:opacity .35s ease,visibility 0s .35s}.gq-r.op .gq-w{opacity:1;transition:opacity .35s ease}
+}
+@media (prefers-reduced-motion:reduce){.gq-p,.gq-w,.gq-r.op .gq-w{transition:none}}
 /* telefono, 25/12 (reference di Marta): un riquadro 3:2 per progetto, le immagini scorrono in verticale a scatti: ferme 2,1 s, poi 0,9 s di movimento. Partono quando il progetto e' in vista (data-run) */
 @keyframes ixv{0.0%{transform:translate3d(0,-0%,0);animation-timing-function:linear}11.667%{transform:translate3d(0,-0%,0);animation-timing-function:cubic-bezier(.65,0,.35,1)}16.667%{transform:translate3d(0,-100%,0);animation-timing-function:linear}28.333%{transform:translate3d(0,-100%,0);animation-timing-function:cubic-bezier(.65,0,.35,1)}33.333%{transform:translate3d(0,-200%,0);animation-timing-function:linear}45.0%{transform:translate3d(0,-200%,0);animation-timing-function:cubic-bezier(.65,0,.35,1)}50.0%{transform:translate3d(0,-300%,0);animation-timing-function:linear}61.667%{transform:translate3d(0,-300%,0);animation-timing-function:cubic-bezier(.65,0,.35,1)}66.667%{transform:translate3d(0,-400%,0);animation-timing-function:linear}78.333%{transform:translate3d(0,-400%,0);animation-timing-function:cubic-bezier(.65,0,.35,1)}83.333%{transform:translate3d(0,-500%,0);animation-timing-function:linear}95.0%{transform:translate3d(0,-500%,0);animation-timing-function:cubic-bezier(.65,0,.35,1)}100%{transform:translate3d(0,-600%,0)}}
 @media (max-width:760px){
@@ -431,6 +456,17 @@ html:root body .ic[data-i="play"] i{font-size:.8em}
 <span class="wk-m" style="aspect-ratio: {{p.ar}};"><img src="{{p.img}}" alt="{{p.alt}}" style="object-position: {{p.ps}};" loading="lazy"></span>
 <span class="wk-c"><span class="wk-t">{{p.title}}</span><span class="wk-d">{{p.d1}}<br>{{p.d2}}</span><span class="wk-y">{{p.year}}</span></span>
 </a>
+</sc-for>
+</div>
+</sc-if>
+
+<sc-if value="{{isGrid}}" hint-placeholder-val="{{ true }}">
+<div class="{{gqCls}}" onMouseLeave="{{gqOut}}">
+<sc-for list="{{projects}}" as="p" hint-placeholder-count="7">
+<div class="{{p.qCls}}" onMouseEnter="{{p.qIn}}">
+<a href="{{p.href}}" class="gq-p" aria-label="{{p.aria}}" onClick="{{p.qTap}}" onFocus="{{p.qIn}}"><sc-for list="{{p.four}}" as="s" hint-placeholder-count="4"><span class="gq-i"><img src="{{s.src}}" alt="" loading="lazy"></span></sc-for></a>
+<div class="gq-w"><a href="{{p.href}}" class="gq-a" tabindex="-1" aria-hidden="true"><span class="gq-t">{{p.title}}<span class="gq-ar">→</span></span><span class="gq-y">{{p.year}}</span><span class="gq-d">{{p.d1}}{{p.dsep}}{{p.d2}}</span></a></div>
+</div>
 </sc-for>
 </div>
 </sc-if>
@@ -496,16 +532,19 @@ html:root body .ic[data-i="play"] i{font-size:.8em}
 <dc-import name="Mobile" page="Index" hint-size="0px,0px"></dc-import>
 <dc-import name="Motion" hint-size="0px,0px"></dc-import>
 </x-dc>
-<script type="text/x-dc" data-dc-script data-props="{&quot;heroCols&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;Come ora&quot;,&quot;3 colonne&quot;,&quot;4 colonne&quot;,&quot;5 colonne&quot;,&quot;6 colonne&quot;],&quot;default&quot;:&quot;4 colonne&quot;,&quot;section&quot;:&quot;0 · Hero&quot;,&quot;label&quot;:&quot;Larghezza frase hero&quot;},&quot;heroSize&quot;:{&quot;editor&quot;:&quot;range&quot;,&quot;min&quot;:0,&quot;max&quot;:30,&quot;step&quot;:1,&quot;default&quot;:20,&quot;section&quot;:&quot;0 · Hero&quot;,&quot;label&quot;:&quot;Misura frase hero (0 = H2 del design system, 25)&quot;,&quot;unit&quot;:&quot;px&quot;},&quot;view&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;List&quot;,&quot;Grid&quot;],&quot;default&quot;:&quot;List&quot;,&quot;section&quot;:&quot;1 · Vista&quot;,&quot;label&quot;:&quot;Vista all’arrivo&quot;},&quot;$preview&quot;:{&quot;width&quot;:1200,&quot;height&quot;:800}}">
+<script type="text/x-dc" data-dc-script data-props="{&quot;heroCols&quot;: {&quot;editor&quot;: &quot;enum&quot;, &quot;options&quot;: [&quot;Come ora&quot;, &quot;3 colonne&quot;, &quot;4 colonne&quot;, &quot;5 colonne&quot;, &quot;6 colonne&quot;], &quot;default&quot;: &quot;4 colonne&quot;, &quot;section&quot;: &quot;0 · Hero&quot;, &quot;label&quot;: &quot;Larghezza frase hero&quot;}, &quot;heroSize&quot;: {&quot;editor&quot;: &quot;range&quot;, &quot;min&quot;: 0, &quot;max&quot;: 30, &quot;step&quot;: 1, &quot;default&quot;: 20, &quot;section&quot;: &quot;0 · Hero&quot;, &quot;label&quot;: &quot;Misura frase hero (0 = H2 del design system, 25)&quot;, &quot;unit&quot;: &quot;px&quot;}, &quot;view&quot;: {&quot;editor&quot;: &quot;enum&quot;, &quot;options&quot;: [&quot;List&quot;, &quot;Grid&quot;], &quot;default&quot;: &quot;List&quot;, &quot;section&quot;: &quot;1 · Vista&quot;, &quot;label&quot;: &quot;Vista all’arrivo&quot;}, &quot;gridDesk&quot;: {&quot;editor&quot;: &quot;enum&quot;, &quot;options&quot;: [&quot;Copertine (come oggi)&quot;, &quot;Provini, due progetti per riga&quot;, &quot;Provini, un progetto per riga&quot;], &quot;default&quot;: &quot;Copertine (come oggi)&quot;, &quot;section&quot;: &quot;1 · Vista&quot;, &quot;label&quot;: &quot;Grid al computer&quot;}, &quot;$preview&quot;: {&quot;width&quot;: 1200, &quot;height&quot;: 800}}">
 class Component extends DCLogic {
 _pp() { return Object.assign({}, {"theme": "Tutto chiaro", "footerTone": "Contrasto con l’ultima sezione", "heroShow": "Un terzo della prima fila", "negW": "400", "heroSize": "20", "heroLines": "B · Una riga sola", "heroMove": "C · Si cancella e si riscrive", "heroRoll": "2,4 s", "gridGap": "10 px", "gridYear": "Nascosto", "gridHover": "Zoom leggero", "gridZoom": "8%", "gridDim": "Nessun effetto", "ixOpen": "Al passaggio", "ixStart": "La prima aperta", "ixDim": "Restano piene", "ixSize": "25 px", "ixCols": "Col. 7 e 10 (griglia della nav)", "ixDisc": "Una per riga", "ixSpeed": "Media", "curLabel": true, "topPos": "Nel footer", "topForm": "Etichetta con freccia"}, this.props || {}); }
 constructor(props) {
 super(props);
 const first = String(props.ixStart ?? 'Tutte chiuse').startsWith('La prima');
-this.state = { view: null, open: first ? 0 : -1, w: 0, pw: -1, disp: 'product', typing: false, dk: false, topVis: false };
+this.state = { qO: -1, view: null, open: first ? 0 : -1, w: 0, pw: -1, disp: 'product', typing: false, dk: false, topVis: false };
 this._raf = 0;
 this._tick = this._tick.bind(this);
 /* telefono: ogni riquadro parte solo quando e' in vista, e le sue immagini si caricano prima di scorrere */
+/* Provini: la riga toccata resta ferma mentre quella aperta sopra si richiude */
+this._qHold = (el) => { cancelAnimationFrame(this._qF); const y = el.getBoundingClientRect().top, t0 = performance.now(), over = Math.max(0, y + el.offsetHeight + 88 - window.innerHeight); const f = () => { const k = Math.min(1, (performance.now() - t0) / 460), d = el.getBoundingClientRect().top - (y - over * (1 - Math.pow(1 - k, 3))); if (Math.abs(d) >= 1) window.scrollBy({ top: d, behavior: 'instant' }); if (performance.now() - t0 < 560) this._qF = requestAnimationFrame(f); }; this._qF = requestAnimationFrame(f); };
+this._qShut = (e) => { if (this.state.qO >= 0 && window.innerWidth <= 760 && !(e.target.closest && e.target.closest('.gq-r'))) this.setState({ qO: -1 }); };
 this._ixRun = () => { if (window.innerWidth > 760) return; const H = window.innerHeight; document.querySelectorAll('.ix-row').forEach((el) => { const q = el.querySelector('.ix-strip').getBoundingClientRect(); if (q.top < H * 1.5 && q.bottom > -H && !el._ixE) { el._ixE = 1; el.querySelectorAll('img').forEach((m) => { m.loading = 'eager'; }); } const on = q.height > 0 && q.top < H - q.height * .55 && q.bottom > q.height * .3 ? '1' : '0'; if (el.getAttribute('data-run') !== on) el.setAttribute('data-run', on); }); };
 this._onScroll = () => { this._ixRun(); if (!this._raf) this._raf = requestAnimationFrame(this._tick); };
 }
@@ -514,6 +553,7 @@ try { this._etsInit(); } catch (e) {}
 this._pm = (e) => { this._px = e.clientX; this._py = e.clientY; this._curAt(e.target); };
 this._pl = () => { if (this._cur) this._cur.setAttribute('data-v', '0'); };
 document.addEventListener('pointermove', this._pm, { passive: true });
+document.addEventListener('click', this._qShut);
 document.documentElement.addEventListener('pointerleave', this._pl);
 window.addEventListener('scroll', this._onScroll, { passive: true });
 this._ngT = setInterval(() => this._negSync(), 300);
@@ -535,6 +575,7 @@ try { this._etsOff && this._etsOff(); } catch (e) {}
 clearInterval(this._rollT);
 clearInterval(this._txT);
 document.removeEventListener('pointermove', this._pm);
+document.removeEventListener('click', this._qShut);
 document.documentElement.removeEventListener('pointerleave', this._pl);
 window.removeEventListener('scroll', this._onScroll);
 clearInterval(this._ngT);
@@ -942,7 +983,12 @@ const six = [0, 1, 2, 3, 4, 5].map((j) => pool[j % pool.length]);
 const strip = six.concat(six).map((src, j) => ({ src: th(src), cls: 'ix-ph' + (j < 6 ? '' : ' dup') }));
 const L = lay(i);
 const ar = L.ar;
+const pick4 = k === 'kiwi' ? [0, 1, 4, 5] : [0, 1, 2, 3];
 return {
+four: pick4.map((j) => ({ src: th(pool[j % pool.length]) })),
+qCls: 'gq-r' + (st.qO === i ? ' op' : ''),
+qIn: () => { if (window.innerWidth > 760 && this.state.qO !== i) this.setState({ qO: i }); },
+qTap: (e) => { if ((window.innerWidth <= 760 || window.matchMedia('(hover:none)').matches) && this.state.qO !== i) { e.preventDefault(); e.stopPropagation(); this._qHold(e.currentTarget); this.setState({ qO: i }); } },
 ...p, ar: ar, strip: strip, gc: (L && L.gc) || 'auto', wd: (L && L.wd) || 'auto',
 d1: p.disc[0], d2: p.disc[1], dsep: p.disc[1] ? ', ' : '',
 nP: '(' + String(i + 1).padStart(2, '0') + ')',
@@ -961,7 +1007,7 @@ const tpFix = String(pr.topPos ?? 'Nel footer').startsWith('Fisso');
 const tpAr = String(pr.topForm ?? 'Etichetta con freccia').startsWith('Solo');
 
 return {
-rootCls: 'xw' + ((s) => s.startsWith('Più') ? ' dm-o' : s.startsWith('Bianco e nero +') ? ' dm-go' : s.startsWith('Bianco') ? ' dm-g' : s.startsWith('Sfoc') ? ' dm-b' : '')(String(pr.gridDim ?? 'Nessun')) + (String(pr.ixDisc ?? 'Una per riga').startsWith('In linea') ? ' dinl' : '') + '' + (String(pr.gridHover ?? 'Zoom').startsWith('Zoom') ? ' zm' : '') + (yS.startsWith('Al passaggio') ? ' y-hv' : yS.startsWith('Nascosto') ? ' y-no' : '') + (String(pr.ixDim ?? 'Si attenuano').startsWith('Si') ? ' dim' : '') + (String(pr.ixCols ?? 'Col. 6').startsWith('Col. 6') ? ' ixc6' : '') + (ftSame ? ' ft-same' : '') + (String(pr.heroCols ?? '4').startsWith('Come') ? '' : ' hw') + ((+(pr.heroSize ?? 20) || 0) > 0 ? ' hs' : ''),
+rootCls: 'xw' + ((g) => g.startsWith('Provini, due') ? ' gq2' : g.startsWith('Provini, un') ? ' gq1' : '')(String(pr.gridDesk ?? '')) + ((s) => s.startsWith('Più') ? ' dm-o' : s.startsWith('Bianco e nero +') ? ' dm-go' : s.startsWith('Bianco') ? ' dm-g' : s.startsWith('Sfoc') ? ' dm-b' : '')(String(pr.gridDim ?? 'Nessun')) + (String(pr.ixDisc ?? 'Una per riga').startsWith('In linea') ? ' dinl' : '') + '' + (String(pr.gridHover ?? 'Zoom').startsWith('Zoom') ? ' zm' : '') + (yS.startsWith('Al passaggio') ? ' y-hv' : yS.startsWith('Nascosto') ? ' y-no' : '') + (String(pr.ixDim ?? 'Si attenuano').startsWith('Si') ? ' dim' : '') + (String(pr.ixCols ?? 'Col. 6').startsWith('Col. 6') ? ' ixc6' : '') + (ftSame ? ' ft-same' : '') + (String(pr.heroCols ?? '4').startsWith('Come') ? '' : ' hw') + ((+(pr.heroSize ?? 20) || 0) > 0 ? ' hs' : ''),
 rootStyle: '--hw: calc((100vw - 32px + 20px) * ' + (parseInt(String(pr.heroCols ?? '4'), 10) || 4) + ' / 12 - 20px); --hs: ' + (+(pr.heroSize ?? 20) || 25) + 'px; --lg: ' + (+(pr.labGap ?? 20) || 0) + 'px; ' + '--zs: ' + ({ '6%': 1.06, '8%': 1.08, '10%': 1.1 }[String(pr.gridZoom ?? '')] || 1.035) + '; --m: 16px; --navw: 400; --negw: ' + String(pr.negW ?? '400') + '; --wg: ' + gap + 'px; --wr: 40px; --hh: ' + hh + '; --phs: ' + String(pr.heroSize ?? '20') + 'px; --ixs: ' + (ixBig ? '32px' : '25px') + '; --ixh: ' + (ixBig ? '112px' : '96px') + '; --ixsp: ' + ixsp + '; --fbg: ' + (ftDk ? '#1c1c1b' : '#ffffff') + '; --ffg: ' + (ftDk ? '#f2f2f0' : '#111111') + '; --frule: ' + (ftDk ? 'rgba(242,242,240,.16)' : 'rgba(17,17,17,.16)') + ';',
 mainCls: 'main' + (pageDk ? ' t-dk' : ''),
 words: words,
@@ -971,10 +1017,11 @@ rwStack: !txt, rwText: txt, rwCaret: mv === 'C' && !!st.typing,
 disp: st.disp || WORDS[st.w],
 rwRef: (this._rwR = this._rwR || ((el) => { this._rw = el; })),
 projects: projects,
+gqCls: 'gq' + (st.qO >= 0 ? ' has' : ''), gqOut: () => { if (window.innerWidth > 760 && this.state.qO >= 0) this.setState({ qO: -1 }); },
 isGrid: view === 'grid', isIndex: view === 'index',
 grOn: view === 'grid' ? 'true' : 'false', ixOn: view === 'index' ? 'true' : 'false',
 grUl: 'ul' + (view === 'grid' ? ' on' : ''), ixUl: 'ul' + (view === 'index' ? ' on' : ''),
-toGrid: () => this.setState({ view: 'grid' }),
+toGrid: () => this.setState({ view: 'grid', qO: -1 }),
 toIndex: () => this.setState({ view: 'index' }),
 ixCls: 'ix' + (st.open >= 0 ? ' has-op' : ''),
 ixLeave: () => {},
