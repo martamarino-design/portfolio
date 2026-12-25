@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>Demetro · Read more</title>
-<script src="./support.js?v=ae86ff7e"></script>
+<script src="./support.js?v=99a148c8"></script>
 </head>
 <body>
 <x-dc>
@@ -237,6 +237,17 @@ html:root body .ic[data-i="play"] i{font-size:.8em}
 @media (prefers-reduced-motion:reduce){html:root body .ic i:not(#v5a):not(#v5b):not(#v5c){transition:none!important}}
 /* Read more: righe dei dati senza freccia */
 html:root body .rm.dt-rows .cr:not(#v5a):not(#v5b):not(#v5c){grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important}
+
+/* 25/12 · Close in negativo, senza fascia; linee e testi che entrano scorrendo; niente linea dopo l'ultima riga */
+.pn-h.pn-h{position:fixed;top:0;right:0;left:auto;z-index:90;height:auto;padding:16px;background:none;color:#fff;mix-blend-mode:difference;visibility:hidden;opacity:0;pointer-events:none;transition:opacity .4s var(--ease),visibility 0s .4s}
+.rm.op .pn-h.pn-h{visibility:visible;opacity:1;pointer-events:auto;transition:opacity .4s var(--ease) .15s}
+.pn-h.pn-h .btn,.pn-h.pn-h .btn *{color:#fff}
+.rm .pn-b{padding-top:52px}
+.rm .crs > .cr:last-child{border-bottom:0}
+.pn-b [data-rv]{opacity:0;transform:translateY(14px);transition:opacity .7s var(--ease),transform .7s var(--ease)}
+.pn-b [data-rv="1"]{opacity:1;transform:none}
+.pn-b .ru[data-rv]{opacity:1;transform:scaleX(0);transform-origin:0 50%;transition:transform .9s var(--ease)}
+.pn-b .ru[data-rv="1"]{transform:none}
 </style>
 </helmet>
 <div class="{{cls}}" style="{{vars}}">
@@ -256,8 +267,8 @@ html:root body .rm.dt-rows .cr:not(#v5a):not(#v5b):not(#v5c){grid-template-colum
 </div>
 </sc-if>
 <button type="button" class="bd" tabindex="-1" aria-hidden="true" onClick="{{close}}"></button>
-<div class="pn" role="dialog" aria-modal="true" aria-labelledby="rm-title" onKeyDown="{{key}}" style="border-style: none">
 <div class="pn-h"><span></span><button type="button" class="btn" onClick="{{close}}" ref="{{closeRef}}"><span class="ic" data-i="close" aria-hidden="true"><span><i>×</i></span></span><span class="ul">Close</span></button></div>
+<div class="pn" role="dialog" aria-modal="true" aria-labelledby="rm-title" onKeyDown="{{key}}" style="border-style: none">
 <div class="pn-b" ref="{{bodyRef}}" onScroll="{{onScroll}}">
 <div class="pn-g">
 <h2 class="st" id="rm-title">An open-source tool for urban reforestation, <span class="g">from field tracing to long-term monitoring.</span></h2>
@@ -315,9 +326,19 @@ document.addEventListener("keydown", this._esc);
 }
 componentDidUpdate(pp, ps) {
 const was = pp && pp.embedded ? !!pp.open : !!(ps && ps.open);
+if (this._isOpen() !== !!was) this._rv(this._isOpen());
 if (this._isOpen() && !was && this._closeEl) setTimeout(() => { try { this._closeEl.focus({ preventScroll: true }); } catch (e) {} }, 350);
 }
 componentWillUnmount() { document.removeEventListener("keydown", this._esc); }
+_rv(on) {
+  const b = this._body; if (this._rio) { this._rio.disconnect(); this._rio = null; } if (!b) return;
+  b.querySelectorAll('[data-rv]').forEach((e) => e.removeAttribute('data-rv'));
+  if (!on || window.matchMedia('(prefers-reduced-motion:reduce)').matches) return;
+  const l = [...b.querySelectorAll('.st,.ch > .ru,.ch > h3,.ch .lt,.cr,.rm-f')].filter((e, i, a) => !a.some((o) => o !== e && o.contains(e)));
+  l.forEach((e) => e.setAttribute('data-rv', '0'));
+  this._rio = new IntersectionObserver((en) => { let k = 0; en.forEach((x) => { if (!x.isIntersecting) return; const e = x.target; this._rio && this._rio.unobserve(e); setTimeout(() => { if (e.hasAttribute('data-rv')) e.setAttribute('data-rv', '1'); }, 60 * k++); }); }, { root: b, rootMargin: '0px 0px -6% 0px' });
+  setTimeout(() => { if (this._rio) l.forEach((e) => this._rio.observe(e)); }, 160);
+}
 _close() { if (this.props.embedded) { if (typeof this.props.onClose === "function") this.props.onClose(); } else this.setState({ open: false }); }
 renderVals() {
 const P = this.props;

@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>Kiwipedia · carte (cerchio)</title>
-<script src="./support.js?v=ae86ff7e"></script>
+<script src="./support.js?v=99a148c8"></script>
 </head>
 <body>
 <x-dc>
@@ -43,7 +43,7 @@ body{margin:0;background:#fff;font-family:"Aspekta",system-ui,-apple-system,"Seg
 .stk-c .s1{transform:translate(-7%,2%) rotate(-9deg)}.stk-c .s2{transform:translate(6%,1%) rotate(7deg)}.stk-c .s3{transform:rotate(-1deg)}
 .ring-t{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);margin:0;z-index:60;color:#767676;font-family:"Aspekta",system-ui,-apple-system,"Segoe UI",sans-serif;font-size:19px;line-height:1.1;font-weight:500;letter-spacing:.02em;text-transform:uppercase;white-space:nowrap;opacity:0;transition:opacity .4s ease;pointer-events:none}
 .cl:not(.ring) .stk-c,.cl:not(.ring) .ring-t{display:none}
-.cl.ring.st-tri.stk .stk-c{opacity:1}
+.cl.ring.st-tri.kstk .stk-c{opacity:1}
 .cl.ring.tx.done .ring-t{opacity:1}
 @media (prefers-reduced-motion:reduce){.cc,.cc-m,.cc-in{transition:none !important}}
 </style>
@@ -81,7 +81,7 @@ componentDidMount() {
 if (this._lab) { this._lab.addEventListener("pointerover", this._over); this._lab.addEventListener("pointerleave", this._leave); this._lab.addEventListener("pointermove", this._pmove); }
 window.addEventListener("scroll", this._onScroll, { passive: true });
 this._seen = false;
-if (this._lab) { this._collapse(); this._lab.classList.add("stk"); }
+if (this._lab) { this._collapse(); this._lab.classList.add("kstk"); }
 const go = () => { if (this._seen) return; this._seen = true; this._start(); };
 try { this._io = new IntersectionObserver((es) => { es.forEach((e) => { if (e.isIntersecting) go(); }); }, { threshold: 0.35 }); if (this._lab) this._io.observe(this._lab); } catch (e) { setTimeout(go, 60); }
 }
@@ -106,7 +106,7 @@ _setP(p) {
 const L = this._lab; if (!L) return; const els = this._els(); const n = els.length;
 const k = Math.min(n, Math.floor(p * (n + 1)));
 els.forEach((e, j) => { const dealt = (n - 1 - j) < k; e.classList.toggle("on", dealt); e.classList.toggle("flip", !dealt); });
-L.classList.toggle("stk", k < n); L.classList.toggle("done", k >= n);
+L.classList.toggle("kstk", k < n); L.classList.toggle("done", k >= n);
 }
 _collapse() { const L = this._lab; this._els().forEach((e) => { e.classList.add("flip"); e.classList.remove("on"); }); }
 _ring() {
@@ -120,20 +120,20 @@ const pre = (Number(this._p().ringPre ?? 1.5) || 0) * 1000;
 const exd = (Number(this._p().ringExp ?? 0.8) || 0.8) * 1000;
 const gap = (Number(this._p().ringGap ?? 0.08) || 0.08) * 1000;
 const textFirst = String(this._p().ringLoop ?? "Prima").indexOf("Prima") === 0;
-L.classList.remove("done"); this._collapse(); L.classList.add("stk");
-if (rm) { els.forEach((e) => { e.classList.add("on"); e.classList.remove("flip"); }); L.classList.remove("stk"); L.classList.add("done"); return; }
+L.classList.remove("done"); this._collapse(); L.classList.add("kstk");
+if (rm) { els.forEach((e) => { e.classList.add("on"); e.classList.remove("flip"); }); L.classList.remove("kstk"); L.classList.add("done"); return; }
 if (deal.indexOf("scroll") > -1) { this._setP(0); this._onScroll(); return; }
 const one = deal.indexOf("Una") === 0;
 const run = () => {
-L.classList.remove("done"); L.classList.add("stk");
+L.classList.remove("done"); L.classList.add("kstk");
 this._later(() => {
 let end;
 if (one) {
-for (let k = 0; k < n; k++) this._later(() => { const e = els[n - 1 - k]; if (e) { e.classList.add("on"); e.classList.remove("flip"); } if (k === n - 1) L.classList.remove("stk"); }, k * gap);
+for (let k = 0; k < n; k++) this._later(() => { const e = els[n - 1 - k]; if (e) { e.classList.add("on"); e.classList.remove("flip"); } if (k === n - 1) L.classList.remove("kstk"); }, k * gap);
 end = (n - 1) * gap + exd;
 } else {
 els.forEach((e, i) => this._later(() => { e.classList.add("on"); e.classList.remove("flip"); }, i * 10));
-this._later(() => L.classList.remove("stk"), 120);
+this._later(() => L.classList.remove("kstk"), 120);
 end = exd + 10 * n;
 }
 this._later(() => L.classList.add("done"), end);
