@@ -7,7 +7,7 @@
 <meta name="description" content="Marta Marino is a product designer with a (photo)graphic eye, based in Milan.">
 <meta name="robots" content="noindex">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
-<script src="./support.js?v=6d0c0f41"></script>
+<script src="./support.js?v=d644d174"></script>
 </head>
 <body>
 <x-dc>
@@ -182,7 +182,10 @@ body[data-dc-editor-on]:not([data-dc-editor-tool="interact"]) .cur{display:none 
 .mw-vp.g6{padding-left:6px}.mw-vp.g6 .mw-i{padding-right:6px}
 .mw-vp.g4{padding-left:4px}.mw-vp.g4 .mw-i{padding-right:4px}
 .mw-vp.auto .mw-i.dup{display:block}
-.mw-vp.auto .mw-tr{animation:mwx 115s linear infinite}
+.mw-vp.auto .mw-tr{animation:mwx 460s linear infinite}
+/* 26/12: galleria piccola e piu vicina ad About; niente linea sotto l'ultima riga di What I do */
+@media (min-width:761px){html:root body .xh .mw.mw.mw{margin-top:0;margin-bottom:72px}html:root body .xh .mw .mw-vp .mw-i img{width:calc((100vw - 40px) / 6.1)}
+html:root body .svl .sl-row:last-of-type:not(#v5a):not(#v5b):not(#v5c){border-bottom:0!important}html:root body .svl .sl-row:last-of-type:not(#v5a):not(#v5b):not(#v5c)::after{display:none!important}}
 .mw-vp.auto:hover .mw-tr{animation-play-state:paused}
 @keyframes mwx{to{transform:translateX(-50%)}}
 .mw-vp.drag{overflow-x:auto;scrollbar-width:none;cursor:grab;touch-action:pan-x pan-y}
@@ -925,7 +928,7 @@ html:root body .svl:not(#v5a):not(#v5b):not(#v5c){--lo:0px!important}html:root b
 <div class="rule"></div>
 <div class="rowlab lb mw-h"><h2 class="hk">04/07</h2><a href="./works.html" class="hk"><span class="ic" data-i="go" aria-hidden="true"><span><i>→</i><i>→</i></span></span><span class="ul">See all works (07)</span></a></div>
 <div class="{{mwCls}}" onPointerDown="{{mwDown}}" onClickCapture="{{mwClick}}"><div class="mw-tr">
-<sc-for list="{{mw}}" as="w" hint-placeholder-count="10"><a href="./works.html" class="{{w.cls}}" aria-label="See all works (07)" tabIndex="{{w.tab}}" draggable="false"><img src="{{w.img}}" alt="{{w.alt}}" loading="lazy" draggable="false"></a></sc-for>
+<sc-for list="{{mw}}" as="w" hint-placeholder-count="10"><a href="./works.html" class="{{w.cls}}" aria-label="See all works (07)" aria-hidden="{{w.hid}}" tabIndex="{{w.tab}}" draggable="false"><img src="{{w.img}}" alt="{{w.alt}}" loading="lazy" draggable="false"></a></sc-for>
 </div></div>
 </div></sc-if>
 <sc-if value="{{mrOn}}" hint-placeholder-val="{{ false }}"><div class="{{mrCls}}" style="{{mrSt}}" aria-label="Other projects">
@@ -1753,7 +1756,7 @@ const P = [
 { title: "Còr: a Material System", href: './cor.html', img: 'assets/9f4e72cb042d5d708fc5c75b1cce361f.webp', pos: '50% 45%', alt: "A person holding the Fallo col còr! workshop poster in front of a brick wall", d1: 'Material Research', d2: 'Circular Design', year: '2026' },
 { title: "Non Sedia", href: './non-sedia.html', img: 'assets/5337db184a725ac18af37ff8edbbb2a0.webp', pos: '50% 76%', alt: "A woman tilting Non Sedia, a black steel valet chair with an oak tray", d1: 'Furniture Design', d2: 'Product Design', year: '2024' },
 { title: "Kiwipedia", href: './kiwipedia.html', img: 'assets/f8f3d8bc5a78b11b344cf412f48f3b76.webp', pos: '50% 50%', alt: "Three Kiwipedia boxes floating among cards, pawns and kiwifruit", d1: 'Packaging Design', d2: 'Product-service Design', year: '2023' },
-{ title: "Humans being Hum(ai)ns", href: './humans.html', img: 'assets/05e4ba21450d9eadede80c4e82def509.webp', pos: '50% 50%', alt: "The Humans being Hum(ai)ns installation: perforated panel, turntable and two hands holding a photograph", d1: 'Art Direction', d2: 'Storytelling', year: '2024–2025' }
+{ title: "Humans being Hum(ai)ns", href: './humans.html', img: 'assets/f456fdc2f05124220bc959f71b0c0773.webp', pos: '50% 50%', alt: "The Humans being Hum(ai)ns installation: perforated panel, turntable and two hands holding a photograph", d1: 'Art Direction', d2: 'Storytelling', year: '2024–2025' }
 ].map((p) => ({ ...p, aria: p.title + ', ' + p.d1 + ', ' + p.d2 }));
 
 
@@ -1836,11 +1839,8 @@ mwSt: '--mwn: ' + (parseInt(String(pr.mwPer ?? '4'), 10) || 4) + '; --mwar: ' + 
 mwCls: 'mw-vp ' + ((s) => s.startsWith('Si trascina') ? 'drag' : s.startsWith('Segue') ? 'scr' : 'auto')(String(pr.moreMove ?? '')) + ' n' + (parseInt(String(pr.mwPer ?? '4'), 10) || 4) + ({ '4:3': ' r43', '1:1': ' r11', '4:5': ' r45' }[String(pr.mwFmt ?? '3:2').slice(0, 3)] || '') + ({ '6': ' g6', '4': ' g4' }[String(parseInt(String(pr.mwGapI ?? '10'), 10))] || ''),
 mwDown: (this._mwD = this._mwD || ((e) => this._mwDown(e))),
 mwClick: (this._mwC = this._mwC || ((e) => { if (this._mwMoved) { e.preventDefault(); e.stopPropagation(); this._mwMoved = false; } })),
-mw: ((L) => L.concat(L, L, L).map((x, i) => Object.assign({}, x, { dup: i >= L.length })).map((x) => Object.assign({}, x, { cls: 'mw-i' + (x.dup ? ' dup' : ''), tab: x.dup ? '-1' : '0' })))([
-{ title: "Demetro", href: "./demetro.html", img: 'assets/74a2f3a7bbac5632f526060f094aed2f.webp', alt: "A woman in a young plantation reading the Demetro module, with Demetro beside her" },
-{ title: "The Three Faces of Munari", href: "./munari.html", img: 'assets/1b4b3294c1e7169330a91a58ec6b0232.webp', alt: "A reader behind the red cover of The Three Faces of Munari, in a sunlit kitchen" },
-{ title: "Growy", href: "./growy.html", img: 'assets/cae4927c7caff44310f43ab7e8202c37.webp', alt: "Two hands placing Growy in the soil of a raised bed, next to a lettuce" }
-]), caps: caps, picY: picY,
+/* tutte le foto dei sette progetti, mescolate; manca quella con Orografie, in attesa del permesso (4fc29f7ab48568c692902344beea1c02) */
+mw: ((L) => L.concat(L).map((x, i) => ({ img: x, alt: '', cls: 'mw-i' + (i >= L.length ? ' dup' : ''), tab: i ? '-1' : '0', hid: i ? 'true' : 'false' })))(['assets/196ed9632a207da5ac56c8a39c04ec43.webp', 'assets/dac9be64d64ef9070a641eab1b7b6363.webp', 'assets/208f4563af11c1c6234cc555016f3f5a.webp', 'assets/240b7723aedabdbde5dd422587ec028b.webp', 'assets/49fbdb5656f5561b247f9399b315751a.webp', 'assets/710c7e6f40c5e2017944ddca07e57adf.webp', 'assets/e2090afb9372a08b7f20ac4fc3964aec.webp', 'assets/552142d08f2fb396597476b5275a84bd.webp', 'assets/47bc0889c2137b4ca9a547b5d2f55f86.webp', 'assets/1015ccbf914d47d61735742f4430f396.webp', 'assets/68fb015865f47cdb30cc7f0cd45b1619.webp', 'assets/9736356141f8ac30360ed93dec19efd1.webp', 'assets/5333c8c78ba24309dad05cbc7956f56c.webp', 'assets/75c634555b8b56962af94e3fe5ea9501.webp', 'assets/747170027e1de5a8c272db3de5b90519.webp', 'assets/5dc789b70a1f123ead3c86b5640cb67f.webp', 'assets/a445b611af9240466bed7e2117f207f1.webp', 'assets/ffaff9ba3f0edcba3ec8527460e2800f.webp', 'assets/ee7022968097338458cd24ec28bd6a3f.webp', 'assets/cd5c28db845c124e90ca7e49c0d02358.webp', 'assets/29a93f8984d583927ccddf8e85840028.webp', 'assets/b7a06552a89c0e7eeb1779de423190c8.webp', 'assets/53042ab54b55c2dbb3b09e0c9dfb5253.webp', 'assets/e43251f912b7e435b411a8aa0689d49f.webp', 'assets/9699f569ffdc502e8529aeb09ccfe041.webp', 'assets/3a7aee4e8d2e661099bd9c7feb7ea53c.webp', 'assets/901b64d721638b454ce6087e6483275c.webp', 'assets/23a40e32d92e065b22d280e58d9c2052.webp', 'assets/1bca615e13208576414f3f9182130349.webp', 'assets/eab19a28a6a63271ac49c850e9037c81.webp', 'assets/bd388c085ea50fe1d80d340d0418eae7.webp', 'assets/ed8417c5a499a72947a259cdcf2c2764.webp', 'assets/70f0da3d42403641da096f66458f45e0.webp', 'assets/7704691fc8f45d8db5275d6a03fe9fc2.webp', 'assets/502a5636f056ffb598eca265f0d1f6fb.webp', 'assets/8e50a8c77ff235e1184b7861f3220dc8.webp', 'assets/5c4f46f5a88614a52fc0a2d48c20186b.webp', 'assets/3dd6c2bae2b84aadc1efdd811ae044a2.webp', 'assets/a4e0f1442eb4b28aec658f14a53ffed2.webp', 'assets/c8475a87807daf73b0ff053784733068.webp', 'assets/9d71af20eb74399a1ed79fb7f9273e64.webp']), caps: caps, picY: picY,
 accCls: 'acc' + (st.open >= 0 ? ' has-op' : ''),
 cards: cards,
 ftBg: ftBg, ftFg: ftFg,

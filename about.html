@@ -7,7 +7,7 @@
 <meta name="description" content="About Marta Marino, product designer based in Milan: approach, experience and photography.">
 <meta name="robots" content="noindex">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
-<script src="./support.js?v=6d0c0f41"></script>
+<script src="./support.js?v=d644d174"></script>
 </head>
 <body>
 <x-dc>
@@ -2309,7 +2309,7 @@ const zi = z >= 0 && z < FILM.length ? z : 0;
 const cxOn = on && L === 'cx';
 const cxS = String(pr.mm_cx ?? 'Come');
 this._cxMode = !cxOn ? '' : cxS.startsWith('Mazzetto') ? 'hold' : cxS.startsWith('Sparse') ? 'deep' : 'ref';
-const SZ = Number(pr.mm_cxSize ?? 180) || 180;
+const XP = window.__cxp || {}; const SZ = XP.sz || Number(pr.mm_cxSize ?? 180) || 180;
 this._cxStk = (Number(pr.mm_cxStack ?? 300) || 300) / SZ;
 this._cxPop = String(pr.mm_cxTr ?? 'Esplodono').startsWith('Compaiono');
 this._cxRate = Number(pr.mm_cxRate ?? 5) || 5;
@@ -2318,7 +2318,7 @@ this._cxEarly = String(pr.mm_cxFrom ?? 'Continua').startsWith('Parte prima');
 this._cxExp = Number(pr.mm_cxExp ?? 100) || 100;
 { const om = String(pr.mm_cxOpen ?? 'Clic'); this._cxOM = om.startsWith('Al passaggio') ? 'hover' : om.startsWith('Magnetic +') ? 'magopen' : om.startsWith('Magnetic') ? 'mag' : 'open'; }
 this._cxG = Number(pr.mm_cxGrow ?? 1.6) || 1.6;
-const cxItems = cxOn ? FILM.map((f, i) => { const ar = RAT[i] / 420; const w = ar < 1 ? Math.round(SZ * ar) : SZ; const h = ar < 1 ? SZ : Math.round(SZ / ar); return { src: f[0], aria: 'Open photo ' + (i + 1) + ': ' + f[1], cap: capOf(i), w: w, h: h, hw: Math.round(w / 2), hh: Math.round(h / 2), open: (this['_cxo' + i] = this['_cxo' + i] || (() => { if (this._cxOM === 'open' || this._cxOM === 'magopen') this.setState({ mmZ: i }); })) }; }) : [];
+const cxItems = cxOn ? (XP.x2 ? FILM.concat(FILM.slice(4), FILM.slice(0, 4)) : FILM).map((f, n) => { const i = (n < FILM.length ? n : n + 4) % FILM.length; const ar = RAT[i] / 420; const w = ar < 1 ? Math.round(SZ * ar) : SZ; const h = ar < 1 ? SZ : Math.round(SZ / ar); return { src: f[0], aria: 'Open photo ' + (i + 1) + ': ' + f[1], cap: capOf(i), w: w, h: h, hw: Math.round(w / 2), hh: Math.round(h / 2), open: (this['_cxo' + i] = this['_cxo' + i] || (() => { if (this._cxOM === 'open' || this._cxOM === 'magopen') this.setState({ mmZ: i }); })) }; }) : [];
 return {
 cxOn: cxOn, cxItems: cxItems, cxLen: (() => { const c = this._cx(); return String(this._cxMode === 'ref' ? c.hold + c.adv + c.tail : Number(pr.mm_cxLen ?? 300) || 300); })(),
 cxStCls: 'cx-st' + (this._cxOM === 'magopen' ? ' cx-hv' : this._cxOM !== 'open' ? ' cx-gr' : String(pr.mm_cxHov ?? 'Numero').startsWith('Numero') ? ' cx-hv' : ''),
@@ -3045,7 +3045,7 @@ const toolsLine = String(pr.toolsMode ?? 'Una riga sola').startsWith('Una riga')
 // 19/11 · Marta's mockup: title / where / city / year
 const EDU = [['MSc Integrated Product Design', 'Politecnico di Milano', 'Milan, Italy', '2023–2026'], ['Erasmus+ Program', 'ENSCI–Les Ateliers', 'Paris, France', '2025'], ['BSc Industrial Product Design', 'Politecnico di Milano', 'Milan, Italy', '2020–2023']];
 const EXP = [['Teaching Assistant, First Year Lab', 'Politecnico di Milano', 'Milan, Italy', '2026'], ['Brand Identity Designer', 'Build It Up Italia', '', '2023'], ['Research Assistant, Cometa Lab', 'Politecnico di Milano', 'Milan, Italy', '2022']];
-const REC = [['Còr, exhibition', 'Physis, Ecologies of Emergence', 'Naples, Italy', '2026'], ['Demetro, selection', 'Distributed Design Platform', '', '2025'], ['Growy, shortlist', 'iF Design Student Award, Top 300', '', ''], ['4YouJacket, publication', 'Design & Autism, Maggioli Editore', '', '2025'], ['Demetro, exhibition', 'Food&City, Feeding Sustainability', 'Milan, Italy', '2025'], ['Non Sedia, exhibition', 'Milan Design Week, Mosca Partners', 'Milan, Italy', '2024'], ['Non Sedia, selection', 'Orografie’s Second Collection', '', '2023'], ['Kinder Toys Workshop, second prize', 'Ferrero × Politecnico di Milano', 'Milan, Italy', '2023']];
+const REC = [['Còr, exhibition', 'Physis, Ecologies of Emergence', 'Naples, Italy', '2026'], ['Demetro, selection', 'Distributed Design Platform', '', '2025'], ['Growy, shortlist', 'iF Design Student Award, Top 300', '', '2025'], ['4YouJacket, publication', 'Design & Autism, Maggioli Editore', '', '2025'], ['Demetro, exhibition', 'Food&City, Feeding Sustainability', 'Milan, Italy', '2025'], ['Non Sedia, exhibition', 'Milan Design Week, Mosca Partners', 'Milan, Italy', '2024'], ['Non Sedia, selection', 'Orografie’s Second Collection', '', '2023'], ['Kinder Toys Workshop, second prize', 'Ferrero × Politecnico di Milano', 'Milan, Italy', '2023']];
 const TOOLS = [['3D modeling & CAD', 'SolidWorks, Rhino, Fusion 360, AutoCAD, Shapr3D'], ['Rendering', 'KeyShot, Blender'], ['Digital fabrication', '3D printing (FDM / SLA), laser cutting'], ['UI & prototyping', 'Figma'], ['Graphic, editorial and illustration', 'Photoshop, Illustrator, InDesign, Lightroom, Canva, Procreate'], ['Generative AI', 'Claude, ChatGPT, Gemini, Nano Banana, Vizcom, Adobe Firefly'], ['Collaboration', 'Miro, FigJam, Microsoft 365']];
 const groups = comp
 ? [{ label: 'Background', rows: [EXP[0], EDU[0], EDU[1], EDU[2], EXP[1]], sum: 'Product design in Milan and Paris, teaching and research' }]
