@@ -7,7 +7,7 @@
 <meta name="description" content="Growy, a companion for urban gardens.">
 <meta name="robots" content="noindex">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
-<script src="./support.js?v=f67e3fc2"></script>
+<script src="./support.js?v=6d0c0f41"></script>
 </head>
 <body>
 <x-dc>
@@ -1436,7 +1436,7 @@ html.r-c .rm.rm.rm .st.st.st{grid-column:4/span 9!important;max-width:none!impor
 }
 </style><script>(function(){
 var G=[{"k": "r", "n": "Apertura", "o": [["", "Come oggi"], ["a", "A · 8 colonne"], ["b", "B · Tutta"], ["c", "C · A destra"]]}, {"k": "s", "n": "Scroll", "o": [["", "Come oggi"], ["p", "Più pronto"], ["l", "Leggero"], ["b", "Del browser"]]}],H=document.documentElement,q=document.createElement('div');q.id='gp';
-var S={'':null,p:{c:.2,k:1},l:{c:.3,k:1},b:{off:1}};
+var S={'':null,p:{c:.16,k:1},l:{c:.26,k:1},b:{off:1}};
 G.forEach(function(g){var d=document.createElement('div'),h='<b>'+g.n+'</b>';g.o.forEach(function(o){h+='<button data-v="'+o[0]+'">'+o[1]+'</button>'});d.innerHTML=h;
  function set(v){g.o.forEach(function(o){if(o[0]&&g.k!=='s')H.classList.toggle(g.k+'-'+o[0],o[0]===v)});if(g.k==='s')window.__scr=S[v]||undefined;[].forEach.call(d.querySelectorAll('button'),function(b){b.setAttribute('aria-pressed',String(b.dataset.v===v))});try{sessionStorage.setItem('gp'+g.k,v)}catch(e){}}
  d.addEventListener('click',function(e){var b=e.target.closest('button');if(b)set(b.dataset.v)});q.appendChild(d);
