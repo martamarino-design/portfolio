@@ -7,7 +7,7 @@
 <meta name="description" content="About Marta Marino, product designer based in Milan: approach, experience and photography.">
 <meta name="robots" content="noindex">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
-<script src="./support.js?v=99a148c8"></script>
+<script src="./support.js?v=a40e4259"></script>
 </head>
 <body>
 <x-dc>
@@ -1184,10 +1184,8 @@ html:root body .xa.mnbio-l #bio .ab-nt{grid-column:1 / span 6!important}
 .jk{padding:40px 0 160px;row-gap:40px;align-items:start}
 .jk-c{grid-column:span 3}
 .jk-t,.jk-y{display:none}
-/* 25/12: niente biglietto da visita, i dati sono nel footer; ritratto piccolo sotto la frase */
+/* 26/12: niente biglietto da visita, i dati sono nel footer; il ritratto parte in basso a sinistra e resta fermo mentre scorre la Bio */
 .mn .mn-sp .mn-info.mn-info{display:none}
-.mn .mn-scr.mn-scr{min-height:0;padding-bottom:0}
-.mn .mn-scr > .mn-sp{min-height:0;flex:none;height:72px}
 .jk-h{margin:0 0 20px;font-size:13px;line-height:1.3;font-weight:550;letter-spacing:.03em;text-transform:uppercase;color:var(--fg);display:flex;gap:6px;align-items:baseline}
 .jk-h .n{color:var(--mu);font-variant-numeric:tabular-nums}
 .jk-l{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:20px;font-size:13px;line-height:1.3;font-weight:550;letter-spacing:-.01em}
@@ -3276,5 +3274,5 @@ curRef: (this._cR = this._cR || ((el) => { this._cur = el; }))
 }
 
 </script>
-<style>#gp{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(12px + env(safe-area-inset-bottom));z-index:999;padding:8px;background:#111;color:#f2f2f0;display:flex;gap:8px;font-size:14px;border-radius:12px;white-space:nowrap}#gp button{all:unset;padding:9px 14px;border-radius:8px;background:#333;cursor:pointer}#gp button[aria-pressed=true]{background:#f2f2f0;color:#111}@media(min-width:761px){#gp{display:none}}html.lg{--bw:450}</style><script>(function(){var q=document.createElement('div'),H=document.documentElement;q.id='gp';q.innerHTML='<button data-v="0">Marcato</button><button data-v="1">Leggero</button>';document.body.appendChild(q);function set(v){H.classList.toggle('lg',v==='1');[].forEach.call(q.children,function(b){b.setAttribute('aria-pressed',String(b.dataset.v===v))})}q.addEventListener('click',function(e){var b=e.target.closest('button');if(b)set(b.dataset.v)});set('0');var n=0,t=setInterval(function(){var w=document.querySelector('x-none');if(w&&''&&document.querySelector('.ix-row')){clearInterval(t);setTimeout(function(){scrollTo(0,w.getBoundingClientRect().top+scrollY-52)},700)}if(++n>40)clearInterval(t)},200)})();</script></body>
+<style>#gp{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(12px + env(safe-area-inset-bottom));z-index:999;padding:8px;background:#111;color:#f2f2f0;display:flex;gap:8px;font-size:14px;border-radius:12px;white-space:nowrap}#gp button{all:unset;padding:9px 14px;border-radius:8px;background:#333;cursor:pointer}#gp button[aria-pressed=true]{background:#f2f2f0;color:#111}@media(min-width:761px){#gp{display:none}}html.g24{--bigm:24px}</style><script>(function(){var q=document.createElement('div');q.id='gp';q.innerHTML='<button data-v="0">20 px</button><button data-v="1">24 px</button>';document.body.appendChild(q);function set(v){document.documentElement.classList.toggle('g24',v==='1');[].forEach.call(q.children,function(b){b.setAttribute('aria-pressed',String(b.dataset.v===v))})}q.addEventListener('click',function(e){var b=e.target.closest('button');if(b)set(b.dataset.v)});set('0')})()</script></body>
 </html>

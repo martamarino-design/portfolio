@@ -7,7 +7,7 @@
 <meta name="description" content="Seven projects across product, furniture, packaging and editorial design by Marta Marino.">
 <meta name="robots" content="noindex">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
-<script src="./support.js?v=99a148c8"></script>
+<script src="./support.js?v=a40e4259"></script>
 </head>
 <body>
 <x-dc>
@@ -389,34 +389,34 @@ html:root body .ic[data-i="play"] i{font-size:.8em}
 .gq-ar{display:inline-block;margin-left:8px;font-size:.8em;color:var(--mu)}
 .gq-y,.gq-d{font-size:13px;line-height:1.3;font-weight:500;letter-spacing:-.01em;color:var(--mu)}
 .gq-d{grid-column:1 / -1}
-@media (max-width:760px){.xw .works .gr.gr{display:none}.xw .works .gq{display:grid;grid-template-columns:minmax(0,1fr);row-gap:4px;padding:12px 0 104px;overflow-anchor:none}
-/* info: coprono la riga dopo, gia' sbiadita, cosi' non si sposta nulla */
-.gq-r{position:relative}
-.gq-w,.gq-r.op .gq-w{position:absolute;left:0;right:0;top:calc(100% + 1px);z-index:3;display:block;min-height:calc((100vw - 44px) / 4 + 3px);background:#fff;opacity:0;visibility:hidden;transition:opacity .3s ease,visibility 0s .3s}
-.gq-r.op .gq-w{opacity:1;visibility:visible;transition:opacity .3s ease}
+@media (max-width:760px){.xw .works .gr.gr{display:none}.xw .works .gq{display:grid;grid-template-columns:minmax(0,1fr);row-gap:4px;padding:12px 0 72px;overflow-anchor:none}
+/* info: la riga si apre piano e quelle sotto scendono, niente viene coperto */
+.gq-a::before{height:8px}.gq-a::after{height:20px}
 }
 @media (min-width:761px){
 .xw.gq1 .works .gr.gr,.xw.gq2 .works .gr.gr{display:none}
 .xw.gq1 .works .gq,.xw.gq2 .works .gq{display:grid;padding:16px 0 64px}
 .xw.gq2 .works .gq{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:20px;row-gap:0}
-.gq-p{gap:6px}.gq-i{aspect-ratio:3 / 2}
+.gq-p{gap:6px}.gq-i{aspect-ratio:4 / 3}
+/* la hero lascia 11 px sotto le foto: titolo e anno escono scorrendo, a ogni altezza di schermo */
+.xw.gq2 .hero{height:calc(100vh - 72px - (100vw - 76px) / 8)}
 /* 3 foto; titolo e anno sempre visibili, freccia e discipline al passaggio */
 .gq .gq-p.gq-p{grid-template-columns:repeat(3,minmax(0,1fr))}.gq .gq-p .gq-i:nth-of-type(4){display:none}
 .gq-w,.gq-r.op .gq-w{grid-template-rows:1fr;visibility:visible;transition:none}
 .gq-a.gq-a{grid-template-columns:auto minmax(0,1fr) auto;row-gap:0}
-.gq-a.gq-a::before{height:8px}.gq-a.gq-a::after{height:20px}
+.gq-a.gq-a::before{height:12px}.gq-a.gq-a::after{height:20px}
 .gq-t{font-size:16px;font-weight:500}
 .gq-d.gq-d{grid-column:2;grid-row:2;white-space:nowrap}.gq-y{grid-column:3;grid-row:2}.gq-t{grid-column:1;grid-row:2}
 .gq-d.gq-d,.gq-ar{opacity:0;transition:opacity .3s ease}.gq-r.op .gq-d,.gq-r.op .gq-ar{opacity:1}
 }
 @media (prefers-reduced-motion:reduce){.gq-p,.gq-w,.gq-r.op .gq-w{transition:none}}
-/* telefono, 25/12 (reference di Marta): un riquadro 3:2 per progetto, le immagini scorrono in verticale a scatti: ferme 2,1 s, poi 0,9 s di movimento. Partono quando il progetto e' in vista (data-run) */
-@keyframes ixv{0.0%{transform:translate3d(0,-0%,0);animation-timing-function:linear}11.667%{transform:translate3d(0,-0%,0);animation-timing-function:cubic-bezier(.65,0,.35,1)}16.667%{transform:translate3d(0,-100%,0);animation-timing-function:linear}28.333%{transform:translate3d(0,-100%,0);animation-timing-function:cubic-bezier(.65,0,.35,1)}33.333%{transform:translate3d(0,-200%,0);animation-timing-function:linear}45.0%{transform:translate3d(0,-200%,0);animation-timing-function:cubic-bezier(.65,0,.35,1)}50.0%{transform:translate3d(0,-300%,0);animation-timing-function:linear}61.667%{transform:translate3d(0,-300%,0);animation-timing-function:cubic-bezier(.65,0,.35,1)}66.667%{transform:translate3d(0,-400%,0);animation-timing-function:linear}78.333%{transform:translate3d(0,-400%,0);animation-timing-function:cubic-bezier(.65,0,.35,1)}83.333%{transform:translate3d(0,-500%,0);animation-timing-function:linear}95.0%{transform:translate3d(0,-500%,0);animation-timing-function:cubic-bezier(.65,0,.35,1)}100%{transform:translate3d(0,-600%,0)}}
+/* telefono, 25/12 (reference di Marta): un riquadro 3:2 per progetto, le immagini scorrono in verticale a scatti: ferme 1 s, poi 0,6 s di movimento. Partono quando il progetto e' in vista (data-run) */
+@keyframes ixv{0.000%{transform:translate3d(0,-0%,0);animation-timing-function:linear}10.417%{transform:translate3d(0,-0%,0);animation-timing-function:cubic-bezier(.65,0,.35,1)}16.667%{transform:translate3d(0,-100%,0);animation-timing-function:linear}27.083%{transform:translate3d(0,-100%,0);animation-timing-function:cubic-bezier(.65,0,.35,1)}33.333%{transform:translate3d(0,-200%,0);animation-timing-function:linear}43.750%{transform:translate3d(0,-200%,0);animation-timing-function:cubic-bezier(.65,0,.35,1)}50.000%{transform:translate3d(0,-300%,0);animation-timing-function:linear}60.417%{transform:translate3d(0,-300%,0);animation-timing-function:cubic-bezier(.65,0,.35,1)}66.667%{transform:translate3d(0,-400%,0);animation-timing-function:linear}77.083%{transform:translate3d(0,-400%,0);animation-timing-function:cubic-bezier(.65,0,.35,1)}83.333%{transform:translate3d(0,-500%,0);animation-timing-function:linear}93.750%{transform:translate3d(0,-500%,0);animation-timing-function:cubic-bezier(.65,0,.35,1)}100%{transform:translate3d(0,-600%,0)}}
 @media (max-width:760px){
 .xw .ix .ix-row .ix-strip.ix-strip{aspect-ratio:3 / 2;overflow:hidden;margin:0;padding:0}
-.xw .ix .ix-row .ix-tr.ix-tr{flex-direction:column;width:100%;height:100%;animation:ixv 18s infinite;animation-play-state:paused;will-change:transform}
+.xw .ix .ix-row .ix-tr.ix-tr{flex-direction:column;width:100%;height:100%;animation:ixv 9.6s infinite;animation-play-state:paused;will-change:transform}
 .xw .ix .ix-row[data-run="1"] .ix-tr.ix-tr{animation-play-state:running}
-.xw .ix .ix-row:nth-of-type(even) .ix-tr.ix-tr{animation-delay:1.4s}
+.xw .ix .ix-row:nth-of-type(even) .ix-tr.ix-tr{animation-delay:.8s}
 .xw .ix .ix-row .ix-ph.ix-ph{display:block;flex:0 0 100%;width:100%;height:100%;padding:0}
 .xw .ix .ix-row .ix-pm.ix-pm{display:block;width:100%;height:100%;aspect-ratio:auto}
 }
@@ -553,8 +553,8 @@ this.state = { qO: -1, view: null, open: first ? 0 : -1, w: 0, pw: -1, disp: 'pr
 this._raf = 0;
 this._tick = this._tick.bind(this);
 /* telefono: ogni riquadro parte solo quando e' in vista, e le sue immagini si caricano prima di scorrere */
-/* Provini: nulla si sposta; solo se le info finirebbero sotto il bordo la pagina sale quel poco che basta */
-this._qHold = (el) => { const o = el.getBoundingClientRect().bottom + 84 - window.innerHeight; if (o > 0) window.scrollBy({ top: o, behavior: 'smooth' }); };
+/* Provini: se le info finirebbero sotto il bordo la pagina sale quel poco che basta */
+this._qHold = (el) => { const w = el.parentElement.querySelector('.gq-a'), o = el.getBoundingClientRect().bottom + (w ? w.scrollHeight : 72) + 8 - window.innerHeight; if (o > 0) window.scrollBy({ top: o, behavior: 'smooth' }); };
 this._qShut = (e) => { if (this.state.qO >= 0 && window.innerWidth <= 760 && !(e.target.closest && e.target.closest('.gq-r'))) this.setState({ qO: -1 }); };
 this._ixRun = () => { if (window.innerWidth > 760) return; const H = window.innerHeight; document.querySelectorAll('.ix-row').forEach((el) => { const q = el.querySelector('.ix-strip').getBoundingClientRect(); if (q.top < H * 1.5 && q.bottom > -H && !el._ixE) { el._ixE = 1; el.querySelectorAll('img').forEach((m) => { m.loading = 'eager'; }); } const on = q.height > 0 && q.top < H - q.height * .55 && q.bottom > q.height * .3 ? '1' : '0'; if (el.getAttribute('data-run') !== on) el.setAttribute('data-run', on); }); };
 this._onScroll = () => { this._ixRun(); if (!this._raf) this._raf = requestAnimationFrame(this._tick); };

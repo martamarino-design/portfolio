@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>Mobile · menu e regole per telefono di tutte le pagine</title>
-<script src="./support.js?v=99a148c8"></script>
+<script src="./support.js?v=a40e4259"></script>
 </head>
 <body>
 <x-dc>
@@ -13,11 +13,7 @@
 .mb-b,.mb{display:none}
 .mb-b,.mb,.mb *{box-sizing:border-box;font-family:"Aspekta",system-ui,-apple-system,"Segoe UI",sans-serif}
 @media (max-width:760px){
-.mb-b{display:block;position:fixed;right:4px;top:0;z-index:96;height:47px;min-width:44px;padding:0 12px;margin:0;border:0;background:none;color:#fff;mix-blend-mode:difference;font-size:0;cursor:pointer;-webkit-tap-highlight-color:transparent}
-.mb-b::before,.mb-b::after{content:"";position:absolute;right:12px;top:22.5px;width:18px;height:2.2px;background:currentColor;transition:transform .35s cubic-bezier(.22,.61,.36,1)}
-.mb-b::after{transform:rotate(90deg)}
-.mb-b[aria-expanded="true"]::before{transform:rotate(45deg)}
-.mb-b[aria-expanded="true"]::after{transform:rotate(135deg)}
+.mb-b{display:block;position:fixed;right:4px;top:0;z-index:96;height:47px;min-width:44px;padding:0 12px;margin:0;border:0;background:none;color:#fff;mix-blend-mode:difference;font-size:20.5px;line-height:47px;font-weight:500;letter-spacing:-.02em;cursor:pointer;-webkit-tap-highlight-color:transparent}
 .mb-b:focus-visible,.mb a:focus-visible{outline:2px solid currentColor;outline-offset:4px}
 .mb{display:flex;flex-direction:column;position:fixed;inset:0;z-index:95;background:rgba(255,255,255,.82);-webkit-backdrop-filter:blur(24px);backdrop-filter:blur(24px);color:#111;padding:16px;height:100dvh;overflow-y:auto;visibility:hidden;opacity:0;transition:opacity .3s cubic-bezier(.22,.61,.36,1),visibility 0s .3s}
 .mb.on{visibility:visible;opacity:1;transition:opacity .3s cubic-bezier(.22,.61,.36,1)}
@@ -39,9 +35,7 @@ html:root body .svl .sl-row:last-of-type::after{display:none!important}
 /* barra: restano monogramma e Menu */
 html:root body .nav-links:not(#t1):not(#t2):not(#t3):not(#t4):not(#t5):not(#t6),html:root body .nav .ck:not(#t1):not(#t2):not(#t3):not(#t4):not(#t5):not(#t6),html:root body .nav .mm-ck:not(#t1):not(#t2):not(#t3):not(#t4):not(#t5):not(#t6),html:root body .mm-ck:not(#t1):not(#t2):not(#t3):not(#t4):not(#t5):not(#t6){display:none!important}
 /* testi grandi */
-html:root body .sec-t .big:not(#t1):not(#t2):not(#t3):not(#t4):not(#t5):not(#t6),html:root body .sec-t .big .w:not(#t1):not(#t2):not(#t3):not(#t4):not(#t5):not(#t6),html:root body .ab-p:not(#t1):not(#t2):not(#t3):not(#t4):not(#t5):not(#t6),html:root body .ab-p .w:not(#t1):not(#t2):not(#t3):not(#t4):not(#t5):not(#t6),html:root body .ap-st:not(#t1):not(#t2):not(#t3):not(#t4):not(#t5):not(#t6),html:root body .ap-st .w:not(#t1):not(#t2):not(#t3):not(#t4):not(#t5):not(#t6),html:root body .mo-p:not(#t1):not(#t2):not(#t3):not(#t4):not(#t5):not(#t6),html:root body .mo .mo-p .w:not(#t1):not(#t2):not(#t3):not(#t4):not(#t5):not(#t6){font-size:20px!important;line-height:1.15!important;letter-spacing:-.01em!important;font-weight:var(--bw,525)!important}
-/* Home: stessa misura della frase di Index */
-html:root body h1.ph:not(#t1):not(#t2):not(#t3):not(#t4):not(#t5):not(#t6),html:root body h1.ph .ph-ln:not(#t1):not(#t2):not(#t3):not(#t4):not(#t5):not(#t6),html:root body h1.ph b:not(#t1):not(#t2):not(#t3):not(#t4):not(#t5):not(#t6){font-size:16px!important;line-height:1.2!important}
+html:root body .sec-t .big:not(#t1):not(#t2):not(#t3):not(#t4):not(#t5):not(#t6),html:root body .sec-t .big .w:not(#t1):not(#t2):not(#t3):not(#t4):not(#t5):not(#t6),html:root body .ab-p:not(#t1):not(#t2):not(#t3):not(#t4):not(#t5):not(#t6),html:root body .ab-p .w:not(#t1):not(#t2):not(#t3):not(#t4):not(#t5):not(#t6),html:root body .ap-st:not(#t1):not(#t2):not(#t3):not(#t4):not(#t5):not(#t6),html:root body .ap-st .w:not(#t1):not(#t2):not(#t3):not(#t4):not(#t5):not(#t6),html:root body .mo-p:not(#t1):not(#t2):not(#t3):not(#t4):not(#t5):not(#t6),html:root body .mo .mo-p .w:not(#t1):not(#t2):not(#t3):not(#t4):not(#t5):not(#t6){font-size:var(--bigm,20px)!important;line-height:1.15!important;letter-spacing:-.01em!important;font-weight:450!important}
 html:root body .big .sup:not(#t1):not(#t2):not(#t3):not(#t4):not(#t5):not(#t6),html:root body .ab-p sup:not(#t1):not(#t2):not(#t3):not(#t4):not(#t5):not(#t6),html:root body .ap-st sup:not(#t1):not(#t2):not(#t3):not(#t4):not(#t5):not(#t6){font-size:11px!important}
 html:root body .ttl:not(#t1):not(#t2):not(#t3):not(#t4):not(#t5):not(#t6){align-items:last baseline!important;gap:16px!important}
 html:root body .ttl h1:not(#t1):not(#t2):not(#t3):not(#t4):not(#t5):not(#t6){font-size:30px!important;line-height:1.06!important}
@@ -102,9 +96,9 @@ html:root body .hero h1.hp .hp-br:not(#t1):not(#t2):not(#t3):not(#t4):not(#t5):n
 html:root body .vk-lbo:not(#t1):not(#t2):not(#t3):not(#t4):not(#t5):not(#t6){margin-top:0!important;padding-top:0!important}
 html:root body .vk-lbo .rule:not(#t1):not(#t2):not(#t3):not(#t4):not(#t5):not(#t6){display:none!important}
 html:root body .vk-lbo .rowlab:not(#t1):not(#t2):not(#t3):not(#t4):not(#t5):not(#t6){position:absolute!important;width:1px!important;height:1px!important;overflow:hidden!important;clip-path:inset(50%)!important;padding:0!important;margin:0!important}
-/* Home */
+/* Home: frase come quella di Index */
 html:root body .sec.hero:has(.mm-slot):not(#t1):not(#t2):not(#t3):not(#t4):not(#t5):not(#t6){height:100svh!important;min-height:480px!important}
-html:root body .hero .ph-tl:not(#t1):not(#t2):not(#t3):not(#t4):not(#t5):not(#t6),html:root body .hero .ph-tl .ph-ln:not(#t1):not(#t2):not(#t3):not(#t4):not(#t5):not(#t6),html:root body .hero .ph-tl .ph-ln *:not(#t1):not(#t2):not(#t3):not(#t4):not(#t5):not(#t6){font-size:min(20px,4.9vw)!important}
+html:root body .hero .ph-tl:not(#t1):not(#t2):not(#t3):not(#t4):not(#t5):not(#t6),html:root body .hero .ph-tl .ph-ln:not(#t1):not(#t2):not(#t3):not(#t4):not(#t5):not(#t6),html:root body .hero .ph-tl .ph-ln *:not(#t1):not(#t2):not(#t3):not(#t4):not(#t5):not(#t6){font-size:16px!important;line-height:1.2!important}
 html:root body .wk-grid:not(#t1):not(#t2):not(#t3):not(#t4):not(#t5):not(#t6),html:root body .gr:not(#t1):not(#t2):not(#t3):not(#t4):not(#t5):not(#t6){grid-template-columns:minmax(0,1fr)!important;row-gap:48px!important}
 html:root body .wk-grid .wk:not(#t1):not(#t2):not(#t3):not(#t4):not(#t5):not(#t6),html:root body .gr .wk:not(#t1):not(#t2):not(#t3):not(#t4):not(#t5):not(#t6){grid-column:1 / -1!important;width:100%!important;margin:0!important}
 html:root body .wk-c:not(#t1):not(#t2):not(#t3):not(#t4):not(#t5):not(#t6){display:grid!important;grid-template-columns:minmax(0,1fr) auto!important;column-gap:16px!important;row-gap:4px!important}
@@ -173,7 +167,7 @@ html:root body .fr.lc .fr-box .mx:not(#t1):not(#t2):not(#t3):not(#t4):not(#t5):n
 html:root body figure.dm-dg:not(#t1):not(#t2):not(#t3):not(#t4):not(#t5):not(#t6),html:root body figure.dg:not(#t1):not(#t2):not(#t3):not(#t4):not(#t5):not(#t6),html:root body figure.an-w:not(#t1):not(#t2):not(#t3):not(#t4):not(#t5):not(#t6){height:360px!important;margin:0!important;aspect-ratio:auto!important;overflow-x:auto!important;overflow-y:hidden!important;-webkit-overflow-scrolling:touch!important;scrollbar-width:none!important}
 html:root body figure.dm-dg > svg:not(#t1):not(#t2):not(#t3):not(#t4):not(#t5):not(#t6),html:root body figure.dg > svg:not(#t1):not(#t2):not(#t3):not(#t4):not(#t5):not(#t6),html:root body figure.an-w > svg:not(#t1):not(#t2):not(#t3):not(#t4):not(#t5):not(#t6){width:640px!important;height:360px!important;max-width:none!important}
 /* Read more: titolo a tutta larghezza */
-html:root body .pn .st:not(#t1):not(#t2):not(#t3):not(#t4):not(#t5):not(#t6),html:root body .pn .st *:not(#t1):not(#t2):not(#t3):not(#t4):not(#t5):not(#t6){font-size:20px!important;line-height:1.15!important;letter-spacing:-.01em!important;font-weight:var(--bw,525)!important}
+html:root body .pn .st:not(#t1):not(#t2):not(#t3):not(#t4):not(#t5):not(#t6),html:root body .pn .st *:not(#t1):not(#t2):not(#t3):not(#t4):not(#t5):not(#t6){font-size:var(--bigm,20px)!important;line-height:1.15!important;letter-spacing:-.01em!important;font-weight:450!important}
 html:root body .pn .st:not(#t1):not(#t2):not(#t3):not(#t4):not(#t5):not(#t6){grid-column:1 / -1!important;max-width:none!important;width:auto!important;margin-bottom:48px!important}
 /* footer: le pagine sono gia' nel menu */
 html:root body nav.k-c7:not(#t1):not(#t2):not(#t3):not(#t4):not(#t5):not(#t6){display:none!important}
