@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>Mobile · menu e regole per telefono di tutte le pagine</title>
-<script src="./support.js?v=123e59f2"></script>
+<script src="./support.js?v=f67e3fc2"></script>
 </head>
 <body>
 <x-dc>
@@ -49,10 +49,8 @@ html:root body .mrows > div:not(#t1):not(#t2):not(#t3):not(#t4):not(#t5):not(#t6
 html:root body .mrows .mr-l:not(#t1):not(#t2):not(#t3):not(#t4):not(#t5):not(#t6){min-height:0!important;margin:0!important;padding:0!important;row-gap:8px!important}
 html:root body .mrows .mr-l .btn:not(#t1):not(#t2):not(#t3):not(#t4):not(#t5):not(#t6){min-height:0!important;height:auto!important;padding:0!important;margin:0!important;line-height:1.3!important}
 /* copertine verticali */
-html:root body .cover img:not(#t1):not(#t2):not(#t3):not(#t4):not(#t5):not(#t6){width:100%!important;height:auto!important;min-height:0!important;aspect-ratio:3 / 4!important;object-fit:cover!important}
+html:root body .cover>img:not(#t1):not(#t2):not(#t3):not(#t4):not(#t5):not(#t6){width:100%!important;height:auto!important;min-height:0!important;aspect-ratio:3 / 4!important;object-fit:cover!important}
 html:root body .cover img[alt^="Growy standing"]:not(#t1):not(#t2):not(#t3):not(#t4):not(#t5):not(#t6){object-position:66% 50%!important}
-html:root body .cover img[alt^="Demetro standing"]:not(#t1):not(#t2):not(#t3):not(#t4):not(#t5):not(#t6){aspect-ratio:3 / 4.5!important;margin-bottom:-16.7vw!important}
-html:root body .cover:has(img[alt^="Demetro standing"]):not(#t1):not(#t2):not(#t3):not(#t4):not(#t5):not(#t6){position:relative!important}
 /* note: sempre a tutta larghezza, una sotto l'altra */
 html:root body .n-map-c:not(#t1):not(#t2):not(#t3):not(#t4):not(#t5):not(#t6),html:root body .free > .nt:not(#t1):not(#t2):not(#t3):not(#t4):not(#t5):not(#t6),html:root body .free > .dm-uc:not(#t1):not(#t2):not(#t3):not(#t4):not(#t5):not(#t6),html:root body .np2-n .dm-ns:not(#t1):not(#t2):not(#t3):not(#t4):not(#t5):not(#t6),html:root body .np2-n .dm-st:not(#t1):not(#t2):not(#t3):not(#t4):not(#t5):not(#t6),html:root body .gj-ns:not(#t1):not(#t2):not(#t3):not(#t4):not(#t5):not(#t6),html:root body .gj-ns .gj-s:not(#t1):not(#t2):not(#t3):not(#t4):not(#t5):not(#t6){grid-column:1 / -1!important;width:auto!important;max-width:none!important;position:static!important;margin-left:0!important;margin-right:0!important}
 html:root body .nt3:not(#t1):not(#t2):not(#t3):not(#t4):not(#t5):not(#t6){row-gap:24px!important}
@@ -175,7 +173,6 @@ html:root body .pn .st:not(#t1):not(#t2):not(#t3):not(#t4):not(#t5):not(#t6),htm
 html:root body .pn .st:not(#t1):not(#t2):not(#t3):not(#t4):not(#t5):not(#t6){grid-column:1 / -1!important;max-width:none!important;width:auto!important;margin-bottom:48px!important}
 /* footer: le pagine sono gia' nel menu */
 html:root body nav.k-c7:not(#t1):not(#t2):not(#t3):not(#t4):not(#t5):not(#t6){display:none!important}
-html:root body .cover:has(img[alt^="Demetro standing"]):not(#t1):not(#t2):not(#t3):not(#t4):not(#t5):not(#t6)::after{content:"With Distributed Design and Polifactory. Co-funded by the European Union.";display:block;position:relative;z-index:1;background:#fff;padding:10px 16px 0;min-height:16.7vw;box-sizing:border-box;font-size:11px;line-height:1.3;font-weight:500;color:#767676}
 }
 @media (max-width:760px) and (prefers-reduced-motion:reduce){.mb,.mb.on{transition:none}}
 </style>

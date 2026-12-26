@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>Motion · animazioni di tutte le pagine</title>
-<script src="./support.js?v=123e59f2"></script>
+<script src="./support.js?v=f67e3fc2"></script>
 </head>
 <body>
 <x-dc>
@@ -235,13 +235,13 @@ class Component extends DCLogic {
   /* ---------- scroll con il mouse: corsa un po' piu' corta e arrivo morbido. Tastiera, barra, dita e zoom restano del browser ---------- */
   _wheel() {
     let y = null, to = 0;
-    const run = () => { const C = this.S.scr === 'soft' ? 0.085 : 0.13; const n = window.scrollY; if (y === null || Math.abs(n - y) > 60) { y = null; this._wf = 0; return; } y += (to - y) * C; if (Math.abs(to - y) < 0.6) y = to; window.scrollTo({ top: y, behavior: 'instant' }); if (y === to) { y = null; this._wf = 0; } else this._wf = requestAnimationFrame(run); };
+    const run = () => { const P = window.__scr || {}, t = performance.now(), dt = Math.min(50, t - (this._wt || t - 16.7)); this._wt = t; const C = 1 - Math.pow(1 - (this.S.scr === 'soft' ? 0.085 : P.c || 0.13), dt / 16.7); const n = window.scrollY; if (y === null || Math.abs(n - y) > 60) { y = null; this._wf = 0; return; } y += (to - y) * C; if (Math.abs(to - y) < 0.6) y = to; window.scrollTo({ top: y, behavior: 'instant' }); if (y === to) { y = null; this._wf = 0; } else this._wf = requestAnimationFrame(run); };
     this._onW = (e) => {
-      if (this.S.scr === 'no' || this._rm.matches || this._was || e.ctrlKey || e.metaKey || e.shiftKey || e.defaultPrevented || Math.abs(e.deltaX) > Math.abs(e.deltaY)) return;
+      if (this.S.scr === 'no' || (window.__scr && window.__scr.off) || this._rm.matches || this._was || e.ctrlKey || e.metaKey || e.shiftKey || e.defaultPrevented || Math.abs(e.deltaX) > Math.abs(e.deltaY)) return;
       for (const n of e.composedPath()) { if (n === document.body || n === document.documentElement || !(n instanceof Element)) break; if (n.scrollHeight > n.clientHeight + 1 && /auto|scroll/.test(getComputedStyle(n).overflowY)) return; }
       if (getComputedStyle(document.body).overflowY === 'hidden' || getComputedStyle(document.documentElement).overflowY === 'hidden') return;
       e.preventDefault(); const M = document.documentElement.scrollHeight - window.innerHeight, d = e.deltaMode === 1 ? e.deltaY * 32 : e.deltaMode === 2 ? e.deltaY * window.innerHeight : e.deltaY;
-      if (y === null) { y = window.scrollY; to = y; } to = Math.max(0, Math.min(M, to + d * (this.S.scr === 'soft' ? 0.75 : 0.85))); if (!this._wf) this._wf = requestAnimationFrame(run);
+      if (y === null) { y = window.scrollY; to = y; } to = Math.max(0, Math.min(M, to + d * (this.S.scr === 'soft' ? 0.75 : (window.__scr && window.__scr.k) || 0.85))); if (!this._wf) { this._wt = 0; this._wf = requestAnimationFrame(run); }
     };
     window.addEventListener('wheel', this._onW, { passive: false });
   }

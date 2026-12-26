@@ -7,7 +7,7 @@
 <meta name="description" content="About Marta Marino, product designer based in Milan: approach, experience and photography.">
 <meta name="robots" content="noindex">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
-<script src="./support.js?v=123e59f2"></script>
+<script src="./support.js?v=f67e3fc2"></script>
 </head>
 <body>
 <x-dc>
@@ -1470,14 +1470,14 @@ html:root body .ic[data-i="play"] i{font-size:.8em}
 </sc-if>
 <sc-if value="{{mmOn}}" hint-placeholder-val="{{ false }}">
 <div class="{{mmCls}}">
-<div class="mm-hd"><span>On the street<span class="n"> (20)</span></span><a href="https://www.instagram.com/rtamarino.ph/" class="hk" target="_blank" rel="noopener"><span class="ic" data-i="ext" aria-hidden="true"><span><i>↗</i><i>↗</i></span></span><span class="ul">More on Instagram</span><span class="sr"> (opens in a new tab)</span></a></div>
+<div class="mm-hd"><span>On the street<span class="n"> (08)</span></span><a href="https://www.instagram.com/rtamarino.ph/" class="hk" target="_blank" rel="noopener"><span class="ic" data-i="ext" aria-hidden="true"><span><i>↗</i><i>↗</i></span></span><span class="ul">More on Instagram</span><span class="sr"> (opens in a new tab)</span></a></div>
 <sc-if value="{{mmFlat}}" hint-placeholder-val="{{ true }}"><div class="mm-g"><sc-for list="{{mmItems}}" as="p" hint-placeholder-count="20"><figure class="{{p.cls}}" style="grid-column: {{p.col}}; margin-top: {{p.mt}}px;"><span class="mm-cap mm-up" aria-hidden="true">{{p.cap}}</span><button type="button" class="mm-b" aria-label="{{p.aria}}" onClick="{{p.open}}"><img src="{{p.src}}" alt="" draggable="false" loading="lazy"></button><figcaption class="mm-cap mm-dn">{{p.cap}}</figcaption></figure></sc-for></div></sc-if>
 <sc-if value="{{mmSer}}" hint-placeholder-val="{{ false }}"><sc-for list="{{mmSeries}}" as="sr" hint-placeholder-count="3"><div class="mm-sr"><div class="mm-row"><sc-for list="{{sr.items}}" as="p" hint-placeholder-count="7"><figure class="{{p.cls}}" style="grid-column: {{p.col}}; margin-top: {{p.mt}}px;"><span class="mm-cap mm-up" aria-hidden="true">{{p.cap}}</span><button type="button" class="mm-b" aria-label="{{p.aria}}" onClick="{{p.open}}"><img src="{{p.src}}" alt="" draggable="false" loading="lazy"></button><figcaption class="mm-cap mm-dn">{{p.cap}}</figcaption></figure></sc-for></div><p class="mm-sd">{{sr.title}}<span class="n">{{sr.range}}</span></p></div></sc-for></sc-if>
 <sc-if value="{{cxOn}}" hint-placeholder-val="{{ false }}">
 <div class="cx-po" ref="{{cxPoRef}}" style="height: calc(100vh + {{cxLen}}vh);">
 <div class="{{cxStCls}}" onPointerMove="{{cxMove}}" onPointerLeave="{{cxLeave}}">
 <div class="cx-sc" ref="{{cxScRef}}"><sc-for list="{{cxItems}}" as="p" hint-placeholder-count="20"><button type="button" class="cx-it" style="width: {{p.w}}px; height: {{p.h}}px; margin-left: -{{p.hw}}px; margin-top: -{{p.hh}}px;" aria-label="{{p.aria}}" onClick="{{p.open}}"><img src="{{p.src}}" alt="" draggable="false" loading="lazy"><span class="cx-n" aria-hidden="true">{{p.cap}}</span><span class="cx-pl" aria-hidden="true"></span></button></sc-for></div>
-<div class="cx-ft lb"><span style="text-transform: uppercase">On the street<span class="n"> (20)</span></span><a href="https://www.instagram.com/rtamarino.ph/" class="hk" target="_blank" rel="noopener"><span class="ic" data-i="ext" aria-hidden="true"><span><i>↗</i><i>↗</i></span></span><span class="ul">More on Instagram</span><span class="sr"> (opens in a new tab)</span></a></div>
+<div class="cx-ft lb"><span style="text-transform: uppercase">On the street<span class="n"> (08)</span></span><a href="https://www.instagram.com/rtamarino.ph/" class="hk" target="_blank" rel="noopener"><span class="ic" data-i="ext" aria-hidden="true"><span><i>↗</i><i>↗</i></span></span><span class="ul">More on Instagram</span><span class="sr"> (opens in a new tab)</span></a></div>
 </div>
 </div>
 </sc-if>
@@ -2269,51 +2269,27 @@ this.setState({ mmDim: cur });
 } else if (!fadeOn && this._mmT) { clearInterval(this._mmT); this._mmT = null; }
 const dim = fadeOn ? (this.state.mmDim || [2, 6, 9, 13, 16, 19]) : [];
 const FILM = [
-['assets/hold.svg', 'A man at a café table on a sunny square'],
-['assets/hold.svg', 'Black and white, a woman hugging a child on a tram'],
-['assets/hold.svg', 'A woman in a mask in the light beside a shop shutter'],
-['assets/hold.svg', 'People by a lake on a sunny day'],
-['assets/hold.svg', 'An elderly man in a cap on a busy street'],
-['assets/hold.svg', 'Two people resting on a step in the sun'],
-['assets/hold.svg', 'Black and white, two men talking on a cobbled street'],
-['assets/hold.svg', 'Two people sunbathing below colourful seaside houses'],
-['assets/hold.svg', 'A figure in a patch of light under a stone arch'],
-['assets/hold.svg', 'A crowd marching with flags'],
-['assets/hold.svg', 'Two people on a park bench beside a wheelchair'],
-['assets/hold.svg', 'Black and white, a man reading a newspaper at a café table'],
-['assets/hold.svg', 'People relaxing in green chairs in a park'],
-['assets/hold.svg', 'A man in a beanie holding up a painting'],
-['assets/hold.svg', 'A crowd under a glass gallery arch'],
-['assets/hold.svg', 'A man at a table in a shaft of light'],
-['assets/hold.svg', 'An elderly man standing in a sunlit street'],
-['assets/hold.svg', 'A figure under a warm-coloured arcade'],
-['assets/hold.svg', 'A crowd with a red flag in a square'],
-['assets/hold.svg', 'People on a sunny city square']
+['assets/92a492d2262ef119b661fbe436042d01.jpg', 'A woman in a mask in the light beside a shop shutter'],
+['assets/2ba268b7150c8f1112b15961488edf15.jpg', 'People by a lake on a sunny day'],
+['assets/5a587e6958eeac3330be3750329c57c7.jpg', 'Two people resting on a step in the sun'],
+['assets/005c60669b430aa156a3040ded703079.jpg', 'Black and white, two men talking on a cobbled street'],
+['assets/6bc061f4f30763a4728f5f9f22b791c2.jpg', 'A figure in a patch of light under a stone arch'],
+['assets/9e702488fdb4cd58ed5cf00b94e3ba81.jpg', 'Two people on a park bench beside a wheelchair'],
+['assets/41ffb44f624d3de2e002277b69812f5e.jpg', 'People relaxing in green chairs in a park'],
+['assets/ccc46c05d40eb71a9bacdc2b0cb962f3.jpg', 'A figure under a warm-coloured arcade']
 ];
 /* foto grandi, si caricano solo al clic: file, larghezza, altezza (stesso ordine di FILM) */
 const BIG = [
-['assets/hold.svg', 1192, 1800],
-['assets/hold.svg', 1440, 1800],
-['assets/hold.svg', 1800, 1192],
-['assets/hold.svg', 1192, 1800],
-['assets/hold.svg', 1760, 1173],
-['assets/hold.svg', 1440, 1800],
-['assets/hold.svg', 1192, 1800],
-['assets/hold.svg', 1440, 1800],
-['assets/hold.svg', 1800, 1391],
-['assets/hold.svg', 1192, 1800],
-['assets/hold.svg', 1800, 1200],
-['assets/hold.svg', 1192, 1800],
-['assets/hold.svg', 1192, 1800],
-['assets/hold.svg', 1440, 1800],
-['assets/hold.svg', 1192, 1800],
-['assets/hold.svg', 1440, 1800],
-['assets/hold.svg', 1192, 1800],
-['assets/hold.svg', 1192, 1800],
-['assets/hold.svg', 1192, 1800],
-['assets/hold.svg', 1192, 1800]
+['assets/cfe71031da6971ba6f64eed462e47418.webp', 1800, 1192],
+['assets/23bb330daa3dff8d0b446fbf27a4ca6d.webp', 1192, 1800],
+['assets/bd3b809f7f8dde68351786924d32bcc5.webp', 1440, 1800],
+['assets/7706a5f7ee6807de3fd6aabe0b497595.webp', 1192, 1800],
+['assets/b44b954a541cfeae485b2ed0c20cf096.webp', 1800, 1391],
+['assets/853f348e638d032287a128837d81d397.webp', 1800, 1200],
+['assets/cb2196435818597a74521004c6e45218.webp', 1192, 1800],
+['assets/7a517f43c88b3ac1efb5ecf7a8f7ac38.webp', 1192, 1800]
 ];
-const RAT = [278, 336, 634, 278, 630, 336, 278, 336, 544, 278, 630, 278, 278, 336, 278, 336, 278, 278, 278, 278];
+const RAT = [634, 278, 336, 278, 544, 630, 278, 278];
 const pad = (x) => String(x).padStart(2, '0');
 const capOf = (i) => code ? 'S' + pad(Math.floor(i / 7) + 1) + '.' + pad(i % 7 + 1) : '(' + pad(i + 1) + ')';
 /* sparse: column start / span and offset from the top, row by row (like estudio alem) */
@@ -2329,7 +2305,7 @@ open: (this['_mmo' + i] = this['_mmo' + i] || (() => this.setState({ mmZ: i })))
 const items = on ? FILM.map((_, i) => item(i)) : [];
 const series = on && L === 'ser' ? [0, 1, 2].map((k) => ({ title: 'On the street, ' + ['I', 'II', 'III'][k], range: ' (' + pad(k * 7 + 1) + '–' + pad(Math.min(20, k * 7 + 7)) + ')', items: items.slice(k * 7, k * 7 + 7) })) : [];
 const z = this.state.mmZ;
-const zi = z >= 0 && z < 20 ? z : 0;
+const zi = z >= 0 && z < FILM.length ? z : 0;
 const cxOn = on && L === 'cx';
 const cxS = String(pr.mm_cx ?? 'Come');
 this._cxMode = !cxOn ? '' : cxS.startsWith('Mazzetto') ? 'hold' : cxS.startsWith('Sparse') ? 'deep' : 'ref';
@@ -2353,7 +2329,7 @@ cxScRef: (this._cxSR = this._cxSR || ((el) => { this._cxSc = el; })),
 mmOn: on, mmFlat: on && L !== 'ser' && L !== 'cx', mmSer: on && L === 'ser',
 mmCls: 'mm ftg ft' + String(pr.mm_ftGap ?? '0').replace(/[^0-9]/g, '') + ' ' + (L === 'grid' ? ' mm-grid' : L === 'ser' ? ' mm-ser' : L === 'cx' ? ' mm-cxm' : ' mm-spa') + (bwH ? ' mm-bwh' : ''),
 mmItems: L === 'ser' ? [] : items, mmSeries: series,
-mmZOn: on && z >= 0 && z < 20, mmZSrc: BIG[zi][0], mmZSt: '--ar: ' + (BIG[zi][1] / BIG[zi][2]).toFixed(4) + '; background-image: url(' + FILM[zi][0] + ')', mmZAlt: FILM[zi][1], mmZCap: capOf(zi),
+mmZOn: on && z >= 0 && z < FILM.length, mmZSrc: BIG[zi][0], mmZSt: '--ar: ' + (BIG[zi][1] / BIG[zi][2]).toFixed(4) + '; background-image: url(' + FILM[zi][0] + ')', mmZAlt: FILM[zi][1], mmZCap: capOf(zi),
 mmZCls: 'mm-zo' + ((v) => v.startsWith('Appena') ? ' v90' : v.startsWith('Ben') ? ' v75' : '')(String(pr.mm_zVeil ?? 'Bianco')),
 mmZClose: (this._mmzc = this._mmzc || (() => this.setState({ mmZ: -1 })))
 };
@@ -2391,22 +2367,22 @@ this._g3ToneF = on && !toneS.startsWith('Segue') ? (toneS.startsWith('Scuro') ? 
 const FILM = [
 ['assets/hold.svg', 278, 'A man at a café table on a sunny square'],
 ['assets/hold.svg', 336, 'Black and white, a woman hugging a child on a tram'],
-['assets/hold.svg', 634, 'A woman in a mask in the light beside a shop shutter'],
-['assets/hold.svg', 278, 'People by a lake on a sunny day'],
+['assets/92a492d2262ef119b661fbe436042d01.jpg', 634, 'A woman in a mask in the light beside a shop shutter'],
+['assets/2ba268b7150c8f1112b15961488edf15.jpg', 278, 'People by a lake on a sunny day'],
 ['assets/hold.svg', 630, 'An elderly man in a cap on a busy street'],
-['assets/hold.svg', 336, 'Two people resting on a step in the sun'],
-['assets/hold.svg', 278, 'Black and white, two men talking on a cobbled street'],
+['assets/5a587e6958eeac3330be3750329c57c7.jpg', 336, 'Two people resting on a step in the sun'],
+['assets/005c60669b430aa156a3040ded703079.jpg', 278, 'Black and white, two men talking on a cobbled street'],
 ['assets/hold.svg', 336, 'Two people sunbathing below colourful seaside houses'],
-['assets/hold.svg', 544, 'A figure in a patch of light under a stone arch'],
+['assets/6bc061f4f30763a4728f5f9f22b791c2.jpg', 544, 'A figure in a patch of light under a stone arch'],
 ['assets/hold.svg', 278, 'A crowd marching with flags'],
-['assets/hold.svg', 630, 'Two people on a park bench beside a wheelchair'],
+['assets/9e702488fdb4cd58ed5cf00b94e3ba81.jpg', 630, 'Two people on a park bench beside a wheelchair'],
 ['assets/hold.svg', 278, 'Black and white, a man reading a newspaper at a café table'],
-['assets/hold.svg', 278, 'People relaxing in green chairs in a park'],
+['assets/41ffb44f624d3de2e002277b69812f5e.jpg', 278, 'People relaxing in green chairs in a park'],
 ['assets/hold.svg', 336, 'A man in a beanie holding up a painting'],
 ['assets/hold.svg', 278, 'A crowd under a glass gallery arch'],
 ['assets/hold.svg', 336, 'A man at a table in a shaft of light'],
 ['assets/hold.svg', 278, 'An elderly man standing in a sunlit street'],
-['assets/hold.svg', 278, 'A figure under a warm-coloured arcade'],
+['assets/ccc46c05d40eb71a9bacdc2b0cb962f3.jpg', 278, 'A figure under a warm-coloured arcade'],
 ['assets/hold.svg', 278, 'A crowd with a red flag in a square'],
 ['assets/hold.svg', 278, 'People on a sunny city square']
 ];
@@ -3069,7 +3045,7 @@ const toolsLine = String(pr.toolsMode ?? 'Una riga sola').startsWith('Una riga')
 // 19/11 · Marta's mockup: title / where / city / year
 const EDU = [['MSc Integrated Product Design', 'Politecnico di Milano', 'Milan, Italy', '2023–2026'], ['Erasmus+ Program', 'ENSCI–Les Ateliers', 'Paris, France', '2025'], ['BSc Industrial Product Design', 'Politecnico di Milano', 'Milan, Italy', '2020–2023']];
 const EXP = [['Teaching Assistant, First Year Lab', 'Politecnico di Milano', 'Milan, Italy', '2026'], ['Brand Identity Designer', 'Build It Up Italia', '', '2023'], ['Research Assistant, Cometa Lab', 'Politecnico di Milano', 'Milan, Italy', '2022']];
-const REC = [['Còr, exhibition', 'Physis, Ecologies of Emergence', 'Naples, Italy', '2026'], ['Demetro, selection', 'Distributed Design Platform', '', '2025'], ['4YouJacket, publication', 'Design & Autism, Maggioli Editore', '', '2025'], ['Demetro, exhibition', 'Food&City, Feeding Sustainability', 'Milan, Italy', '2025'], ['Non Sedia, exhibition', 'Milan Design Week, Mosca Partners', 'Milan, Italy', '2024'], ['Non Sedia, selection', 'Orografie’s Second Collection', '', '2023'], ['Kinder Toys Workshop, second prize', 'Ferrero × Politecnico di Milano', 'Milan, Italy', '2023']];
+const REC = [['Còr, exhibition', 'Physis, Ecologies of Emergence', 'Naples, Italy', '2026'], ['Demetro, selection', 'Distributed Design Platform', '', '2025'], ['Growy, shortlist', 'iF Design Student Award, Top 300', '', ''], ['4YouJacket, publication', 'Design & Autism, Maggioli Editore', '', '2025'], ['Demetro, exhibition', 'Food&City, Feeding Sustainability', 'Milan, Italy', '2025'], ['Non Sedia, exhibition', 'Milan Design Week, Mosca Partners', 'Milan, Italy', '2024'], ['Non Sedia, selection', 'Orografie’s Second Collection', '', '2023'], ['Kinder Toys Workshop, second prize', 'Ferrero × Politecnico di Milano', 'Milan, Italy', '2023']];
 const TOOLS = [['3D modeling & CAD', 'SolidWorks, Rhino, Fusion 360, AutoCAD, Shapr3D'], ['Rendering', 'KeyShot, Blender'], ['Digital fabrication', '3D printing (FDM / SLA), laser cutting'], ['UI & prototyping', 'Figma'], ['Graphic, editorial and illustration', 'Photoshop, Illustrator, InDesign, Lightroom, Canva, Procreate'], ['Generative AI', 'Claude, ChatGPT, Gemini, Nano Banana, Vizcom, Adobe Firefly'], ['Collaboration', 'Miro, FigJam, Microsoft 365']];
 const groups = comp
 ? [{ label: 'Background', rows: [EXP[0], EDU[0], EDU[1], EDU[2], EXP[1]], sum: 'Product design in Milan and Paris, teaching and research' }]
@@ -3111,22 +3087,22 @@ const FR = frS.startsWith('Orig') ? null : (frS.startsWith('4:5') ? [4 / 5, 5 / 
 const FILM = [
 ['assets/hold.svg', 278, 'A man at a café table on a sunny square'],
 ['assets/hold.svg', 336, 'Black and white, a woman hugging a child on a tram'],
-['assets/hold.svg', 634, 'A woman in a mask in the light beside a shop shutter'],
-['assets/hold.svg', 278, 'People by a lake on a sunny day'],
+['assets/92a492d2262ef119b661fbe436042d01.jpg', 634, 'A woman in a mask in the light beside a shop shutter'],
+['assets/2ba268b7150c8f1112b15961488edf15.jpg', 278, 'People by a lake on a sunny day'],
 ['assets/hold.svg', 630, 'An elderly man in a cap on a busy street'],
-['assets/hold.svg', 336, 'Two people resting on a step in the sun'],
-['assets/hold.svg', 278, 'Black and white, two men talking on a cobbled street'],
+['assets/5a587e6958eeac3330be3750329c57c7.jpg', 336, 'Two people resting on a step in the sun'],
+['assets/005c60669b430aa156a3040ded703079.jpg', 278, 'Black and white, two men talking on a cobbled street'],
 ['assets/hold.svg', 336, 'Two people sunbathing below colourful seaside houses'],
-['assets/hold.svg', 544, 'A figure in a patch of light under a stone arch'],
+['assets/6bc061f4f30763a4728f5f9f22b791c2.jpg', 544, 'A figure in a patch of light under a stone arch'],
 ['assets/hold.svg', 278, 'A crowd marching with flags'],
-['assets/hold.svg', 630, 'Two people on a park bench beside a wheelchair'],
+['assets/9e702488fdb4cd58ed5cf00b94e3ba81.jpg', 630, 'Two people on a park bench beside a wheelchair'],
 ['assets/hold.svg', 278, 'Black and white, a man reading a newspaper at a café table'],
-['assets/hold.svg', 278, 'People relaxing in green chairs in a park'],
+['assets/41ffb44f624d3de2e002277b69812f5e.jpg', 278, 'People relaxing in green chairs in a park'],
 ['assets/hold.svg', 336, 'A man in a beanie holding up a painting'],
 ['assets/hold.svg', 278, 'A crowd under a glass gallery arch'],
 ['assets/hold.svg', 336, 'A man at a table in a shaft of light'],
 ['assets/hold.svg', 278, 'An elderly man standing in a sunlit street'],
-['assets/hold.svg', 278, 'A figure under a warm-coloured arcade'],
+['assets/ccc46c05d40eb71a9bacdc2b0cb962f3.jpg', 278, 'A figure under a warm-coloured arcade'],
 ['assets/hold.svg', 278, 'A crowd with a red flag in a square'],
 ['assets/hold.svg', 278, 'People on a sunny city square']
 ];
