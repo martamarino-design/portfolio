@@ -7,7 +7,7 @@
 <meta name="description" content="About Marta Marino, product designer based in Milan: approach, experience and photography.">
 <meta name="robots" content="noindex">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
-<script src="./support.js?v=d644d174"></script>
+<script src="./support.js?v=e97e3232"></script>
 </head>
 <body>
 <x-dc>
@@ -1470,14 +1470,14 @@ html:root body .ic[data-i="play"] i{font-size:.8em}
 </sc-if>
 <sc-if value="{{mmOn}}" hint-placeholder-val="{{ false }}">
 <div class="{{mmCls}}">
-<div class="mm-hd"><span>On the street<span class="n"> (08)</span></span><a href="https://www.instagram.com/rtamarino.ph/" class="hk" target="_blank" rel="noopener"><span class="ic" data-i="ext" aria-hidden="true"><span><i>↗</i><i>↗</i></span></span><span class="ul">More on Instagram</span><span class="sr"> (opens in a new tab)</span></a></div>
+<div class="mm-hd"><span>On the street<span class="n"> (14)</span></span><a href="https://www.instagram.com/rtamarino.ph/" class="hk" target="_blank" rel="noopener"><span class="ic" data-i="ext" aria-hidden="true"><span><i>↗</i><i>↗</i></span></span><span class="ul">More on Instagram</span><span class="sr"> (opens in a new tab)</span></a></div>
 <sc-if value="{{mmFlat}}" hint-placeholder-val="{{ true }}"><div class="mm-g"><sc-for list="{{mmItems}}" as="p" hint-placeholder-count="20"><figure class="{{p.cls}}" style="grid-column: {{p.col}}; margin-top: {{p.mt}}px;"><span class="mm-cap mm-up" aria-hidden="true">{{p.cap}}</span><button type="button" class="mm-b" aria-label="{{p.aria}}" onClick="{{p.open}}"><img src="{{p.src}}" alt="" draggable="false" loading="lazy"></button><figcaption class="mm-cap mm-dn">{{p.cap}}</figcaption></figure></sc-for></div></sc-if>
 <sc-if value="{{mmSer}}" hint-placeholder-val="{{ false }}"><sc-for list="{{mmSeries}}" as="sr" hint-placeholder-count="3"><div class="mm-sr"><div class="mm-row"><sc-for list="{{sr.items}}" as="p" hint-placeholder-count="7"><figure class="{{p.cls}}" style="grid-column: {{p.col}}; margin-top: {{p.mt}}px;"><span class="mm-cap mm-up" aria-hidden="true">{{p.cap}}</span><button type="button" class="mm-b" aria-label="{{p.aria}}" onClick="{{p.open}}"><img src="{{p.src}}" alt="" draggable="false" loading="lazy"></button><figcaption class="mm-cap mm-dn">{{p.cap}}</figcaption></figure></sc-for></div><p class="mm-sd">{{sr.title}}<span class="n">{{sr.range}}</span></p></div></sc-for></sc-if>
 <sc-if value="{{cxOn}}" hint-placeholder-val="{{ false }}">
 <div class="cx-po" ref="{{cxPoRef}}" style="height: calc(100vh + {{cxLen}}vh);">
 <div class="{{cxStCls}}" onPointerMove="{{cxMove}}" onPointerLeave="{{cxLeave}}">
 <div class="cx-sc" ref="{{cxScRef}}"><sc-for list="{{cxItems}}" as="p" hint-placeholder-count="20"><button type="button" class="cx-it" style="width: {{p.w}}px; height: {{p.h}}px; margin-left: -{{p.hw}}px; margin-top: -{{p.hh}}px;" aria-label="{{p.aria}}" onClick="{{p.open}}"><img src="{{p.src}}" alt="" draggable="false" loading="lazy"><span class="cx-n" aria-hidden="true">{{p.cap}}</span><span class="cx-pl" aria-hidden="true"></span></button></sc-for></div>
-<div class="cx-ft lb"><span style="text-transform: uppercase">On the street<span class="n"> (08)</span></span><a href="https://www.instagram.com/rtamarino.ph/" class="hk" target="_blank" rel="noopener"><span class="ic" data-i="ext" aria-hidden="true"><span><i>↗</i><i>↗</i></span></span><span class="ul">More on Instagram</span><span class="sr"> (opens in a new tab)</span></a></div>
+<div class="cx-ft lb"><span style="text-transform: uppercase">On the street<span class="n"> (14)</span></span><a href="https://www.instagram.com/rtamarino.ph/" class="hk" target="_blank" rel="noopener"><span class="ic" data-i="ext" aria-hidden="true"><span><i>↗</i><i>↗</i></span></span><span class="ul">More on Instagram</span><span class="sr"> (opens in a new tab)</span></a></div>
 </div>
 </div>
 </sc-if>
@@ -2276,7 +2276,13 @@ const FILM = [
 ['assets/6bc061f4f30763a4728f5f9f22b791c2.jpg', 'A figure in a patch of light under a stone arch'],
 ['assets/9e702488fdb4cd58ed5cf00b94e3ba81.jpg', 'Two people on a park bench beside a wheelchair'],
 ['assets/41ffb44f624d3de2e002277b69812f5e.jpg', 'People relaxing in green chairs in a park'],
-['assets/ccc46c05d40eb71a9bacdc2b0cb962f3.jpg', 'A figure under a warm-coloured arcade']
+['assets/ccc46c05d40eb71a9bacdc2b0cb962f3.jpg', 'A figure under a warm-coloured arcade'],
+['assets/9b684406f942001d193e6b14dcc01847.webp', 'Two men leaning against a stone pillar outside a pharmacy, next to a parked scooter'],
+['assets/92f763b628e99b55523ea4d2376691f3.webp', 'A man in a cap seen from behind, walking down a ramp by the water'],
+['assets/64acbbf069b8e37a9f69288a39c80985.webp', 'A woman walking out of the shade of a dark archway'],
+['assets/03285c831394dfed958e288addab39ee.webp', 'Black and white, two children on a square, one riding a small bicycle'],
+['assets/46907ca79773dc2db6f124c84e84d63c.webp', 'A man in a brown suit looking at his phone beside a red flagpole'],
+['assets/dbf9fe759e8bbfdff47b63727b16cdeb.webp', 'A gondolier in a straw hat seen from above, on green water']
 ];
 /* foto grandi, si caricano solo al clic: file, larghezza, altezza (stesso ordine di FILM) */
 const BIG = [
@@ -2287,9 +2293,15 @@ const BIG = [
 ['assets/b44b954a541cfeae485b2ed0c20cf096.webp', 1800, 1391],
 ['assets/853f348e638d032287a128837d81d397.webp', 1800, 1200],
 ['assets/cb2196435818597a74521004c6e45218.webp', 1192, 1800],
-['assets/7a517f43c88b3ac1efb5ecf7a8f7ac38.webp', 1192, 1800]
+['assets/7a517f43c88b3ac1efb5ecf7a8f7ac38.webp', 1192, 1800],
+['assets/259e3e13b90c4db08466d50193cd500c.webp', 1800, 1192],
+['assets/7ca2e4eba1f01dd835093afa4a26811c.webp', 1192, 1800],
+['assets/90f49b8743cdbdac2ee185fb630ba64e.webp', 1192, 1800],
+['assets/05115e9c2ca97ea7c56a091d0adc1589.webp', 1192, 1800],
+['assets/13c86a65563c510412f9866b9618e1e6.webp', 1192, 1800],
+['assets/102ea7d7b9476414d9def8efaaae0d45.webp', 1192, 1800]
 ];
-const RAT = [634, 278, 336, 278, 544, 630, 278, 278];
+const RAT = [634, 278, 336, 278, 544, 630, 278, 278, 634, 278, 278, 278, 278, 278];
 const pad = (x) => String(x).padStart(2, '0');
 const capOf = (i) => code ? 'S' + pad(Math.floor(i / 7) + 1) + '.' + pad(i % 7 + 1) : '(' + pad(i + 1) + ')';
 /* sparse: column start / span and offset from the top, row by row (like estudio alem) */
@@ -2309,7 +2321,9 @@ const zi = z >= 0 && z < FILM.length ? z : 0;
 const cxOn = on && L === 'cx';
 const cxS = String(pr.mm_cx ?? 'Come');
 this._cxMode = !cxOn ? '' : cxS.startsWith('Mazzetto') ? 'hold' : cxS.startsWith('Sparse') ? 'deep' : 'ref';
-const XP = window.__cxp || {}; const SZ = XP.sz || Number(pr.mm_cxSize ?? 180) || 180;
+const SZ = Number(pr.mm_cxSize ?? 180) || 180;
+/* 26/12, scelta di Marta: al computer ogni foto appare due volte, lontana dalla sua copia; su telefono una volta sola */
+const X2 = typeof window !== 'undefined' && window.innerWidth > 760;
 this._cxStk = (Number(pr.mm_cxStack ?? 300) || 300) / SZ;
 this._cxPop = String(pr.mm_cxTr ?? 'Esplodono').startsWith('Compaiono');
 this._cxRate = Number(pr.mm_cxRate ?? 5) || 5;
@@ -2318,7 +2332,7 @@ this._cxEarly = String(pr.mm_cxFrom ?? 'Continua').startsWith('Parte prima');
 this._cxExp = Number(pr.mm_cxExp ?? 100) || 100;
 { const om = String(pr.mm_cxOpen ?? 'Clic'); this._cxOM = om.startsWith('Al passaggio') ? 'hover' : om.startsWith('Magnetic +') ? 'magopen' : om.startsWith('Magnetic') ? 'mag' : 'open'; }
 this._cxG = Number(pr.mm_cxGrow ?? 1.6) || 1.6;
-const cxItems = cxOn ? (XP.x2 ? FILM.concat(FILM.slice(4), FILM.slice(0, 4)) : FILM).map((f, n) => { const i = (n < FILM.length ? n : n + 4) % FILM.length; const ar = RAT[i] / 420; const w = ar < 1 ? Math.round(SZ * ar) : SZ; const h = ar < 1 ? SZ : Math.round(SZ / ar); return { src: f[0], aria: 'Open photo ' + (i + 1) + ': ' + f[1], cap: capOf(i), w: w, h: h, hw: Math.round(w / 2), hh: Math.round(h / 2), open: (this['_cxo' + i] = this['_cxo' + i] || (() => { if (this._cxOM === 'open' || this._cxOM === 'magopen') this.setState({ mmZ: i }); })) }; }) : [];
+const cxItems = cxOn ? (X2 ? FILM.concat(FILM.slice(7), FILM.slice(0, 7)) : FILM).map((f, n) => { const i = (n < FILM.length ? n : n + 7) % FILM.length; const ar = RAT[i] / 420; const w = ar < 1 ? Math.round(SZ * ar) : SZ; const h = ar < 1 ? SZ : Math.round(SZ / ar); return { src: f[0], aria: 'Open photo ' + (i + 1) + ': ' + f[1], cap: capOf(i), w: w, h: h, hw: Math.round(w / 2), hh: Math.round(h / 2), open: (this['_cxo' + i] = this['_cxo' + i] || (() => { if (this._cxOM === 'open' || this._cxOM === 'magopen') this.setState({ mmZ: i }); })) }; }) : [];
 return {
 cxOn: cxOn, cxItems: cxItems, cxLen: (() => { const c = this._cx(); return String(this._cxMode === 'ref' ? c.hold + c.adv + c.tail : Number(pr.mm_cxLen ?? 300) || 300); })(),
 cxStCls: 'cx-st' + (this._cxOM === 'magopen' ? ' cx-hv' : this._cxOM !== 'open' ? ' cx-gr' : String(pr.mm_cxHov ?? 'Numero').startsWith('Numero') ? ' cx-hv' : ''),
