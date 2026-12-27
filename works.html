@@ -389,8 +389,13 @@ html:root body .ic[data-i="play"] i{font-size:.8em}
 .gq-ar{display:inline-block;margin-left:8px;font-size:.8em;color:var(--mu)}
 .gq-y,.gq-d{font-size:13px;line-height:1.3;font-weight:500;letter-spacing:-.01em;color:var(--mu)}
 .gq-d{grid-column:1 / -1}
-@media (max-width:760px){.xw .works .gr.gr{display:none}.xw .works .gq{display:grid;grid-template-columns:minmax(0,1fr);row-gap:4px;padding:12px 0 72px;overflow-anchor:none}
-/* info: la riga si apre piano e quelle sotto scendono, niente viene coperto */
+@media (max-width:760px){.xw .works .gr.gr{display:none}.xw .works .gq{display:grid;grid-template-columns:minmax(0,1fr);row-gap:4px;padding:12px 0 60px;overflow-anchor:none}
+.gq~.ft-sp{height:0}
+/* info (27/12): la pagina si ricalcola una volta sola, poi le righe scivolano con transform (_qFlip) e il testo si scopre con la stessa curva */
+.gq-w,.gq-r.op .gq-w{display:block;position:relative;height:0;visibility:visible;transition:none}
+.gq-r.op .gq-w{height:auto}
+.gq-a{position:absolute;left:0;right:0;top:0;visibility:hidden;clip-path:inset(0 0 100% 0);transition:clip-path .45s cubic-bezier(.22,.61,.36,1),visibility 0s .45s}
+.gq-r.op .gq-a{position:relative;visibility:visible;clip-path:inset(0 0 0 0);transition:clip-path .45s cubic-bezier(.22,.61,.36,1)}
 .gq-a::before{height:8px}.gq-a::after{height:20px}
 }
 @media (min-width:761px){
@@ -410,7 +415,7 @@ html:root body .ic[data-i="play"] i{font-size:.8em}
 .gq-d.gq-d{grid-column:2;grid-row:2;white-space:nowrap}.gq-y{grid-column:3;grid-row:2}.gq-t{grid-column:1;grid-row:2}
 .gq-d.gq-d,.gq-ar{opacity:0;transition:opacity .3s ease}.gq-r.op .gq-d,.gq-r.op .gq-ar{opacity:1}
 }
-@media (prefers-reduced-motion:reduce){.gq-p,.gq-w,.gq-r.op .gq-w{transition:none}}
+@media (prefers-reduced-motion:reduce){.gq-p,.gq-w,.gq-r.op .gq-w,.gq-a,.gq-r.op .gq-a{transition:none}}
 /* telefono, 25/12 (reference di Marta): un riquadro 3:2 per progetto, le immagini scorrono in verticale a scatti: ferme 1 s, poi 0,6 s di movimento. Partono quando il progetto e' in vista (data-run) */
 @keyframes ixv{0.000%{transform:translate3d(0,-0%,0);animation-timing-function:linear}10.417%{transform:translate3d(0,-0%,0);animation-timing-function:cubic-bezier(.65,0,.35,1)}16.667%{transform:translate3d(0,-100%,0);animation-timing-function:linear}27.083%{transform:translate3d(0,-100%,0);animation-timing-function:cubic-bezier(.65,0,.35,1)}33.333%{transform:translate3d(0,-200%,0);animation-timing-function:linear}43.750%{transform:translate3d(0,-200%,0);animation-timing-function:cubic-bezier(.65,0,.35,1)}50.000%{transform:translate3d(0,-300%,0);animation-timing-function:linear}60.417%{transform:translate3d(0,-300%,0);animation-timing-function:cubic-bezier(.65,0,.35,1)}66.667%{transform:translate3d(0,-400%,0);animation-timing-function:linear}77.083%{transform:translate3d(0,-400%,0);animation-timing-function:cubic-bezier(.65,0,.35,1)}83.333%{transform:translate3d(0,-500%,0);animation-timing-function:linear}93.750%{transform:translate3d(0,-500%,0);animation-timing-function:cubic-bezier(.65,0,.35,1)}100%{transform:translate3d(0,-600%,0)}}
 @media (max-width:760px){
@@ -555,8 +560,17 @@ this._raf = 0;
 this._tick = this._tick.bind(this);
 /* telefono: ogni riquadro parte solo quando e' in vista, e le sue immagini si caricano prima di scorrere */
 /* Provini: se le info finirebbero sotto il bordo la pagina sale quel poco che basta */
-this._qHold = (el) => { const w = el.parentElement.querySelector('.gq-a'), o = el.getBoundingClientRect().bottom + (w ? w.scrollHeight : 72) + 8 - window.innerHeight; if (o > 0) window.scrollBy({ top: o, behavior: 'smooth' }); };
-this._qShut = (e) => { if (this.state.qO >= 0 && window.innerWidth <= 760 && !(e.target.closest && e.target.closest('.gq-r'))) this.setState({ qO: -1 }); };
+this._qHold = (el) => { const w = el.parentElement.querySelector('.gq-a'), op = document.querySelector('.gq-r.op'), up = op && op.compareDocumentPosition(el) & 4 ? op.querySelector('.gq-w').offsetHeight : 0, o = el.getBoundingClientRect().bottom - up + (w ? w.scrollHeight : 72) + 8 - window.innerHeight; if (o > 0) window.scrollBy({ top: o, behavior: 'smooth' }); };
+/* le righe partono da dove si vedevano e scivolano al posto nuovo: niente ricalcoli a ogni fotogramma */
+this._qEls = () => [...document.querySelectorAll('.gq-r')].concat([...document.querySelectorAll('[data-k-foot]')]);
+this._qRec = () => { this._qY = this._qEls().map((e) => e.getBoundingClientRect().top + window.scrollY); };
+this._qFlip = () => {
+const y = this._qY; this._qY = null; if (!y || window.innerWidth > 760 || (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches)) return;
+const E = this._qEls(); E.forEach((e) => { if (e._qa) { e._qa.cancel(); e._qa = null; } });
+const d = E.map((e, i) => y[i] - (e.getBoundingClientRect().top + window.scrollY));
+E.forEach((e, i) => { if (Math.abs(d[i]) > .5) { const a = e._qa = e.animate([{ transform: 'translate3d(0,' + d[i].toFixed(1) + 'px,0)' }, { transform: 'translate3d(0,0,0)' }], { duration: 450, easing: 'cubic-bezier(.22,.61,.36,1)' }); a.onfinish = () => { if (e._qa === a) e._qa = null; }; } });
+};
+this._qShut = (e) => { if (this.state.qO >= 0 && window.innerWidth <= 760 && !(e.target.closest && e.target.closest('.gq-r'))) { this._qRec(); this.setState({ qO: -1 }); } };
 this._ixRun = () => { if (window.innerWidth > 760) return; const H = window.innerHeight; document.querySelectorAll('.ix-row').forEach((el) => { const q = el.querySelector('.ix-strip').getBoundingClientRect(); if (q.top < H * 1.5 && q.bottom > -H && !el._ixE) { el._ixE = 1; el.querySelectorAll('img').forEach((m) => { m.loading = 'eager'; }); } const on = q.height > 0 && q.top < H - q.height * .55 && q.bottom > q.height * .3 ? '1' : '0'; if (el.getAttribute('data-run') !== on) el.setAttribute('data-run', on); }); };
 this._onScroll = () => { this._ixRun(); if (!this._raf) this._raf = requestAnimationFrame(this._tick); };
 }
@@ -576,6 +590,7 @@ this._fitWord();
 try { if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => this._fitWord()); } catch (e) {}
 }
 componentDidUpdate(pp) {
+if (this._qY) this._qFlip();
 const q = this._pp(), hk = q.heroRoll + '|' + q.heroMove;
 if (this._hk === undefined) this._hk = hk;
 if (this._hk !== hk) { this._hk = hk; clearInterval(this._txT); this.setState({ disp: (this._W || ['product'])[this.state.w], typing: false }); this._roll(); }
@@ -1000,7 +1015,7 @@ return {
 four: pick4.map((j) => ({ src: th(pool[j % pool.length]) })),
 qCls: 'gq-r' + (st.qO === i ? ' op' : ''),
 qIn: () => { if (window.innerWidth > 760 && this.state.qO !== i) this.setState({ qO: i }); },
-qTap: (e) => { if ((window.innerWidth <= 760 || window.matchMedia('(hover:none)').matches) && this.state.qO !== i) { e.preventDefault(); e.stopPropagation(); this._qHold(e.currentTarget); this.setState({ qO: i }); } },
+qTap: (e) => { if ((window.innerWidth <= 760 || window.matchMedia('(hover:none)').matches) && this.state.qO !== i) { e.preventDefault(); e.stopPropagation(); this._qHold(e.currentTarget); if (window.innerWidth <= 760) this._qRec(); this.setState({ qO: i }); } },
 ...p, ar: ar, strip: strip, gc: (L && L.gc) || 'auto', wd: (L && L.wd) || 'auto',
 d1: p.disc[0], d2: p.disc[1], dsep: p.disc[1] ? ', ' : '',
 nP: '(' + String(i + 1).padStart(2, '0') + ')',

@@ -1573,7 +1573,7 @@ const m = this._azMode, w = this._azEl, vh = window.innerHeight || 800;
 if (this._cvRv) document.querySelectorAll('.xa.cvrv .cvt, .xa.cvrv .cta-r, .xa.cvrv .jk-c').forEach((r) => { if (r.getBoundingClientRect().top < vh * 0.88) { if (!r.hasAttribute('data-in')) r.setAttribute('data-in', ''); } else if (r.hasAttribute('data-in')) r.removeAttribute('data-in'); });
 const cl = (v) => Math.max(0, Math.min(1, v));
 let s = 0;
-if (w && (m === 'wv' || m === 'mn' || m === 'pm')) { const sec = w.closest('.ap'); if (sec) { const sr = sec.getBoundingClientRect(), on = sr.top < vh * 0.5 && sr.bottom > vh * 0.5; if (on && !sec.hasAttribute('data-azin')) sec.setAttribute('data-azin', ''); else if (!on && sec.hasAttribute('data-azin')) sec.removeAttribute('data-azin'); }  w.querySelectorAll('.az-r').forEach((r, ri) => { if (r.getBoundingClientRect().top < vh * 0.88) { if (!r.hasAttribute('data-in')) { r.setAttribute('data-in', ''); if (this._azAnE && this._apxAn && !(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches)) { this._apxAn[ri] = performance.now() + 350; if (this._apxLoop) this._apxLoop(); } } } else if (r.hasAttribute('data-in')) r.removeAttribute('data-in'); }); }
+if (w && (m === 'wv' || m === 'mn' || m === 'pm')) { const sec = w.closest('.ap'); if (sec) { const sr = sec.getBoundingClientRect(), on = sr.top < vh * 0.5 && sr.bottom > vh * 0.5; if (on && !sec.hasAttribute('data-azin')) sec.setAttribute('data-azin', ''); else if (!on && sec.hasAttribute('data-azin')) sec.removeAttribute('data-azin'); }  w.querySelectorAll('.az-r').forEach((r, ri) => { if (r.getBoundingClientRect().top < vh * 0.88) { if (!r.hasAttribute('data-in')) { r.setAttribute('data-in', ''); if (window.innerWidth <= 760) { if (this._apxTel) this._apxTel(); } else if (this._azAnE && this._apxAn && !(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches)) { this._apxAn[ri] = performance.now() + 350; if (this._apxLoop) this._apxLoop(); } } } else if (r.hasAttribute('data-in')) r.removeAttribute('data-in'); }); }
 if (w && m === 'split') { s = 1; w.querySelectorAll('.az-t').forEach((t, i) => { if (t.getBoundingClientRect().top < vh * 0.55) s = i + 1; }); }
 else if (w && m === 'pile') { const ps = Array.from(w.querySelectorAll('.az-pn')); ps.forEach((p, i) => { const t = p.getBoundingClientRect().top; if (t <= vh * 0.5) s = i + 1; const nx = ps[i + 1]; const k = nx ? cl((p.getBoundingClientRect().bottom - nx.getBoundingClientRect().top) / Math.max(1, p.getBoundingClientRect().height)) : 0; const inn = p.querySelector('.az-pni'); if (inn) inn.style.setProperty('--k', k.toFixed(3)); }); }
 else if (w && m === 'morph') { const mw = w.querySelector('.az-mw'); if (mw) { const r = mw.getBoundingClientRect(), span = r.height - vh; const pr = span > 10 ? cl(-r.top / span) : 0; const P = pr * 4; const i = Math.min(3, Math.floor(P)); const u = P - i, HOLD = 0.5; const mm = i < 3 && u > HOLD ? (u - HOLD) / (1 - HOLD) : 0; s = mm > 0.5 ? i + 2 : i + 1; if (mm > 0) { this._azMoHeld = -1; this._azMoStop(); this._azMoDraw(i, mm); } else if (r.top > vh * 0.6) { this._azMoHeld = -1; this._azMoDraw(i, 0); } else if (this._azMoHeld !== i) { this._azMoHeld = i; this._azMoDraw(i, 0); this._azMoPlay(i); } } }
@@ -1892,7 +1892,16 @@ this._apxAn = this._apxAn || {};
 const DUR = [1700, 1900, 1900, 1900];
 const tick = () => { this._apxRaf = null; const now = performance.now(); const live = Object.keys(this._apxAn).some((k) => now - this._apxAn[k] < DUR[Number(k)] + 60); this.setState({ apxTk: now }); if (live) this._apxRaf = requestAnimationFrame(tick); };
 this._apxLoop = () => { if (!this._apxRaf) this._apxRaf = requestAnimationFrame(tick); };
-this._apxIntro = () => { if (this._apxIntroDone) return; if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return; this._apxIntroDone = true; const t0 = performance.now() + 300; [0, 1, 2, 3].forEach((i) => { this._apxAn[i] = t0 + i * 1000; }); this._apxLoop(); };
+this._apxIntro = () => { if (this._apxIntroDone || window.innerWidth <= 760) return; if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return; this._apxIntroDone = true; const t0 = performance.now() + 300; [0, 1, 2, 3].forEach((i) => { this._apxAn[i] = t0 + i * 1000; }); this._apxLoop(); };
+/* telefono (27/12): ogni illustrazione riparte da capo quando torna in primo piano, scorrendo in orizzontale o in verticale */
+this._apxTel = () => {
+if (this._apxCO || window.innerWidth > 760 || typeof IntersectionObserver === 'undefined') return;
+const w = this._azEl && this._azEl.querySelector('.az-wv'), c = w ? [...w.querySelectorAll('.az-wr')] : []; if (!c.length) return;
+this._apxCO = new IntersectionObserver((en) => { if (window.innerWidth > 760 || (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches)) return; en.forEach((e) => { const i = c.indexOf(e.target), r = e.intersectionRatio; if (r < .5) e.target._apxI = 0; else if (r >= .8 && !e.target._apxI) { e.target._apxI = 1; this._apxAn[i] = performance.now(); this._apxLoop(); } }); }, { threshold: [0, .5, .8] });
+c.forEach((e) => this._apxCO.observe(e.querySelector('.az-rt') ? e.querySelector('.az-rt') : e));
+c.forEach((e, i) => { const t = e.querySelector('.az-rt'); if (t) c[i] = t; });
+};
+this._apxTel();
 const el = this._apxEl;
 if (el && typeof IntersectionObserver !== 'undefined') { this._apxIO = new IntersectionObserver((en) => { if (en.some((e) => e.isIntersecting)) this._apxIntro(); }, { threshold: 0.3 }); this._apxIO.observe(el); }
 }
@@ -2983,7 +2992,7 @@ if (azM === 'bento' && !azA) azA = 1;
 for (let n = 1; n <= 4; n++) {
   ap['azO' + n] = azA === n ? 'true' : 'false';
   ap['azPr' + n] = azA === n ? 'true' : 'false';
-  ap['azIn' + n] = (this['_zi' + n] = this['_zi' + n] || (() => { if (this._azHoverOk && this.state.azH !== n) { this._azRec(); this.setState({ azH: n }); } }));
+  ap['azIn' + n] = (this['_zi' + n] = this['_zi' + n] || ((e) => { if (e && e.pointerType === 'touch') return; if (this._azHoverOk && this.state.azH !== n) { this._azRec(); this.setState({ azH: n }); } }));
   ap['azClk' + n] = (this['_zc' + n] = this['_zc' + n] || (() => { this._azRec(); this.setState({ azP: this.state.azP === n && this._azMode !== 'bento' ? 0 : n }); }));
   ap['azKey' + n] = (this['_zk' + n] = this['_zk' + n] || ((e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); this._azRec(); this.setState({ azP: this.state.azP === n && this._azMode !== 'bento' ? 0 : n }); } }));
 }

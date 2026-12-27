@@ -103,7 +103,8 @@ class Component extends DCLogic {
     });
     /* Home: la linea tra le due M */
     main.querySelectorAll('.mm-slot .mm-d').forEach((e) => { if (vis(e)) add(e, 'line', { dash: true }); });
-    main.querySelectorAll('.sl-row').forEach((e) => { if (vis(e)) add(e, 'row', { col: getComputedStyle(e, '::after').backgroundColor, side: 'bottom', ps: true }); });
+    /* l'ultima riga non ha linea: non va nemmeno disegnata */
+    main.querySelectorAll('.sl-row').forEach((e) => { const q = getComputedStyle(e, '::after'); if (vis(e) && q.display !== 'none' && q.content !== 'none' && e.nextElementSibling) add(e, 'row', { col: getComputedStyle(e, '::after').backgroundColor, side: 'bottom', ps: true }); });
     if (S.img !== 'no') main.querySelectorAll('.mw-vp').forEach((e) => { if (vis(e)) add(e, 'img', { p: 0 }); });
     /* immagini e video */
     const seen = new Set();
@@ -214,7 +215,8 @@ class Component extends DCLogic {
     const W = [], back = [], tw = document.createTreeWalker(u.el, NodeFilter.SHOW_TEXT), T = [], rg = document.createRange(); while (tw.nextNode()) T.push(tw.currentNode);
     /* prima si leggono gli a capo veri, poi si tengono fissi: il testo non si sposta quando torna l'originale */
     let top = null, pv = null; const blk = (n) => { let e = n.parentNode; while (e !== u.el && /^inline/.test(getComputedStyle(e).display)) e = e.parentNode; return e; };
-    const K = T.map((n) => { let i = 0, nat = false; if (pv && n.nodeValue.trim()) { rg.setStart(pv, pv.length); rg.setEnd(n, 0); nat = !!rg.cloneContents().querySelector('br') || blk(pv) !== blk(n); } if (n.nodeValue.trim()) pv = n;
+    /* i testi nascosti (es. i numeri di nota in About) non contano per gli a capo */
+    const K = T.map((n) => { if (n.nodeValue.trim() && !n.parentElement.getClientRects().length) return []; let i = 0, nat = false; if (pv && n.nodeValue.trim()) { rg.setStart(pv, pv.length); rg.setEnd(n, 0); nat = !!rg.cloneContents().querySelector('br') || blk(pv) !== blk(n); } if (n.nodeValue.trim()) pv = n;
       return (n.nodeValue.match(/\s+|[^\s-]+-*|-+/g) || []).map((x) => { const o = { x: x, sp: /^\s/.test(x) }; if (!o.sp) { rg.setStart(n, i); rg.setEnd(n, i + x.length); const r = rg.getClientRects()[0]; if (r) { const y = r.top + r.height / 2; o.br = top !== null && !nat && y - top > r.height * 0.5; nat = false; if (top === null || o.br || y < top || y - top > r.height * 0.5) top = y; } } i += x.length; return o; }); });
     u.el.style.whiteSpace = 'nowrap';
     T.forEach((n, j) => {
