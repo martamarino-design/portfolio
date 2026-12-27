@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>Footer · Kiln, scritta che si ingrossa e forme dietro</title>
-<script src="./support.js?v=0f39fd75"></script>
+<script src="./support.js?v=5541de70"></script>
 </head>
 <body>
 <x-dc>
@@ -45,7 +45,7 @@ html.k-nonav [data-k-nav]{opacity:0 !important;visibility:hidden !important;tran
 .k-np-d,.k-np-d .lbl,.k-np-d .np-t,.k-np-d .btn,.k-np-d .hk,.k-np-d .vr .k-bt,.k-np-d .vr .stage-ct{color:#f2f2f0 !important}
 .k-h1{font-size:45px;line-height:1.05;font-weight:450;letter-spacing:-.01em;max-width:13em;text-wrap:balance}
 .k-h2{font-size:25px;line-height:1.15;font-weight:450;letter-spacing:-.005em;max-width:16em}
-.k-lt{color:var(--mu);margin-top:16px;max-width:22em;font-size:16px;line-height:1.3;font-weight:500;letter-spacing:-.005em}
+.k-lt{text-wrap:balance;color:var(--mu);margin-top:16px;max-width:22em;font-size:16px;line-height:1.3;font-weight:500;letter-spacing:-.005em}
 .k-c1{grid-column:1 / span 6}
 .k-c7{grid-column:7 / span 2}
 .k-c10{grid-column:10 / span 3}
@@ -53,6 +53,7 @@ html.k-nonav [data-k-nav]{opacity:0 !important;visibility:hidden !important;tran
 .k-top li+li{margin-top:4px}
 .k-g12 h3{margin-bottom:8px;color:var(--mu)}
 .k-mu{color:var(--mu)}
+.k-lk .k-m{display:none}
 .k-lk{position:relative;display:inline-flex;align-items:baseline;gap:.5em;white-space:nowrap;isolation:isolate;padding:1px 4px;margin:0 -4px;transition:color .3s}
 .k-w-block .k-lk::before{content:"";position:absolute;inset:0;background:var(--ink);transform:scaleX(0);transform-origin:right;transition:transform .3s cubic-bezier(.22,.61,.36,1);z-index:-1}
 .k-w-block .k-lk:hover,.k-w-block .k-lk:focus-visible{color:var(--deep)}
@@ -110,17 +111,16 @@ html.k-nonav [data-k-nav]{opacity:0 !important;visibility:hidden !important;tran
 .k-bar>:nth-child(n){grid-column:span 6;justify-self:start}
 .k-bar>:nth-child(n+3){display:none}
 .k-bar>:nth-child(2){justify-self:end}
-/* telefono (27/12): saluto in alto; mail a tutta larghezza e tre link distribuiti da bordo a bordo, vicino ai simboli */
+/* telefono (27/12, scelta C di Marta): saluto in alto; quattro link uguali da 11 px su una riga, da bordo a bordo, vicino ai simboli */
 .k-airy.k-ft .k-top{flex:1 1 auto;display:flex}
 .k-airy .k-top .k-g12{flex:1;display:flex;flex-direction:column;min-width:0}
+.k-airy .k-c1.k-c1{max-width:none}
 .k-airy .k-c10{margin-top:auto}
 .k-airy .k-c10 h3{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
-.k-airy .k-c10 ul{display:flex;flex-wrap:wrap;justify-content:space-between;row-gap:14px}
+.k-airy .k-c10 ul{display:flex;justify-content:space-between;align-items:baseline}
 .k-airy .k-c10 li+li{margin-top:0}
-.k-airy .k-c10 li:first-child{flex:0 0 100%}
-.k-airy .k-c10 li:first-child .k-lk{font-size:calc((100vw - 32px) / 14.05);line-height:1.15;font-weight:450;letter-spacing:-.02em;text-transform:none;padding-inline:0;margin-inline:0}
-.k-airy.k-ft .k-c10 li:first-child .ic.ic{display:none!important}
-.k-airy .k-c10 li:first-child .ul{background:linear-gradient(currentColor,currentColor) left bottom/100% 1px no-repeat;padding-bottom:3px}
+.k-airy .k-c10 .k-lk{font-size:11px;line-height:1.2;padding:14px 0;margin:-14px 0}
+.k-lk .k-m{display:inline}.k-lk .k-d{display:none}
 .k-airy.k-ft .k-zone{flex:0 0 auto;min-height:calc((100vw - 32px) / 66 * 15 + 44px)}
 .k-root .k-bar{font-size:11px}
 .k-top .k-c1 :is(.k-h1,.k-h2){font-size:var(--mf,25px);line-height:1.15}
@@ -146,9 +146,9 @@ html.k-nonav [data-k-nav]{opacity:0 !important;visibility:hidden !important;tran
 <canvas class="k-bg" ref="{{bgRef}}" aria-hidden="true"></canvas>
 <div class="k-top" ref="{{tpRef}}" style="{{topStyle}}">
 <div class="k-g12">
-<div class="k-c1"><p class="{{hCls}}">Say hello,<br>the coffee’s on me.</p><p class="k-lt">Open to work with design studios, R&amp;D teams and community-led spaces.</p></div>
+<div class="k-c1"><p class="{{hCls}}">Say hello,<br>the coffee’s on me.</p><p class="k-lt">Open to work with design studios, R&amp;D&nbsp;teams and community-led&nbsp;spaces.</p></div>
 <nav class="k-c7" aria-label="Pages"><h3 class="k-sl">Pages</h3><ul><li><a class="k-lk" href="./"><span class="ul">Home</span></a></li><li><a class="k-lk" href="./works.html"><span class="ul">Index</span></a></li><li><a class="k-lk" href="./about.html"><span class="ul">About</span></a></li></ul></nav>
-<div class="k-c10"><h3 class="k-sl">Contact</h3><ul><li><a class="k-lk" href="mailto:martamarino.design@gmail.com"><span class="ic" data-i="ext" aria-hidden="true"><span><i>↗</i><i>↗</i></span></span><span class="ul">martamarino.design@gmail.com</span></a></li><li><a class="k-lk" href="https://www.linkedin.com/in/marta-marino-401014255/" target="_blank" rel="noopener"><span class="ic" data-i="ext" aria-hidden="true"><span><i>↗</i><i>↗</i></span></span><span class="ul">LinkedIn</span></a></li><li><a class="k-lk" href="https://www.instagram.com/rtamarino.design/" target="_blank" rel="noopener"><span class="ic" data-i="ext" aria-hidden="true"><span><i>↗</i><i>↗</i></span></span><span class="ul">Instagram</span></a></li><li><a class="k-lk" href="./Marta-Marino-CV-2026.pdf" download="Marta-Marino-CV-2026.pdf"><span class="ic" data-i="down" aria-hidden="true"><span><i>↓</i><i>↓</i></span></span><span class="ul">Download CV</span></a></li></ul></div>
+<div class="k-c10"><h3 class="k-sl">Contact</h3><ul><li><a class="k-lk" href="mailto:martamarino.design@gmail.com"><span class="ic" data-i="ext" aria-hidden="true"><span><i>↗</i><i>↗</i></span></span><span class="ul"><span class="k-d">martamarino.design@gmail.com</span><span class="k-m">E-mail</span></span></a></li><li><a class="k-lk" href="https://www.linkedin.com/in/marta-marino-401014255/" target="_blank" rel="noopener"><span class="ic" data-i="ext" aria-hidden="true"><span><i>↗</i><i>↗</i></span></span><span class="ul">LinkedIn</span></a></li><li><a class="k-lk" href="https://www.instagram.com/rtamarino.design/" target="_blank" rel="noopener"><span class="ic" data-i="ext" aria-hidden="true"><span><i>↗</i><i>↗</i></span></span><span class="ul">Instagram</span></a></li><li><a class="k-lk" href="./Marta-Marino-CV-2026.pdf" download="Marta-Marino-CV-2026.pdf"><span class="ic" data-i="down" aria-hidden="true"><span><i>↓</i><i>↓</i></span></span><span class="ul"><span class="k-d">Download CV</span><span class="k-m">CV</span></span></a></li></ul></div>
 </div>
 </div>
 <div class="k-zone" ref="{{znRef}}" aria-hidden="true"></div>
