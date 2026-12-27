@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>Values · fronte e retro (componente)</title>
-<script src="./support.js?v=9f59d1ac"></script>
+<script src="./support.js?v=2aa40308"></script>
 </head>
 <body>
 <x-dc>
@@ -177,12 +177,13 @@ body[data-dc-editor-on]:not([data-dc-editor-tool="interact"]) .vr .rl{transform:
 .vr .lane > .card:nth-of-type(3){transform:translate(calc(var(--rx) * 0),calc(var(--ry) * 1)) rotate(-7deg)}
 .vr .lane > .card:nth-of-type(4){transform:translate(calc(var(--rx) * -1),calc(var(--ry) * 0)) rotate(8deg)}
 .vr .lane > .card:nth-of-type(n+5){display:none}
-.vr .lane .zb-f .num,.vr .lane .zb-f .cue{font-size:calc(var(--u) * 16);opacity:.75}
+.vr .lane .zb-f .num.num,.vr .lane .zb-f .cue.cue{font-size:10px;opacity:.8}
+.vr .lane .zb-f .ttl.ttl{font-size:12.5px}
 .vr .c-hit{-webkit-tap-highlight-color:transparent}
 .vr .sbar.sbar{display:none}
 .vr .vr-c{display:flex;flex-direction:column;align-items:center;gap:7px;position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);z-index:1;pointer-events:none;white-space:nowrap}
 .vr .vr-c .lb{font-size:calc(var(--q) * 2.8)}
-.vr .vr-c b{font-size:calc(var(--q) * 5.8);line-height:1;font-weight:450;letter-spacing:-.025em;color:var(--fg)}
+.vr .vr-c b{font-size:min(24px,calc(var(--q) * 6.1));line-height:1;font-weight:450;letter-spacing:-.025em;color:var(--fg)}
 }
 
 /* Home · Values fronte e retro: la sezione resta a tutta larghezza; niente riga di chiusura */
