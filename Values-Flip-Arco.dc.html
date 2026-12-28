@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>Values · fronte e retro (componente)</title>
-<script src="./support.js?v=8b42ccd6"></script>
+<script src="./support.js?v=7d4b9764"></script>
 </head>
 <body>
 <x-dc>
@@ -168,7 +168,7 @@
 body[data-dc-editor-on]:not([data-dc-editor-tool="interact"]) .vr .rl{transform:none !important}
 @media (prefers-reduced-motion:reduce){.vr *{transition:none !important}.vr .rl{transform:none !important}}
 
-@media (min-width:761px) and (max-width:1400px) and (hover:none) and (pointer:coarse){.vr .stage{height:var(--tb-h,100vh)}}
+@media (min-width:761px) and (max-width:1400px) and (hover:none) and (pointer:coarse){.vr .stage{height:max(100lvh,var(--mb-max,0px))}.vr .sbar{bottom:calc(16px + var(--mb-dif,0px))}}
 /* telefono · scelte di Marta 24/12: quattro carte in cerchio che gira piano, «Values» al centro; al tocco la carta va al centro, si ingrandisce e si gira */
 .vr .vr-c{display:none}
 @media (max-width:760px){
