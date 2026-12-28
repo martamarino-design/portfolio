@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>Mobile · menu e regole per telefono di tutte le pagine</title>
-<script src="./support.js?v=61775eca"></script>
+<script src="./support.js?v=2325c785"></script>
 </head>
 <body>
 <x-dc>
@@ -203,7 +203,7 @@ html:root body nav.k-c7:not(#t1):not(#t2):not(#t3):not(#t4):not(#t5):not(#t6){di
 }
 /* TABLET (28/12): iPad e simili, solo schermi che si toccano; computer e telefono non cambiano. Scelte di Marta: menu come su telefono, testi 36 px in orizzontale e 32 in verticale, titoli degli elenchi 20, schemi originali del computer */
 @media (min-width:761px) and (max-width:1400px) and (hover:none) and (pointer:coarse){
-html:root{--tb-b:36px;--tb-pn:3}
+html:root{--tb-b:36px;--tb-pw:130px}
 .mb-b{display:block;position:fixed;right:4px;top:0;z-index:96;height:47px;min-width:44px;padding:0 12px;margin:0;border:0;background:none;color:#fff;mix-blend-mode:difference;font-size:20.5px;line-height:47px;font-weight:500;letter-spacing:-.02em;cursor:pointer;-webkit-tap-highlight-color:transparent}
 .mb-b:focus-visible,.mb a:focus-visible{outline:2px solid currentColor;outline-offset:4px}
 .mb{display:flex;flex-direction:column;position:fixed;inset:0;z-index:95;background:rgba(255,255,255,.82);-webkit-backdrop-filter:blur(24px);backdrop-filter:blur(24px);color:#111;padding:16px;height:100dvh;overflow-y:auto;visibility:hidden;opacity:0;transition:opacity .3s cubic-bezier(.22,.61,.36,1),visibility 0s .3s}
@@ -256,19 +256,21 @@ html:root body .free.nt3 .nt:nth-child(1):not(#t1):not(#t2):not(#t3):not(#t4):no
 html:root body .free.nt3 .nt:nth-child(2):not(#t1):not(#t2):not(#t3):not(#t4):not(#t5):not(#t6):not(#t7):not(#t8):not(#t9):not(#t10):not(#t11):not(#t12):not(#t13){grid-column:5 / span 4!important}
 html:root body .free.nt3 .nt:nth-child(3):not(#t1):not(#t2):not(#t3):not(#t4):not(#t5):not(#t6):not(#t7):not(#t8):not(#t9):not(#t10):not(#t11):not(#t12):not(#t13){grid-column:9 / span 4!important}
 html:root body .free.nt3 > .nt:not(#t1):not(#t2):not(#t3):not(#t4):not(#t5):not(#t6):not(#t7):not(#t8):not(#t9):not(#t10):not(#t11):not(#t12):not(#t13){width:auto!important;max-width:none!important}
-/* Cor: ciclo di vita a tutto riquadro, senza cornice (solo tablet) */
-html:root body .fr.lc .fr-box:not(#t1):not(#t2):not(#t3):not(#t4):not(#t5):not(#t6):not(#t7):not(#t8):not(#t9):not(#t10):not(#t11):not(#t12):not(#t13){padding:0!important;background:none!important;height:auto!important;align-self:start!important}
+/* Cor: ciclo di vita, fondo grigio e disegno grande, margine 16 px (solo tablet) */
+html:root body .fr.lc .fr-box:not(#t1):not(#t2):not(#t3):not(#t4):not(#t5):not(#t6):not(#t7):not(#t8):not(#t9):not(#t10):not(#t11):not(#t12):not(#t13){padding:16px!important;height:auto!important;align-self:start!important}
 html:root body .fr.lc .fr-box .mx:not(#t1):not(#t2):not(#t3):not(#t4):not(#t5):not(#t6):not(#t7):not(#t8):not(#t9):not(#t10):not(#t11):not(#t12):not(#t13){width:100%!important;height:auto!important;max-width:none!important;max-height:none!important}
 /* Index */
 html:root body .gq .gq-r .gq-p:not(#t1):not(#t2):not(#t3):not(#t4):not(#t5):not(#t6):not(#t7):not(#t8):not(#t9):not(#t10):not(#t11):not(#t12):not(#t13){opacity:1!important}
 html:root body .gq .gq-d:not(#t1):not(#t2):not(#t3):not(#t4):not(#t5):not(#t6):not(#t7):not(#t8):not(#t9):not(#t10):not(#t11):not(#t12):not(#t13),html:root body .gq .gq-ar:not(#t1):not(#t2):not(#t3):not(#t4):not(#t5):not(#t6):not(#t7):not(#t8):not(#t9):not(#t10):not(#t11):not(#t12):not(#t13){opacity:1!important}
-/* About: ritratto subito sotto la frase, fermo, con la Bio accanto */
+/* «What keeps my eye busy…»: a capo naturale, senza regola delle vedove (scelta di Marta) */
+html:root body .mo-p:not(#t1):not(#t2):not(#t3):not(#t4):not(#t5):not(#t6):not(#t7):not(#t8):not(#t9):not(#t10):not(#t11):not(#t12):not(#t13),html:root body .mo-p *:not(#t1):not(#t2):not(#t3):not(#t4):not(#t5):not(#t6):not(#t7):not(#t8):not(#t9):not(#t10):not(#t11):not(#t12):not(#t13){text-wrap:wrap!important}
+/* About: ritratto piccolo come una fototessera sotto la frase, fermo; la Bio piu' in basso a destra */
 html:root body .mn .mn-scr:not(#t1):not(#t2):not(#t3):not(#t4):not(#t5):not(#t6):not(#t7):not(#t8):not(#t9):not(#t10):not(#t11):not(#t12):not(#t13){min-height:0!important;padding-bottom:0!important}
 html:root body .mn .mn-sp:not(#t1):not(#t2):not(#t3):not(#t4):not(#t5):not(#t6):not(#t7):not(#t8):not(#t9):not(#t10):not(#t11):not(#t12):not(#t13){flex:0 0 72px!important;height:72px!important;min-height:0!important}
-html:root body .mn .mn-pr:not(#t1):not(#t2):not(#t3):not(#t4):not(#t5):not(#t6):not(#t7):not(#t8):not(#t9):not(#t10):not(#t11):not(#t12):not(#t13){transform:none!important;will-change:auto!important;height:0!important;margin:0!important;overflow:visible!important;align-items:start!important}
-html:root body .mn .mn-pr .mn-pf:not(#t1):not(#t2):not(#t3):not(#t4):not(#t5):not(#t6):not(#t7):not(#t8):not(#t9):not(#t10):not(#t11):not(#t12):not(#t13){grid-column:1 / span var(--tb-pn)!important;width:100%!important}
-html:root body #bio.ab:not(#t1):not(#t2):not(#t3):not(#t4):not(#t5):not(#t6):not(#t7):not(#t8):not(#t9):not(#t10):not(#t11):not(#t12):not(#t13){padding-top:0!important;margin-top:0!important;min-height:calc(((100vw - 32px + 20px) * var(--tb-pn) / 12 - 20px) * 45 / 35 + 96px)!important}
-html:root body #bio .ab-b:not(#t1):not(#t2):not(#t3):not(#t4):not(#t5):not(#t6):not(#t7):not(#t8):not(#t9):not(#t10):not(#t11):not(#t12):not(#t13){padding-top:0!important}
+html:root body .mn .mn-pr:not(#t1):not(#t2):not(#t3):not(#t4):not(#t5):not(#t6):not(#t7):not(#t8):not(#t9):not(#t10):not(#t11):not(#t12):not(#t13){transform:none!important;will-change:auto!important;height:auto!important;margin:0!important;align-items:start!important}
+html:root body .mn .mn-pr .mn-pf:not(#t1):not(#t2):not(#t3):not(#t4):not(#t5):not(#t6):not(#t7):not(#t8):not(#t9):not(#t10):not(#t11):not(#t12):not(#t13){grid-column:1 / span 4!important;width:var(--tb-pw)!important}
+html:root body #bio.ab:not(#t1):not(#t2):not(#t3):not(#t4):not(#t5):not(#t6):not(#t7):not(#t8):not(#t9):not(#t10):not(#t11):not(#t12):not(#t13){padding-top:0!important;margin-top:0!important}
+html:root body #bio .ab-b:not(#t1):not(#t2):not(#t3):not(#t4):not(#t5):not(#t6):not(#t7):not(#t8):not(#t9):not(#t10):not(#t11):not(#t12):not(#t13){padding-top:24px!important}
 /* Approach: illustrazioni quadrate e intere */
 html:root body .ap .az-wr:not(#t1):not(#t2):not(#t3):not(#t4):not(#t5):not(#t6):not(#t7):not(#t8):not(#t9):not(#t10):not(#t11):not(#t12):not(#t13){padding:16px 0!important;align-items:start!important}
 html:root body .ap .az-wr .az-rt:not(#t1):not(#t2):not(#t3):not(#t4):not(#t5):not(#t6):not(#t7):not(#t8):not(#t9):not(#t10):not(#t11):not(#t12):not(#t13){aspect-ratio:1 / 1!important;height:auto!important;padding:12%!important;align-items:center!important;justify-content:center!important;overflow:hidden!important}
@@ -276,16 +278,24 @@ html:root body .ap .az-wr .az-rt > svg:not(.az-gr):not(#t1):not(#t2):not(#t3):no
 html:root body .ap .az-wr .az-rh:not(#t1):not(#t2):not(#t3):not(#t4):not(#t5):not(#t6):not(#t7):not(#t8):not(#t9):not(#t10):not(#t11):not(#t12):not(#t13){height:auto!important;padding:0!important}
 }
 @media (min-width:761px) and (max-width:1400px) and (hover:none) and (pointer:coarse) and (orientation:portrait){
-html:root{--tb-b:32px;--tb-pn:5}
-/* copertine: la foto resta orizzontale. Non Sedia tiene la sua foto verticale */
-html:root body .cover:not(.cv-w) > img:first-child:not(#t1):not(#t2):not(#t3):not(#t4):not(#t5):not(#t6):not(#t7):not(#t8):not(#t9):not(#t10):not(#t11):not(#t12):not(#t13){height:auto!important;min-height:0!important;aspect-ratio:4 / 3!important;object-fit:cover!important}
+html:root{--tb-b:32px;--tb-pw:115px}
+/* copertine: fino in fondo allo schermo, senza far vedere Overview */
+html:root body .cover:not(.cv-w) > img:first-child:not(#t1):not(#t2):not(#t3):not(#t4):not(#t5):not(#t6):not(#t7):not(#t8):not(#t9):not(#t10):not(#t11):not(#t12):not(#t13),html:root body .cover.cv-w img:not(#t1):not(#t2):not(#t3):not(#t4):not(#t5):not(#t6):not(#t7):not(#t8):not(#t9):not(#t10):not(#t11):not(#t12):not(#t13){height:calc(var(--tb-h,100svh) - 249px)!important;min-height:0!important;aspect-ratio:auto!important;object-fit:cover!important}
+html:root body .cover img[alt^="Growy standing"]:not(#t1):not(#t2):not(#t3):not(#t4):not(#t5):not(#t6):not(#t7):not(#t8):not(#t9):not(#t10):not(#t11):not(#t12):not(#t13){object-position:66% 50%!important}
 /* Home: un progetto alla volta */
 html:root body .wk-grid:not(#t1):not(#t2):not(#t3):not(#t4):not(#t5):not(#t6):not(#t7):not(#t8):not(#t9):not(#t10):not(#t11):not(#t12):not(#t13){grid-template-columns:minmax(0,1fr)!important;row-gap:48px!important}
 html:root body .wk-grid .wk:not(#t1):not(#t2):not(#t3):not(#t4):not(#t5):not(#t6):not(#t7):not(#t8):not(#t9):not(#t10):not(#t11):not(#t12):not(#t13){grid-column:1 / -1!important;width:100%!important;margin:0!important}
 html:root body .wk-grid .wk .wk-m:not(#t1):not(#t2):not(#t3):not(#t4):not(#t5):not(#t6):not(#t7):not(#t8):not(#t9):not(#t10):not(#t11):not(#t12):not(#t13){aspect-ratio:3 / 2!important;height:auto!important}
 /* Index */
 html:root body .xw .hero:not(#t1):not(#t2):not(#t3):not(#t4):not(#t5):not(#t6):not(#t7):not(#t8):not(#t9):not(#t10):not(#t11):not(#t12):not(#t13){height:calc(var(--tb-h,100svh) * .5)!important}
-html:root body .xw .works .gq:not(#t1):not(#t2):not(#t3):not(#t4):not(#t5):not(#t6):not(#t7):not(#t8):not(#t9):not(#t10):not(#t11):not(#t12):not(#t13){grid-template-columns:minmax(0,1fr)!important;row-gap:28px!important}
+html:root body .xw .works .gq:not(#t1):not(#t2):not(#t3):not(#t4):not(#t5):not(#t6):not(#t7):not(#t8):not(#t9):not(#t10):not(#t11):not(#t12):not(#t13){grid-template-columns:repeat(2,minmax(0,1fr))!important;column-gap:10px!important;row-gap:20px!important}
+html:root body .gq .gq-a .gq-d:not(#t1):not(#t2):not(#t3):not(#t4):not(#t5):not(#t6):not(#t7):not(#t8):not(#t9):not(#t10):not(#t11):not(#t12):not(#t13){grid-column:1 / -1!important;grid-row:3!important;padding-top:4px!important}
+html:root body .gq .gq-r .gq-p:not(#t1):not(#t2):not(#t3):not(#t4):not(#t5):not(#t6):not(#t7):not(#t8):not(#t9):not(#t10):not(#t11):not(#t12):not(#t13){grid-template-columns:minmax(0,1fr)!important}
+html:root body .gq .gq-r .gq-i:nth-of-type(n+2):not(#t1):not(#t2):not(#t3):not(#t4):not(#t5):not(#t6):not(#t7):not(#t8):not(#t9):not(#t10):not(#t11):not(#t12):not(#t13){display:none!important}
+/* PROVA (28/12): Grid B, tre foto piccole, si vede con ?grid=b. Da togliere dopo la scelta di Marta, insieme a _gp */
+html.tb-gb:root body .gq .gq-r .gq-p:not(#t1):not(#t2):not(#t3):not(#t4):not(#t5):not(#t6):not(#t7):not(#t8):not(#t9):not(#t10):not(#t11):not(#t12):not(#t13):not(#t14){grid-template-columns:repeat(3,minmax(0,1fr))!important}
+html.tb-gb:root body .gq .gq-r .gq-i:nth-of-type(n+2):not(#t1):not(#t2):not(#t3):not(#t4):not(#t5):not(#t6):not(#t7):not(#t8):not(#t9):not(#t10):not(#t11):not(#t12):not(#t13):not(#t14){display:block!important}
+html.tb-gb:root body .gq .gq-r .gq-i:nth-of-type(4):not(#t1):not(#t2):not(#t3):not(#t4):not(#t5):not(#t6):not(#t7):not(#t8):not(#t9):not(#t10):not(#t11):not(#t12):not(#t13):not(#t14){display:none!important}
 /* Approach */
 html:root body .ap .az-wr:not(#t1):not(#t2):not(#t3):not(#t4):not(#t5):not(#t6):not(#t7):not(#t8):not(#t9):not(#t10):not(#t11):not(#t12):not(#t13){grid-template-rows:auto 1fr!important}
 html:root body .ap .az-wr .az-rt:not(#t1):not(#t2):not(#t3):not(#t4):not(#t5):not(#t6):not(#t7):not(#t8):not(#t9):not(#t10):not(#t11):not(#t12):not(#t13){grid-column:1 / span 4!important;grid-row:1 / span 2!important}
@@ -341,7 +351,7 @@ class Component extends DCLogic {
       if (!this._on()) return;
       if (window.innerWidth > 760) this._wb();
       document.querySelectorAll('p,dd,li,h2,h3,.st').forEach((e) => {
-        if (e._wd || e.querySelector('.w,p,li,dd') || e.closest('svg,.mb,[data-k-foot]')) return;
+        if (e._wd || (window.innerWidth > 760 && e.matches('.mo-p')) || e.querySelector('.w,p,li,dd') || e.closest('svg,.mb,[data-k-foot]')) return;
         const w = document.createTreeWalker(e, 4); let n, l = null; while ((n = w.nextNode())) if (n.nodeValue.trim()) l = n;
         if (!l) return; e._wd = 1; const t = l.nodeValue.replace(/\s+$/, ''), i = t.search(/\s\S+$/);
         if (i < 0 || e.textContent.trim().split(/\s+/).length < 4) return; const a = t.slice(0, i), b = t.slice(i + 1), p = a.split(/\s/).pop();
@@ -353,7 +363,7 @@ class Component extends DCLogic {
     this._on = () => window.innerWidth <= 760 || this._tq.matches;
     /* tablet: testi grandi, le ultime parole (almeno 12 lettere) restano insieme */
     this._wb = () => {
-      document.querySelectorAll('.sec-t .big,.ab-p,.ap-st,.mo-p').forEach((e) => {
+      document.querySelectorAll('.sec-t .big,.ab-p,.ap-st').forEach((e) => {
         if (e._wb) return; const w = document.createTreeWalker(e, 4), N = []; let n; while ((n = w.nextNode())) N.push(n);
         let len = 0, seen = false, k = 0;
         for (let i = N.length - 1; i >= 0 && k < 3; i--) { let s = N[i].nodeValue; for (let j = s.length - 1; j >= 0; j--) {
@@ -396,7 +406,7 @@ class Component extends DCLogic {
     this.setState({ open: v, time: this._time() }, this._ink); document.documentElement.classList.toggle('mb-lock', v);
     if (!v && this._be && this._me && this._me.contains(document.activeElement)) this._be.focus({ preventScroll: true });
   }
-  componentDidMount() { this._vh(); this._wd(); this._ink(); window.addEventListener('scroll', this._ink, { passive: true }); this._it = setInterval(this._ink, 600); this._rmO = new MutationObserver(this._rmo); this._rmO.observe(document.body, { subtree: true, attributes: true, attributeFilter: ['class'] }); this._wt = [250, 1200, 3000].map((d) => setTimeout(this._wd, d)); if (window.visualViewport) window.visualViewport.addEventListener('resize', this._vh); window.addEventListener('resize', this._rs); this._i = setInterval(() => { if (this.state.open) this.setState({ time: this._time() }); }, 20000); this._ps = () => this._set(false); window.addEventListener('pageshow', this._ps); }
+  componentDidMount() { { const g = /[?&]grid=([ab])/.exec(location.search); if (g) { document.documentElement.classList.toggle('tb-gb', g[1] === 'b'); setTimeout(() => { const b = [...document.querySelectorAll('.vsw button,button')].find((e) => /^grid$/i.test(e.textContent.trim())); if (b) b.click(); }, 700); } } this._vh(); this._wd(); this._ink(); window.addEventListener('scroll', this._ink, { passive: true }); this._it = setInterval(this._ink, 600); this._rmO = new MutationObserver(this._rmo); this._rmO.observe(document.body, { subtree: true, attributes: true, attributeFilter: ['class'] }); this._wt = [250, 1200, 3000].map((d) => setTimeout(this._wd, d)); if (window.visualViewport) window.visualViewport.addEventListener('resize', this._vh); window.addEventListener('resize', this._rs); this._i = setInterval(() => { if (this.state.open) this.setState({ time: this._time() }); }, 20000); this._ps = () => this._set(false); window.addEventListener('pageshow', this._ps); }
   componentWillUnmount() { window.removeEventListener('scroll', this._ink); clearInterval(this._it); clearTimeout(this._iw); this._rmO.disconnect(); document.documentElement.classList.remove('tb-rm'); window.removeEventListener('resize', this._rs); if (window.visualViewport) window.visualViewport.removeEventListener('resize', this._vh); if (this._pb) this._pb.remove(); window.removeEventListener('pageshow', this._ps); clearInterval(this._i); this._wt.forEach(clearTimeout); document.documentElement.classList.remove('mb-lock'); }
   renderVals() {
     const o = this.state.open, g = String((this.props || {}).page || '');

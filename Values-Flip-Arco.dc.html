@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>Values · fronte e retro (componente)</title>
-<script src="./support.js?v=61775eca"></script>
+<script src="./support.js?v=2325c785"></script>
 </head>
 <body>
 <x-dc>
@@ -168,9 +168,10 @@
 body[data-dc-editor-on]:not([data-dc-editor-tool="interact"]) .vr .rl{transform:none !important}
 @media (prefers-reduced-motion:reduce){.vr *{transition:none !important}.vr .rl{transform:none !important}}
 
+@media (min-width:761px) and (max-width:1400px) and (hover:none) and (pointer:coarse){.vr .stage{height:var(--tb-h,100vh)}}
 /* telefono · scelte di Marta 24/12: quattro carte in cerchio che gira piano, «Values» al centro; al tocco la carta va al centro, si ingrandisce e si gira */
 .vr .vr-c{display:none}
-@media (max-width:760px),(min-width:761px) and (max-width:1400px) and (hover:none) and (pointer:coarse){
+@media (max-width:760px){
 .vr{--q:calc(min(100vw,460px,(100svh - 72px) * .7) / 100);--rw:calc(var(--q) * 29);--rhh:calc(var(--q) * 40.6);--rx:calc(var(--q) * 31);--ry:calc(var(--q) * 48)}
 .vr .stage-wrap{height:300svh !important;margin:0 0 40px}
 /* il palco e' alto quanto lo schermo con le barre del browser chiuse; il centro vero lo segue _ringGo */
@@ -190,14 +191,6 @@ body[data-dc-editor-on]:not([data-dc-editor-tool="interact"]) .vr .rl{transform:
 .vr .vr-c .lb{font-size:calc(var(--q) * 2.8)}
 .vr .vr-c b{font-size:min(24px,calc(var(--q) * 6.1));line-height:1;font-weight:450;letter-spacing:-.025em;color:var(--fg)}
 }
-@media (min-width:761px) and (max-width:1400px) and (hover:none) and (pointer:coarse){
-.vr{--q:calc(min(76vw,620px,(100svh - 90px) * .7) / 100)}
-.vr .lane .zb-f .num.num,.vr .lane .zb-f .cue.cue{font-size:11px}
-.vr .lane .zb-f .ttl.ttl{font-size:max(13px,calc(var(--q) * 2.6))}
-.vr .vr-c .lb{font-size:13px}
-.vr .vr-c b{font-size:32px}
-}
-@media (min-width:761px) and (max-width:1400px) and (hover:none) and (pointer:coarse) and (orientation:landscape){.vr{--q:calc(min(100vw - 120px,(100svh - 90px) * 1.38) / 155);--rx:calc(var(--q) * 62);--ry:calc(var(--q) * 31)}}
 
 /* Home · Values fronte e retro: la sezione resta a tutta larghezza; niente riga di chiusura */
 .vr.fvx{min-height:0;background:transparent}
@@ -311,9 +304,9 @@ constructor(props) {
 super(props);
 this.state = { P: 0, vh: 800, vw: 1200, sel: 'v0', mine: [], store: '', msg: '', ren: null, renVal: '', del: null, ord: [0, 1, 2, 3], up: -1, flip: [], gflip: {}, fx: null, fxOpen: false, sets: [], iconSet: 'orig' };
 this._seen = new WeakSet();
-/* telefono e tablet (28/12): stesso cerchio di carte */
-this._tq = window.matchMedia('(min-width:761px) and (max-width:1400px) and (hover:none) and (pointer:coarse)'); this._tel = () => window.innerWidth <= 760 || this._tq.matches;
-this._cyLoop = (now) => { this._cyRaf = 0; if (this._dead || !this._anyLive() || this._tel()) return; if (this._cy && this._cy.on) this._cyFrame(now); if (this._hx && this._hx.on) this._hxFrame(now); if (this._ar && this._ar.on) this._arFrame(now); if (this._di && this._di.on) this._diFrame(now); this._cyRaf = requestAnimationFrame(this._cyLoop); };
+/* tablet (28/12, scelta di Marta): l'arco del computer; in verticale carte e raggio piu' grandi */
+this._tq = window.matchMedia('(min-width:761px) and (max-width:1400px) and (hover:none) and (pointer:coarse)');
+this._cyLoop = (now) => { this._cyRaf = 0; if (this._dead || !this._anyLive() || window.innerWidth <= 760) return; if (this._cy && this._cy.on) this._cyFrame(now); if (this._hx && this._hx.on) this._hxFrame(now); if (this._ar && this._ar.on) this._arFrame(now); if (this._di && this._di.on) this._diFrame(now); this._cyRaf = requestAnimationFrame(this._cyLoop); };
 }
 componentDidMount() {
 if (window.IntersectionObserver) {
@@ -330,23 +323,23 @@ this._rg = { a: 0, s: null, v: 0, c: null, q: 0, k: '' };
 this._ringGo = (t) => {
 this._rgF = 0; const w = this._wrap, st = this._stageEl, ln = this._lane, g = this._rg; if (this._dead || !w || !st || !ln) return;
 const cs = [...ln.children].filter((e) => e.classList.contains('card')).slice(0, 4), tx = st.querySelector('.vr-c');
-if (!this._tel()) { cs.forEach((e) => { if (e._rg) { e.style.removeProperty('transform'); e._rg = 0; } }); if (tx) tx.style.transform = ''; g.k = ''; return; }
+if (window.innerWidth > 760) { cs.forEach((e) => { if (e._rg) { e.style.removeProperty('transform'); e._rg = 0; } }); if (tx) tx.style.transform = ''; g.k = ''; return; }
 const r = w.getBoundingClientRect(), vh = window.innerHeight; if (cs.length < 4 || r.bottom < -80 || r.top > vh + 80) { this._rgT = 0; return; }
 const dt = Math.min(50, t - (this._rgT || t)) / 1000; this._rgT = t; const calm = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches, open = !!this.state.fx;
-const k = window.innerWidth + '|' + st.clientHeight; if (k !== g.k) { g.k = k; g.H = st.clientHeight; g.q = cs[0].offsetWidth / 29; g.w = this._tq.matches && window.innerWidth > window.innerHeight; }
+const k = window.innerWidth + '|' + st.clientHeight; if (k !== g.k) { g.k = k; g.H = st.clientHeight; g.q = cs[0].offsetWidth / 29; }
 const go = 180 * Math.max(0, Math.min(1, -r.top / Math.max(1, r.height - vh))), c = (47 + vh) / 2;
 if (g.s === null || calm) g.s = go; else if (!open) g.s += (go - g.s) * (1 - Math.exp(-dt / .22));
 g.v += ((open || calm ? 0 : 6) - g.v) * (1 - Math.exp(-dt / .25)); g.a = (g.a + g.v * dt) % 360;
 g.c = g.c === null ? c : g.c + (c - g.c) * (1 - Math.exp(-dt / .18));
 const oy = g.c - g.H / 2, T = [-8, 9, -7, 8];
-cs.forEach((e, i) => { const A = (g.a + g.s + i * 90) * Math.PI / 180; e._rg = 1; e.style.setProperty('transform', 'translate3d(' + (Math.sin(A) * (g.w ? 62 : 31) * g.q).toFixed(2) + 'px,' + (oy - Math.cos(A) * (g.w ? 31 : 48) * g.q).toFixed(2) + 'px,0) rotate(' + T[i] + 'deg)', 'important'); });
+cs.forEach((e, i) => { const A = (g.a + g.s + i * 90) * Math.PI / 180; e._rg = 1; e.style.setProperty('transform', 'translate3d(' + (Math.sin(A) * 31 * g.q).toFixed(2) + 'px,' + (oy - Math.cos(A) * 48 * g.q).toFixed(2) + 'px,0) rotate(' + T[i] + 'deg)', 'important'); });
 if (tx) tx.style.transform = 'translate(-50%,calc(-50% + ' + oy.toFixed(1) + 'px))';
 this._rgF = requestAnimationFrame(this._ringGo);
 };
 this._ring = () => { if (!this._rgF) this._rgF = requestAnimationFrame(this._ringGo); };
 this._onScroll = () => {
 this._ring();
-if (this._tel()) { if (window.innerWidth !== this.state.vw) this.setState({ vh: window.innerHeight || 800, vw: window.innerWidth }); return; }
+if (window.innerWidth <= 760) { if (window.innerWidth !== this.state.vw) this.setState({ vh: window.innerHeight || 800, vw: window.innerWidth }); return; }
 if (this._raf) return;
 this._raf = requestAnimationFrame(() => {
 this._raf = 0; const w = this._wrap; if (!w) return; const vh = window.innerHeight || 800; const b = w.getBoundingClientRect(); const vw = b.width || 1200;
@@ -589,7 +582,7 @@ const art = e && e.currentTarget ? e.currentTarget.parentElement : null;
 const st = this._stageEl;
 let dx = 0, dy = 0;
 if (art && st) { const r = art.getBoundingClientRect(); const sr = st.getBoundingClientRect(); dx = Math.round(r.left + r.width / 2 - (sr.left + sr.width / 2)); dy = Math.round(r.top + r.height / 2 - (sr.top + sr.height / 2)); }
-const ring = art && this._tel(); let rot = 0;
+const ring = art && window.innerWidth <= 760; let rot = 0;
 if (ring) { try { const m = new DOMMatrix(getComputedStyle(art).transform); rot = Math.round(Math.atan2(m.b, m.a) * 1800 / Math.PI) / 10; } catch (_) {} }
 const nx = { fx: { key: key, n: n, dx: dx, dy: dy, w: ring ? art.offsetWidth : 0, sh: ring && st ? Math.round((this._rg && this._rg.c || st.clientHeight / 2) * 2) : 0, rot: rot }, fxOpen: false };
 if (bring && i >= 0) { nx.ord = this.state.ord.filter((k) => k !== i).concat(i); }
@@ -743,7 +736,7 @@ const grow = grO.startsWith('No') ? 0 : grO.startsWith('Poco') ? 1.25 : grO.star
 this._grow = grow !== 0;
 const bo = String(p.back ?? 'Colore della parte del titolo');
 const bs = clamp(Number(p.bsize ?? 14.5), 11, 20);
-const cue = String(p.cue ?? 'Click to learn more').trim();
+const cue = String(p.cue ?? 'Click to learn more').trim().replace(/^Click/, this._tq.matches ? 'Tap' : 'Click');
 this._cueTxt = cue || 'Click to learn more';
 const anim = String(p.anim ?? 'No').startsWith('Sì');
 const allBorder = p.border ?? false;
@@ -951,6 +944,7 @@ this._hx = { on: true, editor: editor, n: n, vw: vw, w: cwN, gap: gapV, pad: pad
 } else { this._hx = { on: false }; }
 if (M === 'arc') cwN = fw(clamp(Number(p.arcSize ?? 260), 140, 460));
 if (M === 'dia') cwN = fw(clamp(Number(p.diaSize ?? 380), 220, 600));
+const tbV = this._tq.matches && window.innerHeight > window.innerWidth; if (tbV) cwN = Math.round(cwN * 1.3);
 const chN = Math.round(cwN * ar);
 const sc = cwN / 420;
 const OX = [-150, 160, -40, 120];
@@ -1115,7 +1109,7 @@ cyTiles.push({ i: t, left: 'calc(50% - ' + px(AS * h / 2) + ')', top: 'calc(' + 
 /* Arco */
 if (M === 'arc') {
 const fill = String(p.arcCount ?? 'Ripetute').startsWith('Ripetute');
-const R = clamp(Number(p.arcRadius ?? 45), 20, 90) / 100 * vw;
+const R = clamp(Number(p.arcRadius ?? 45), 20, 90) / 100 * vw * (tbV ? 1.4 : 1);
 let step = clamp(Number(p.arcStep ?? 22), 8, 60);
 let cols = n;
 if (fill) { cols = Math.max(n, Math.round(360 / step / n) * n); step = 360 / cols; }
@@ -1192,7 +1186,7 @@ setBtns: [{ cls: 'ib' + (!curSet ? ' on' : ''), pr: !curSet ? 'true' : 'false', 
 barCls: 'sbar ' + (bpO.startsWith('Al centro, una sotto') ? 'col' : bpO.startsWith('Al centro') ? 'row' : 'sab'),
 barLab: (p.barLabel ?? true) ? '(Values)' : '',
 barNum: (p.barNum ?? true) ? (frameNum ? (this._barNumEl && this._barNumEl.textContent) || '(01) / (04)' : '(' + String(ci0 + 1).padStart(2, '0') + ') / (04)') : '',
-barCue: anyOpen ? 'Click to close' : cue,
+barCue: anyOpen ? (this._tq.matches ? 'Tap to close' : 'Click to close') : cue,
 barNumRef: (this._bnr = this._bnr || ((el) => { this._barNumEl = el; })),
 stageRef: (this._sr = this._sr || ((el) => { this._stageEl = el; })),
 fxOn: !!fxS, fx: fxV, fxW: fxW, fxH: fxH, fxL: fxL, fxTop: fxTop, fxT: fxT,
