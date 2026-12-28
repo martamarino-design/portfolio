@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>Mobile · menu e regole per telefono di tutte le pagine</title>
-<script src="./support.js?v=880c9735"></script>
+<script src="./support.js?v=0fcdfd5d"></script>
 </head>
 <body>
 <x-dc>
@@ -174,6 +174,9 @@ html:root body .gj-fu .fr-box :is(video,img):not(#t1):not(#t2):not(#t3):not(#t4)
 /* Cor: ciclo di vita a tutta cornice */
 html:root body .fr.lc .fr-box:not(#t1):not(#t2):not(#t3):not(#t4):not(#t5):not(#t6){padding:0!important;aspect-ratio:8 / 9!important;display:block!important}
 html:root body .fr.lc .fr-box .mx:not(#t1):not(#t2):not(#t3):not(#t4):not(#t5):not(#t6){width:100%!important;height:100%!important;max-width:none!important;max-height:none!important;object-fit:contain!important}
+/* (28/12) su iPhone la cornice veniva piu' alta del disegno e restava una fascia grigia: ora l'altezza la decide il disegno */
+html:root body :is(figure,.map-img):has(> svg.vm.v89):not(#t1):not(#t2):not(#t3):not(#t4):not(#t5):not(#t6):not(#t7){aspect-ratio:auto!important;height:auto!important;min-height:0!important;padding:0!important;background:none!important}
+html:root body :is(figure,.map-img) > svg.vm.v89:not(#t1):not(#t2):not(#t3):not(#t4):not(#t5):not(#t6):not(#t7){height:auto!important;aspect-ratio:8 / 9!important;background:#f0f0ee}
 /* schemi: su telefono versione 4:3 (svg.vm, generata da schemi_v.py) */
 html:root body :is(figure,.map-img):has(> svg.vm):not(#t1):not(#t2):not(#t3):not(#t4):not(#t5):not(#t6){height:auto!important;width:100%!important;margin:0!important;aspect-ratio:4 / 3!important;overflow:hidden!important}
 html:root body :is(figure,.map-img):has(> svg.vm) > :not(.vm):not(#t1):not(#t2):not(#t3):not(#t4):not(#t5):not(#t6){display:none!important}
