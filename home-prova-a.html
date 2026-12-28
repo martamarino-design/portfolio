@@ -9,7 +9,7 @@
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <style>/* 28/12: la pagina si mostra solo quando menu, regole telefono e animazioni sono pronti (Motion mette data-mm-on); al massimo dopo 6 secondi */@keyframes mb-wait{from{visibility:hidden}to{visibility:visible}}html:not([data-mm-on]) body{animation:mb-wait .01s linear 6s both}html:not([data-mm-on]) body [data-k-main]{animation:none!important}@media (max-width:760px){html:root body :is(.nav-links,.nav .ck,.mm-ck):not(#t1):not(#t2):not(#t3):not(#t4):not(#t5):not(#t6){display:none!important}}</style>
 <script src="./support.js?v=880c9735"></script>
-<style>@media (max-width:760px){html:root body .mw-vp.auto.auto:not(#a1){touch-action:pan-y;overflow:hidden!important}html:root body .mw-vp.auto .mw-tr.mw-tr:not(#a1){animation:none!important;will-change:transform}html:root body .mw .mw-vp .mw-i img:not(#t1):not(#t2):not(#t3):not(#t4):not(#t5):not(#t6):not(#z1):not(#z2):not(#z3):not(#z4):not(#z5):not(#z6){width:150px!important}}</style>
+<style>@media (max-width:760px){html:root body .mw-vp.auto.auto:not(#a1){touch-action:pan-y;overflow:hidden!important;padding-left:0!important}html:root body .mw-vp.auto .mw-tr.mw-tr:not(#a1){animation:none!important;will-change:transform}html:root body .mw .mw-vp .mw-i.mw-i:not(#a1){padding-right:4px!important}html:root body .mw .mw-vp .mw-i img:not(#t1):not(#t2):not(#t3):not(#t4):not(#t5):not(#t6):not(#z1):not(#z2):not(#z3):not(#z4):not(#z5):not(#z6){width:150px!important}.mw-vp+.mw-vp{margin-top:4px}}</style>
 </head>
 <body>
 <x-dc>
@@ -1872,16 +1872,19 @@ curRef: (this._cR = this._cR || ((el) => { this._cur = el; }))
 }
 }
 </script>
-<div style="position:fixed;left:50%;bottom:16px;transform:translateX(-50%);z-index:9999;display:flex;background:#111;font:500 13px Aspekta,sans-serif"><a href="home-prova-a.html#g" style="padding:10px 16px;color:#111;background:#fff">A</a><a href="home-prova-b.html#g" style="padding:10px 16px;color:#fff;background:none">B</a><a href="home-prova-d.html#g" style="padding:10px 16px;color:#fff;background:none">D</a></div><script>(()=>{const M='a',wide=()=>innerWidth>760;
-const run=(vp,base)=>{const tr=vp.firstElementChild;let x=0,v=base,drag=0,px=0,pt=0,last=0,mv=0;
+<div style="position:fixed;left:50%;bottom:16px;transform:translateX(-50%);z-index:9999;display:flex;background:#111;font:500 13px Aspekta,sans-serif"><a href="home-prova-a.html#g" style="padding:12px 18px;text-decoration:none;color:#111;background:#fff;border:1px solid #111">A</a><a href="home-prova-b.html#g" style="padding:12px 18px;text-decoration:none;color:#fff;background:none;border:1px solid #111">B</a></div><script>(()=>{const M='a',wide=()=>innerWidth>760;
+/* lo scroll accelera le file: piu' si scorre in fretta, giu' o su, piu' corrono; poi rallentano piano */
+let sy=scrollY,st=0,boost=0,want=0;addEventListener('scroll',()=>{const n=performance.now(),d=Math.abs(scrollY-sy),q=Math.max(8,n-st);if(st&&q<200)want=Math.min(420,Math.max(want,d/q*1000*.22));sy=scrollY;st=n},{passive:true});
+let bl=0;const bst=t=>{const dt=Math.min(50,t-(bl||t))/1000;bl=t;want*=Math.exp(-dt/.35);boost+=(want-boost)*(1-Math.exp(-dt/.18));requestAnimationFrame(bst)};requestAnimationFrame(bst);
+const run=(vp,base)=>{const tr=vp.firstElementChild,s=Math.sign(base);let x=0,v=base,drag=0,px=0,pt=0,last=0,mv=0;
 const loop=t=>{if(!vp.isConnected)return;requestAnimationFrame(loop);const r=vp.getBoundingClientRect(),dt=Math.min(50,t-(last||t))/1000;last=t;if(wide()){tr.style.transform='';return}if(r.bottom<-50||r.top>innerHeight+50)return;
-const calm=matchMedia('(prefers-reduced-motion: reduce)').matches;if(!drag){v+=((calm?0:base)-v)*(1-Math.exp(-dt/.5));x+=v*dt}const h=tr.scrollWidth/2;if(h>0)x=((x%h)+h)%h;tr.style.transform='translate3d('+(-x).toFixed(2)+'px,0,0)'};requestAnimationFrame(loop);
+const calm=matchMedia('(prefers-reduced-motion: reduce)').matches;if(!drag){v+=((calm?0:base)-v)*(1-Math.exp(-dt/.5));x+=(v+(calm?0:s*boost))*dt}const h=tr.scrollWidth/2;if(h>0)x=((x%h)+h)%h;tr.style.transform='translate3d('+(-x).toFixed(2)+'px,0,0)'};requestAnimationFrame(loop);
 vp.addEventListener('pointerdown',e=>{if(wide())return;drag=1;mv=0;px=e.clientX;pt=e.timeStamp;v=0});
 addEventListener('pointermove',e=>{if(!drag)return;const d=px-e.clientX,q=Math.max(1,e.timeStamp-pt);x+=d;mv+=Math.abs(d);v=.6*v+.4*d/q*1000;px=e.clientX;pt=e.timeStamp});
 const up=()=>{drag=0};addEventListener('pointerup',up);addEventListener('pointercancel',up);
 vp.addEventListener('click',e=>{if(mv>6){e.preventDefault();e.stopPropagation()}},true)};
 let n=0;const w=setInterval(()=>{const vp=document.querySelector('.mw-vp');if(++n>200)clearInterval(w);if(!vp||!document.documentElement.hasAttribute('data-mm-on'))return;clearInterval(w);
-if(M!=='d'){if(M==='b'&&!wide()){const c=vp.cloneNode(true),t=c.firstElementChild,k=[...t.children];k.slice(0,20).forEach(e=>t.appendChild(e));k.forEach((e,i)=>{});[c,...c.querySelectorAll('*')].forEach(e=>e.removeAttribute('style'));vp.after(c);[...c.querySelectorAll('img')].forEach(i=>i.loading='eager');run(c,-14)}run(vp,M==='a'?16:14)}
+if(M==='b'&&!wide()){const c=vp.cloneNode(true),t=c.firstElementChild,k=[...t.children];k.slice(0,20).forEach(e=>t.appendChild(e));[c,...c.querySelectorAll('*')].forEach(e=>e.removeAttribute('style'));vp.after(c);[...c.querySelectorAll('img')].forEach(i=>i.loading='eager');run(c,-14)}run(vp,M==='a'?16:14);
 setTimeout(()=>dispatchEvent(new Event('scroll')),1500);if(location.hash==='#g')setTimeout(()=>{const m=document.querySelector('.mw');scrollTo(0,m.getBoundingClientRect().top+scrollY-innerHeight*.45)},500)},50)})();
 </script></body>
 </html>
