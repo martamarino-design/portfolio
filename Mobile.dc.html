@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>Mobile · menu e regole per telefono di tutte le pagine</title>
-<script src="./support.js?v=fb177a93"></script>
+<script src="./support.js?v=61775eca"></script>
 </head>
 <body>
 <x-dc>
@@ -204,7 +204,6 @@ html:root body nav.k-c7:not(#t1):not(#t2):not(#t3):not(#t4):not(#t5):not(#t6){di
 /* TABLET (28/12): iPad e simili, solo schermi che si toccano; computer e telefono non cambiano. Scelte di Marta: menu come su telefono, testi 36 px in orizzontale e 32 in verticale, titoli degli elenchi 20, schemi originali del computer */
 @media (min-width:761px) and (max-width:1400px) and (hover:none) and (pointer:coarse){
 html:root{--tb-b:36px;--tb-pn:3}
-html:has(.rm.op){overflow:hidden!important;overscroll-behavior:none}
 .mb-b{display:block;position:fixed;right:4px;top:0;z-index:96;height:47px;min-width:44px;padding:0 12px;margin:0;border:0;background:none;color:#fff;mix-blend-mode:difference;font-size:20.5px;line-height:47px;font-weight:500;letter-spacing:-.02em;cursor:pointer;-webkit-tap-highlight-color:transparent}
 .mb-b:focus-visible,.mb a:focus-visible{outline:2px solid currentColor;outline-offset:4px}
 .mb{display:flex;flex-direction:column;position:fixed;inset:0;z-index:95;background:rgba(255,255,255,.82);-webkit-backdrop-filter:blur(24px);backdrop-filter:blur(24px);color:#111;padding:16px;height:100dvh;overflow-y:auto;visibility:hidden;opacity:0;transition:opacity .3s cubic-bezier(.22,.61,.36,1),visibility 0s .3s}
@@ -232,12 +231,16 @@ html:root body .mb:not(#t1):not(#t2):not(#t3):not(#t4):not(#t5):not(#t6):not(#t7
 html:root body .sec.hero:has(.mm-slot):not(#t1):not(#t2):not(#t3):not(#t4):not(#t5):not(#t6):not(#t7):not(#t8):not(#t9):not(#t10):not(#t11):not(#t12):not(#t13){height:var(--tb-h,100svh)!important;min-height:480px!important}
 html:root body .k-airy.k-ft:not(#t1):not(#t2):not(#t3):not(#t4):not(#t5):not(#t6):not(#t7):not(#t8):not(#t9):not(#t10):not(#t11):not(#t12):not(#t13){min-height:max(100lvh,var(--mb-max,0px))!important}
 html:root body .k-airy.k-ft .k-top:not(#t1):not(#t2):not(#t3):not(#t4):not(#t5):not(#t6):not(#t7):not(#t8):not(#t9):not(#t10):not(#t11):not(#t12):not(#t13){padding-top:calc(16px + var(--mb-dif,0px))!important}
-/* Read more: la pagina sotto sta ferma, fondo bianco pieno senza sfocatura, scorre solo il pannello */
-html:root body .rm .pn:not(#t1):not(#t2):not(#t3):not(#t4):not(#t5):not(#t6):not(#t7):not(#t8):not(#t9):not(#t10):not(#t11):not(#t12):not(#t13){top:0!important;bottom:auto!important;height:var(--mb-h,100dvh)!important;background:#fff!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
-html:root body .rm .bd:not(#t1):not(#t2):not(#t3):not(#t4):not(#t5):not(#t6):not(#t7):not(#t8):not(#t9):not(#t10):not(#t11):not(#t12):not(#t13){-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
-html:root body .rm .pn .pn-b:not(#t1):not(#t2):not(#t3):not(#t4):not(#t5):not(#t6):not(#t7):not(#t8):not(#t9):not(#t10):not(#t11):not(#t12):not(#t13){overflow-x:hidden!important;overflow-y:auto!important;scroll-behavior:auto!important;touch-action:pan-y!important;padding-bottom:calc(96px + env(safe-area-inset-bottom))!important}
+/* Read more (28/12, secondo tentativo): niente riquadro che scorre dentro la pagina, su iPad all'inizio non sentiva il dito. Da aperto la pagina si nasconde e scorre il documento stesso; chiudendo si torna al punto di prima (_rmo) */
+html:root body .rm .bd:not(#t1):not(#t2):not(#t3):not(#t4):not(#t5):not(#t6):not(#t7):not(#t8):not(#t9):not(#t10):not(#t11):not(#t12):not(#t13){display:none!important}
+html:root body .rm .pn:not(#t1):not(#t2):not(#t3):not(#t4):not(#t5):not(#t6):not(#t7):not(#t8):not(#t9):not(#t10):not(#t11):not(#t12):not(#t13){background:#fff!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
 html:root body .rm .pn-h .btn:not(#t1):not(#t2):not(#t3):not(#t4):not(#t5):not(#t6):not(#t7):not(#t8):not(#t9):not(#t10):not(#t11):not(#t12):not(#t13){background:#fff!important;box-shadow:0 0 0 6px #fff!important}
 html:root body .rm .pn-h:not(#t1):not(#t2):not(#t3):not(#t4):not(#t5):not(#t6):not(#t7):not(#t8):not(#t9):not(#t10):not(#t11):not(#t12):not(#t13),html:root body .rm .pn-h .btn:not(#t1):not(#t2):not(#t3):not(#t4):not(#t5):not(#t6):not(#t7):not(#t8):not(#t9):not(#t10):not(#t11):not(#t12):not(#t13),html:root body .rm .pn-h .btn *:not(#t1):not(#t2):not(#t3):not(#t4):not(#t5):not(#t6):not(#t7):not(#t8):not(#t9):not(#t10):not(#t11):not(#t12):not(#t13){mix-blend-mode:normal!important;color:#111!important}
+html:root body .pn-b [data-rv]:not(#t1):not(#t2):not(#t3):not(#t4):not(#t5):not(#t6):not(#t7):not(#t8):not(#t9):not(#t10):not(#t11):not(#t12):not(#t13){opacity:1!important;transform:none!important;transition:none!important}
+html.tb-rm:root body [data-k-main]:not(#t1):not(#t2):not(#t3):not(#t4):not(#t5):not(#t6):not(#t7):not(#t8):not(#t9):not(#t10):not(#t11):not(#t12):not(#t13),html.tb-rm:root body [data-k-foot]:not(#t1):not(#t2):not(#t3):not(#t4):not(#t5):not(#t6):not(#t7):not(#t8):not(#t9):not(#t10):not(#t11):not(#t12):not(#t13),html.tb-rm:root body .nav:not(.rm *):not(#t1):not(#t2):not(#t3):not(#t4):not(#t5):not(#t6):not(#t7):not(#t8):not(#t9):not(#t10):not(#t11):not(#t12):not(#t13),html.tb-rm:root body .mb-b:not(#t1):not(#t2):not(#t3):not(#t4):not(#t5):not(#t6):not(#t7):not(#t8):not(#t9):not(#t10):not(#t11):not(#t12):not(#t13){display:none!important}
+html.tb-rm:root body .rm.op .pn:not(#t1):not(#t2):not(#t3):not(#t4):not(#t5):not(#t6):not(#t7):not(#t8):not(#t9):not(#t10):not(#t11):not(#t12):not(#t13){position:relative!important;inset:auto!important;display:block!important;height:auto!important;min-height:100vh!important;width:100%!important;transform:none!important;transition:none!important;animation:tb-rm .35s cubic-bezier(.22,.61,.36,1) both}
+html.tb-rm:root body .rm.op .pn-b:not(#t1):not(#t2):not(#t3):not(#t4):not(#t5):not(#t6):not(#t7):not(#t8):not(#t9):not(#t10):not(#t11):not(#t12):not(#t13){overflow:visible!important;height:auto!important;padding-bottom:calc(96px + env(safe-area-inset-bottom))!important}
+@keyframes tb-rm{from{opacity:0}to{opacity:1}}
 /* testi */
 html:root body .sec.sec-ov .sec-t .big:not(#t1):not(#t2):not(#t3):not(#t4):not(#t5):not(#t6):not(#t7):not(#t8):not(#t9):not(#t10):not(#t11):not(#t12):not(#t13),html:root body .sec.sec-ov .sec-t .big span:not(.sup):not(#t1):not(#t2):not(#t3):not(#t4):not(#t5):not(#t6):not(#t7):not(#t8):not(#t9):not(#t10):not(#t11):not(#t12):not(#t13),html:root body .ab-p:not(#t1):not(#t2):not(#t3):not(#t4):not(#t5):not(#t6):not(#t7):not(#t8):not(#t9):not(#t10):not(#t11):not(#t12):not(#t13),html:root body .ab-p span:not(.sup):not(#t1):not(#t2):not(#t3):not(#t4):not(#t5):not(#t6):not(#t7):not(#t8):not(#t9):not(#t10):not(#t11):not(#t12):not(#t13),html:root body .ap-st:not(#t1):not(#t2):not(#t3):not(#t4):not(#t5):not(#t6):not(#t7):not(#t8):not(#t9):not(#t10):not(#t11):not(#t12):not(#t13),html:root body .ap-st span:not(.sup):not(#t1):not(#t2):not(#t3):not(#t4):not(#t5):not(#t6):not(#t7):not(#t8):not(#t9):not(#t10):not(#t11):not(#t12):not(#t13),html:root body .mo-p:not(#t1):not(#t2):not(#t3):not(#t4):not(#t5):not(#t6):not(#t7):not(#t8):not(#t9):not(#t10):not(#t11):not(#t12):not(#t13),html:root body .mo .mo-p span:not(.sup):not(#t1):not(#t2):not(#t3):not(#t4):not(#t5):not(#t6):not(#t7):not(#t8):not(#t9):not(#t10):not(#t11):not(#t12):not(#t13),html:root body .ttl h1:not(#t1):not(#t2):not(#t3):not(#t4):not(#t5):not(#t6):not(#t7):not(#t8):not(#t9):not(#t10):not(#t11):not(#t12):not(#t13),html:root body .ttl .yr:not(#t1):not(#t2):not(#t3):not(#t4):not(#t5):not(#t6):not(#t7):not(#t8):not(#t9):not(#t10):not(#t11):not(#t12):not(#t13),html:root body .pn .st:not(#t1):not(#t2):not(#t3):not(#t4):not(#t5):not(#t6):not(#t7):not(#t8):not(#t9):not(#t10):not(#t11):not(#t12):not(#t13),html:root body .pn .st *:not(#t1):not(#t2):not(#t3):not(#t4):not(#t5):not(#t6):not(#t7):not(#t8):not(#t9):not(#t10):not(#t11):not(#t12):not(#t13){font-size:var(--tb-b)!important;line-height:1.1!important}
 html:root body .pn .st:not(#t1):not(#t2):not(#t3):not(#t4):not(#t5):not(#t6):not(#t7):not(#t8):not(#t9):not(#t10):not(#t11):not(#t12):not(#t13){max-width:none!important;grid-column:1 / span 10!important}
@@ -381,12 +384,10 @@ class Component extends DCLogic {
         r.setProperty('--tb-l', !o && this._lum(45, 24) < .5 ? '#fff' : '#111'); r.setProperty('--tb-r', !o && this._lum(window.innerWidth - 42, 24) < .5 ? '#fff' : '#111');
       }, 80);
     };
-    /* tablet: con il Read more aperto il dito muove solo il pannello, mai la pagina sotto */
-    this._ts = (e) => { this._ty = e.touches[0].clientY; };
-    this._tm = (e) => {
-      if (!this._tq.matches || e.touches.length > 1 || !e.cancelable) return; const o = document.querySelector('.rm.op'); if (!o) return;
-      const b = e.target.closest && e.target.closest('.pn-b'), d = e.touches[0].clientY - this._ty;
-      if (!b || !o.contains(b) || (d > 0 && b.scrollTop <= 0) || (d < 0 && b.scrollTop + b.clientHeight >= b.scrollHeight - 1)) e.preventDefault();
+    /* tablet: Read more aperto = la pagina si nasconde e scorre il documento; chiuso = si torna al punto di prima */
+    this._rmo = () => {
+      const c = document.documentElement.classList, o = this._tq.matches && !!document.querySelector('.rm.op'); if (o === c.contains('tb-rm')) return;
+      if (o) this._ry = window.scrollY; c.toggle('tb-rm', o); window.scrollTo({ top: o ? 0 : this._ry || 0, behavior: 'instant' }); this._ink();
     };
   }
   _time() { try { return new Intl.DateTimeFormat('en-GB', { hour: '2-digit', minute: '2-digit', timeZone: 'Europe/Rome' }).format(new Date()); } catch (e) { return ''; } }
@@ -395,8 +396,8 @@ class Component extends DCLogic {
     this.setState({ open: v, time: this._time() }, this._ink); document.documentElement.classList.toggle('mb-lock', v);
     if (!v && this._be && this._me && this._me.contains(document.activeElement)) this._be.focus({ preventScroll: true });
   }
-  componentDidMount() { this._vh(); this._wd(); this._ink(); window.addEventListener('scroll', this._ink, { passive: true }); this._it = setInterval(this._ink, 600); document.addEventListener('touchstart', this._ts, { passive: true }); document.addEventListener('touchmove', this._tm, { passive: false }); this._wt = [250, 1200, 3000].map((d) => setTimeout(this._wd, d)); if (window.visualViewport) window.visualViewport.addEventListener('resize', this._vh); window.addEventListener('resize', this._rs); this._i = setInterval(() => { if (this.state.open) this.setState({ time: this._time() }); }, 20000); this._ps = () => this._set(false); window.addEventListener('pageshow', this._ps); }
-  componentWillUnmount() { window.removeEventListener('scroll', this._ink); clearInterval(this._it); clearTimeout(this._iw); document.removeEventListener('touchstart', this._ts); document.removeEventListener('touchmove', this._tm); window.removeEventListener('resize', this._rs); if (window.visualViewport) window.visualViewport.removeEventListener('resize', this._vh); if (this._pb) this._pb.remove(); window.removeEventListener('pageshow', this._ps); clearInterval(this._i); this._wt.forEach(clearTimeout); document.documentElement.classList.remove('mb-lock'); }
+  componentDidMount() { this._vh(); this._wd(); this._ink(); window.addEventListener('scroll', this._ink, { passive: true }); this._it = setInterval(this._ink, 600); this._rmO = new MutationObserver(this._rmo); this._rmO.observe(document.body, { subtree: true, attributes: true, attributeFilter: ['class'] }); this._wt = [250, 1200, 3000].map((d) => setTimeout(this._wd, d)); if (window.visualViewport) window.visualViewport.addEventListener('resize', this._vh); window.addEventListener('resize', this._rs); this._i = setInterval(() => { if (this.state.open) this.setState({ time: this._time() }); }, 20000); this._ps = () => this._set(false); window.addEventListener('pageshow', this._ps); }
+  componentWillUnmount() { window.removeEventListener('scroll', this._ink); clearInterval(this._it); clearTimeout(this._iw); this._rmO.disconnect(); document.documentElement.classList.remove('tb-rm'); window.removeEventListener('resize', this._rs); if (window.visualViewport) window.visualViewport.removeEventListener('resize', this._vh); if (this._pb) this._pb.remove(); window.removeEventListener('pageshow', this._ps); clearInterval(this._i); this._wt.forEach(clearTimeout); document.documentElement.classList.remove('mb-lock'); }
   renderVals() {
     const o = this.state.open, g = String((this.props || {}).page || '');
     const c = (n) => (n === g ? 'is' : '');
