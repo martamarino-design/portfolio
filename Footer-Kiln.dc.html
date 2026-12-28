@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>Footer · Kiln, scritta che si ingrossa e forme dietro</title>
-<script src="./support.js?v=2aa40308"></script>
+<script src="./support.js?v=91622f35"></script>
 </head>
 <body>
 <x-dc>
@@ -111,15 +111,17 @@ html.k-nonav [data-k-nav]{opacity:0 !important;visibility:hidden !important;tran
 .k-bar>:nth-child(n){grid-column:span 6;justify-self:start}
 .k-bar>:nth-child(n+3){display:none}
 .k-bar>:nth-child(2){justify-self:end}
-/* telefono (27/12, scelta C di Marta): saluto in alto; quattro link uguali da 11 px su una riga, da bordo a bordo, vicino ai simboli */
-.k-airy.k-ft .k-top{flex:1 1 auto;display:flex}
+/* telefono (27/12, scelta C di Marta): saluto in alto; quattro link uguali da 13 px, come tutti i bottoni, su una riga, da bordo a bordo, vicino ai simboli */
+/* alto quanto lo schermo con le barre del browser chiuse; con le barre aperte il saluto scende della differenza. Misure in Mobile (28/12) */
+.k-airy.k-ft{min-height:100lvh;min-height:max(100lvh,var(--mb-max,0px))}
+.k-airy.k-ft .k-top{flex:1 1 auto;display:flex;padding-top:calc(16px + var(--mb-dif,0px));transition:padding-top .25s cubic-bezier(.22,.61,.36,1),color .6s cubic-bezier(.22,.61,.36,1)}
 .k-airy .k-top .k-g12{flex:1;display:flex;flex-direction:column;min-width:0}
 .k-airy .k-c1.k-c1{max-width:none}
 .k-airy .k-c10{margin-top:auto}
 .k-airy .k-c10 h3{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 .k-airy .k-c10 ul{display:flex;justify-content:space-between;align-items:baseline}
 .k-airy .k-c10 li+li{margin-top:0}
-.k-airy .k-c10 .k-lk{font-size:11px;line-height:1.2;padding:14px 0;margin:-14px 0}
+.k-airy .k-c10 .k-lk{font-size:min(13px,3.45vw);line-height:1.2;padding:14px 0;margin:-14px 0}
 .k-lk .k-m{display:inline}.k-lk .k-d{display:none}
 .k-airy.k-ft .k-zone{flex:0 0 auto;min-height:calc((100vw - 32px) / 66 * 15 + 44px)}
 .k-root .k-bar{font-size:11px}

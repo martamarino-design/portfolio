@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>Values · fronte e retro (componente)</title>
-<script src="./support.js?v=2aa40308"></script>
+<script src="./support.js?v=91622f35"></script>
 </head>
 <body>
 <x-dc>
@@ -92,6 +92,11 @@
 .vr .ww.l-top .za{box-shadow:inset 0 -1px 0 rgba(17,17,17,.16)}
 .vr .ww.l-side .za{box-shadow:inset -1px 0 0 rgba(17,17,17,.16)}
 .vr .hw .fc-f,.vr .hw .fc-b{outline:1px solid var(--crule);outline-offset:-1px}
+/* a meta' giro il fronte si spegne e il retro si accende: su iPhone backface-visibility da sola lasciava il titolo del fronte in trasparenza (28/12) */
+.vr .fx .fc:is(.m-turn,.m-lift) .fc-f,.vr .fx .fc:is(.m-turn,.m-lift).on .fc-b{transition:visibility 0s calc(var(--fd,.7s) * .2)}
+.vr .fx .fc:is(.m-turn,.m-lift) .fc-b{visibility:hidden;transition:visibility 0s calc(var(--fd,.7s) * .2)}
+.vr .fx .fc:is(.m-turn,.m-lift).on .fc-f{visibility:hidden}
+.vr .fx .fc:is(.m-turn,.m-lift).on .fc-b{visibility:visible}
 /* zone */
 .vr .za{position:absolute;overflow:hidden;background:var(--a)}
 .vr .zb{position:absolute;color:var(--tb)}
