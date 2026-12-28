@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>Footer · Kiln, scritta che si ingrossa e forme dietro</title>
-<script src="./support.js?v=91622f35"></script>
+<script src="./support.js?v=880c9735"></script>
 </head>
 <body>
 <x-dc>
@@ -760,7 +760,9 @@ class Component extends DCLogic {
     const M = this._mn; if (!M || this._dead || !this._H) return;
     const vh = window.innerHeight || 800, e = M.getBoundingClientRect().bottom, s = this._cl((vh - e) / Math.min(this._H, vh), 0, 1), m = this._pass(), was = this._s;
     this._s = s; this._vis = s > 0.02; if (this._phone() && s !== was) { this._grow(); this._byScroll(); }
-    if (s > 0.4 && !this._risen) { this._risen = true; if (this._p().rise !== false) this._rise(); }
+    /* la scritta resta nascosta finche' non sale: prima si vedeva, spariva e ripartiva (28/12) */
+    if (!this._risen && this._wd && this._p().rise !== false && !this._reduced()) this._wd.style.visibility = s > 0.22 ? '' : 'hidden';
+    if (s > 0.22 && !this._risen) { this._risen = true; if (this._p().rise !== false) this._rise(); }
     document.documentElement.classList.toggle('k-nonav', s > 0.82 && String(this._p().nav).indexOf('Resta') !== 0);
     this._ft.style.setProperty('--tx', m === 'melt' ? String(this._cl((s - 0.6) / 0.3, 0, 1)) : '1');
     if (m === 'born') { if (s > 0.9) this._born(true); else if (s < 0.45) this._born(false); }
