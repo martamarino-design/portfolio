@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>Mobile · menu e regole per telefono di tutte le pagine</title>
-<script src="./support.js?v=3ffeb781"></script>
+<script src="./support.js?v=fb177a93"></script>
 </head>
 <body>
 <x-dc>
@@ -12,14 +12,6 @@
 /* regole comuni per telefono: unico posto da cambiare. Scelte di Marta, 24/12/2026 */
 .mb-b,.mb{display:none}
 html:root body svg.vm,.ttl h1 br.tb{display:none}
-/* tablet in verticale (28/12): gli schemi di Demetro, Growy e Kiwipedia usano la versione da telefono, larga meta' pagina, a sinistra o a destra */
-@media (min-width:761px) and (max-width:1100px) and (max-aspect-ratio:1/1){
-html:root body figure:is(.dm-dg,.an-w,.h-nat.dg):has(> svg.vm):not(#t1):not(#t2):not(#t3):not(#t4):not(#t5):not(#t6){width:calc(50% - 5px)!important;height:auto!important;min-height:0!important;margin:0 auto 0 0!important;padding:0!important;aspect-ratio:auto!important;background:none!important}
-html:root body figure:is([data-an="2"],.h-nat.dg):has(> svg.vm):not(#t1):not(#t2):not(#t3):not(#t4):not(#t5):not(#t6){margin:0 0 0 auto!important}
-html:root body figure:is(.dm-dg,.an-w,.h-nat.dg):has(> svg.vm) > :not(.vm):not(#t1):not(#t2):not(#t3):not(#t4):not(#t5):not(#t6){display:none!important}
-html:root body figure:is(.dm-dg,.an-w,.h-nat.dg) > svg.vm:not(#t1):not(#t2):not(#t3):not(#t4):not(#t5):not(#t6){display:block!important;width:100%!important;height:auto!important;aspect-ratio:4 / 3!important;max-width:none!important;background:#f0f0ee}
-html:root body figure:is(.dm-dg,.an-w,.h-nat.dg) > svg.vm.v89:not(#t1):not(#t2):not(#t3):not(#t4):not(#t5):not(#t6){aspect-ratio:8 / 9!important}
-}
 .mb-b,.mb,.mb *{box-sizing:border-box;font-family:"Aspekta",system-ui,-apple-system,"Segoe UI",sans-serif}
 @media (max-width:760px){
 .mb-b{display:block;position:fixed;right:4px;top:0;z-index:96;height:47px;min-width:44px;padding:0 12px;margin:0;border:0;background:none;color:#fff;mix-blend-mode:difference;font-size:20.5px;line-height:47px;font-weight:500;letter-spacing:-.02em;cursor:pointer;-webkit-tap-highlight-color:transparent}
@@ -209,6 +201,101 @@ html:root body .pn .st:not(#t1):not(#t2):not(#t3):not(#t4):not(#t5):not(#t6){gri
 /* footer: le pagine sono gia' nel menu */
 html:root body nav.k-c7:not(#t1):not(#t2):not(#t3):not(#t4):not(#t5):not(#t6){display:none!important}
 }
+/* TABLET (28/12): iPad e simili, solo schermi che si toccano; computer e telefono non cambiano. Scelte di Marta: menu come su telefono, testi 36 px in orizzontale e 32 in verticale, titoli degli elenchi 20, schemi originali del computer */
+@media (min-width:761px) and (max-width:1400px) and (hover:none) and (pointer:coarse){
+html:root{--tb-b:36px;--tb-pn:3}
+html:has(.rm.op){overflow:hidden!important;overscroll-behavior:none}
+.mb-b{display:block;position:fixed;right:4px;top:0;z-index:96;height:47px;min-width:44px;padding:0 12px;margin:0;border:0;background:none;color:#fff;mix-blend-mode:difference;font-size:20.5px;line-height:47px;font-weight:500;letter-spacing:-.02em;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.mb-b:focus-visible,.mb a:focus-visible{outline:2px solid currentColor;outline-offset:4px}
+.mb{display:flex;flex-direction:column;position:fixed;inset:0;z-index:95;background:rgba(255,255,255,.82);-webkit-backdrop-filter:blur(24px);backdrop-filter:blur(24px);color:#111;padding:16px;height:100dvh;overflow-y:auto;visibility:hidden;opacity:0;transition:opacity .3s cubic-bezier(.22,.61,.36,1),visibility 0s .3s}
+.mb.on{visibility:visible;opacity:1;transition:opacity .3s cubic-bezier(.22,.61,.36,1)}
+.mb-m{display:block;width:58px;height:15px;color:#111;flex-shrink:0}
+.mb-m svg{display:block;width:100%;height:100%;fill:currentColor}
+.mb a{color:inherit;text-decoration:none}
+.mb-l{list-style:none;margin:clamp(72px,19vh,190px) 0 0;padding:0;counter-reset:mb;flex-shrink:0}
+.mb-l li{counter-increment:mb;border-bottom:1px solid rgba(17,17,17,.24)}
+.mb-l li:last-child{border-bottom:0}
+.mb-l a{display:flex;justify-content:space-between;align-items:baseline;padding:11px 0 10px;font-size:40px;line-height:1.1;font-weight:450;letter-spacing:-.025em}
+.mb-l a::after{content:"(" counter(mb,decimal-leading-zero) ")";font-size:13px;letter-spacing:0;font-weight:500;color:#111}
+.mb-l a.is{color:#767676}
+.mb-f{margin:32px 0 24px;flex-shrink:0;font-size:16px;line-height:1.3;letter-spacing:-.01em;font-weight:450;color:#4d4d4d}
+.mb-f a{display:block;padding:6px 0}
+html.mb-lock,html.mb-lock body{overflow:hidden!important}
+html.mb-lock .nav-mini{visibility:hidden!important}
+html:has(.rm.op) .mb-b{display:none}
+/* menu al posto dei link. Niente negativo: su iPad a volte non si vedeva. Il colore lo sceglie _ink guardando che cosa c'e' sotto */
+html:root body .nav-links:not(#t1):not(#t2):not(#t3):not(#t4):not(#t5):not(#t6):not(#t7):not(#t8):not(#t9):not(#t10):not(#t11):not(#t12):not(#t13),html:root body .nav .ck:not(#t1):not(#t2):not(#t3):not(#t4):not(#t5):not(#t6):not(#t7):not(#t8):not(#t9):not(#t10):not(#t11):not(#t12):not(#t13),html:root body .nav .mm-ck:not(#t1):not(#t2):not(#t3):not(#t4):not(#t5):not(#t6):not(#t7):not(#t8):not(#t9):not(#t10):not(#t11):not(#t12):not(#t13),html:root body .mm-ck:not(#t1):not(#t2):not(#t3):not(#t4):not(#t5):not(#t6):not(#t7):not(#t8):not(#t9):not(#t10):not(#t11):not(#t12):not(#t13){display:none!important}
+html:root body .nav:not(#t1):not(#t2):not(#t3):not(#t4):not(#t5):not(#t6):not(#t7):not(#t8):not(#t9):not(#t10):not(#t11):not(#t12):not(#t13){mix-blend-mode:normal!important;color:var(--tb-l,#111)!important;transition:color .2s!important}
+html:root body .mb-b:not(#t1):not(#t2):not(#t3):not(#t4):not(#t5):not(#t6):not(#t7):not(#t8):not(#t9):not(#t10):not(#t11):not(#t12):not(#t13){mix-blend-mode:normal!important;color:var(--tb-r,#111)!important;transition:color .2s!important}
+html:root body .mb:not(#t1):not(#t2):not(#t3):not(#t4):not(#t5):not(#t6):not(#t7):not(#t8):not(#t9):not(#t10):not(#t11):not(#t12):not(#t13){background:#fff!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+/* altezza vera della parte visibile */
+html:root body .sec.hero:has(.mm-slot):not(#t1):not(#t2):not(#t3):not(#t4):not(#t5):not(#t6):not(#t7):not(#t8):not(#t9):not(#t10):not(#t11):not(#t12):not(#t13){height:var(--tb-h,100svh)!important;min-height:480px!important}
+html:root body .k-airy.k-ft:not(#t1):not(#t2):not(#t3):not(#t4):not(#t5):not(#t6):not(#t7):not(#t8):not(#t9):not(#t10):not(#t11):not(#t12):not(#t13){min-height:max(100lvh,var(--mb-max,0px))!important}
+html:root body .k-airy.k-ft .k-top:not(#t1):not(#t2):not(#t3):not(#t4):not(#t5):not(#t6):not(#t7):not(#t8):not(#t9):not(#t10):not(#t11):not(#t12):not(#t13){padding-top:calc(16px + var(--mb-dif,0px))!important}
+/* Read more: la pagina sotto sta ferma, fondo bianco pieno senza sfocatura, scorre solo il pannello */
+html:root body .rm .pn:not(#t1):not(#t2):not(#t3):not(#t4):not(#t5):not(#t6):not(#t7):not(#t8):not(#t9):not(#t10):not(#t11):not(#t12):not(#t13){top:0!important;bottom:auto!important;height:var(--mb-h,100dvh)!important;background:#fff!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+html:root body .rm .bd:not(#t1):not(#t2):not(#t3):not(#t4):not(#t5):not(#t6):not(#t7):not(#t8):not(#t9):not(#t10):not(#t11):not(#t12):not(#t13){-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+html:root body .rm .pn .pn-b:not(#t1):not(#t2):not(#t3):not(#t4):not(#t5):not(#t6):not(#t7):not(#t8):not(#t9):not(#t10):not(#t11):not(#t12):not(#t13){overflow-x:hidden!important;overflow-y:auto!important;scroll-behavior:auto!important;touch-action:pan-y!important;padding-bottom:calc(96px + env(safe-area-inset-bottom))!important}
+html:root body .rm .pn-h .btn:not(#t1):not(#t2):not(#t3):not(#t4):not(#t5):not(#t6):not(#t7):not(#t8):not(#t9):not(#t10):not(#t11):not(#t12):not(#t13){background:#fff!important;box-shadow:0 0 0 6px #fff!important}
+html:root body .rm .pn-h:not(#t1):not(#t2):not(#t3):not(#t4):not(#t5):not(#t6):not(#t7):not(#t8):not(#t9):not(#t10):not(#t11):not(#t12):not(#t13),html:root body .rm .pn-h .btn:not(#t1):not(#t2):not(#t3):not(#t4):not(#t5):not(#t6):not(#t7):not(#t8):not(#t9):not(#t10):not(#t11):not(#t12):not(#t13),html:root body .rm .pn-h .btn *:not(#t1):not(#t2):not(#t3):not(#t4):not(#t5):not(#t6):not(#t7):not(#t8):not(#t9):not(#t10):not(#t11):not(#t12):not(#t13){mix-blend-mode:normal!important;color:#111!important}
+/* testi */
+html:root body .sec.sec-ov .sec-t .big:not(#t1):not(#t2):not(#t3):not(#t4):not(#t5):not(#t6):not(#t7):not(#t8):not(#t9):not(#t10):not(#t11):not(#t12):not(#t13),html:root body .sec.sec-ov .sec-t .big span:not(.sup):not(#t1):not(#t2):not(#t3):not(#t4):not(#t5):not(#t6):not(#t7):not(#t8):not(#t9):not(#t10):not(#t11):not(#t12):not(#t13),html:root body .ab-p:not(#t1):not(#t2):not(#t3):not(#t4):not(#t5):not(#t6):not(#t7):not(#t8):not(#t9):not(#t10):not(#t11):not(#t12):not(#t13),html:root body .ab-p span:not(.sup):not(#t1):not(#t2):not(#t3):not(#t4):not(#t5):not(#t6):not(#t7):not(#t8):not(#t9):not(#t10):not(#t11):not(#t12):not(#t13),html:root body .ap-st:not(#t1):not(#t2):not(#t3):not(#t4):not(#t5):not(#t6):not(#t7):not(#t8):not(#t9):not(#t10):not(#t11):not(#t12):not(#t13),html:root body .ap-st span:not(.sup):not(#t1):not(#t2):not(#t3):not(#t4):not(#t5):not(#t6):not(#t7):not(#t8):not(#t9):not(#t10):not(#t11):not(#t12):not(#t13),html:root body .mo-p:not(#t1):not(#t2):not(#t3):not(#t4):not(#t5):not(#t6):not(#t7):not(#t8):not(#t9):not(#t10):not(#t11):not(#t12):not(#t13),html:root body .mo .mo-p span:not(.sup):not(#t1):not(#t2):not(#t3):not(#t4):not(#t5):not(#t6):not(#t7):not(#t8):not(#t9):not(#t10):not(#t11):not(#t12):not(#t13),html:root body .ttl h1:not(#t1):not(#t2):not(#t3):not(#t4):not(#t5):not(#t6):not(#t7):not(#t8):not(#t9):not(#t10):not(#t11):not(#t12):not(#t13),html:root body .ttl .yr:not(#t1):not(#t2):not(#t3):not(#t4):not(#t5):not(#t6):not(#t7):not(#t8):not(#t9):not(#t10):not(#t11):not(#t12):not(#t13),html:root body .pn .st:not(#t1):not(#t2):not(#t3):not(#t4):not(#t5):not(#t6):not(#t7):not(#t8):not(#t9):not(#t10):not(#t11):not(#t12):not(#t13),html:root body .pn .st *:not(#t1):not(#t2):not(#t3):not(#t4):not(#t5):not(#t6):not(#t7):not(#t8):not(#t9):not(#t10):not(#t11):not(#t12):not(#t13){font-size:var(--tb-b)!important;line-height:1.1!important}
+html:root body .pn .st:not(#t1):not(#t2):not(#t3):not(#t4):not(#t5):not(#t6):not(#t7):not(#t8):not(#t9):not(#t10):not(#t11):not(#t12):not(#t13){max-width:none!important;grid-column:1 / span 10!important}
+html:root body .svl .sl-t:not(#t1):not(#t2):not(#t3):not(#t4):not(#t5):not(#t6):not(#t7):not(#t8):not(#t9):not(#t10):not(#t11):not(#t12):not(#t13),html:root body .svl .sl-t *:not(#t1):not(#t2):not(#t3):not(#t4):not(#t5):not(#t6):not(#t7):not(#t8):not(#t9):not(#t10):not(#t11):not(#t12):not(#t13),html:root body .az-wr .az-h:not(#t1):not(#t2):not(#t3):not(#t4):not(#t5):not(#t6):not(#t7):not(#t8):not(#t9):not(#t10):not(#t11):not(#t12):not(#t13),html:root body .az-wr .az-h *:not(#t1):not(#t2):not(#t3):not(#t4):not(#t5):not(#t6):not(#t7):not(#t8):not(#t9):not(#t10):not(#t11):not(#t12):not(#t13),html:root body .ix .ix-t:not(#t1):not(#t2):not(#t3):not(#t4):not(#t5):not(#t6):not(#t7):not(#t8):not(#t9):not(#t10):not(#t11):not(#t12):not(#t13),html:root body .ix .ix-t *:not(#t1):not(#t2):not(#t3):not(#t4):not(#t5):not(#t6):not(#t7):not(#t8):not(#t9):not(#t10):not(#t11):not(#t12):not(#t13){font-size:20px!important;line-height:1.15!important}
+/* note: mezza pagina accanto alle foto, tutta la larghezza quando sono tre */
+html:root body .fr.lc .fr-side:not(#t1):not(#t2):not(#t3):not(#t4):not(#t5):not(#t6):not(#t7):not(#t8):not(#t9):not(#t10):not(#t11):not(#t12):not(#t13){grid-column:7 / -1!important}
+html:root body .np2-n .dm-ns:not(#t1):not(#t2):not(#t3):not(#t4):not(#t5):not(#t6):not(#t7):not(#t8):not(#t9):not(#t10):not(#t11):not(#t12):not(#t13),html:root body .np2-n .dm-st:not(#t1):not(#t2):not(#t3):not(#t4):not(#t5):not(#t6):not(#t7):not(#t8):not(#t9):not(#t10):not(#t11):not(#t12):not(#t13),html:root body .free .dm-uc:not(#t1):not(#t2):not(#t3):not(#t4):not(#t5):not(#t6):not(#t7):not(#t8):not(#t9):not(#t10):not(#t11):not(#t12):not(#t13),html:root body .free .n-col:not(#t1):not(#t2):not(#t3):not(#t4):not(#t5):not(#t6):not(#t7):not(#t8):not(#t9):not(#t10):not(#t11):not(#t12):not(#t13){width:auto!important}
+html:root body .np2-n .nt:not(.nt-rec):not(#t1):not(#t2):not(#t3):not(#t4):not(#t5):not(#t6):not(#t7):not(#t8):not(#t9):not(#t10):not(#t11):not(#t12):not(#t13),html:root body .fr-side .nt:not(#t1):not(#t2):not(#t3):not(#t4):not(#t5):not(#t6):not(#t7):not(#t8):not(#t9):not(#t10):not(#t11):not(#t12):not(#t13),html:root body .gj-s .nt:not(#t1):not(#t2):not(#t3):not(#t4):not(#t5):not(#t6):not(#t7):not(#t8):not(#t9):not(#t10):not(#t11):not(#t12):not(#t13),html:root body .stk-l .nt:not(#t1):not(#t2):not(#t3):not(#t4):not(#t5):not(#t6):not(#t7):not(#t8):not(#t9):not(#t10):not(#t11):not(#t12):not(#t13),html:root body .n-col .nt:not(#t1):not(#t2):not(#t3):not(#t4):not(#t5):not(#t6):not(#t7):not(#t8):not(#t9):not(#t10):not(#t11):not(#t12):not(#t13),html:root body .n-map-c .nt:not(#t1):not(#t2):not(#t3):not(#t4):not(#t5):not(#t6):not(#t7):not(#t8):not(#t9):not(#t10):not(#t11):not(#t12):not(#t13){width:auto!important;max-width:min(calc(100% - 16px),400px)!important}
+html:root body .free .dm-uc:not(#t1):not(#t2):not(#t3):not(#t4):not(#t5):not(#t6):not(#t7):not(#t8):not(#t9):not(#t10):not(#t11):not(#t12):not(#t13){grid-column-end:span 6!important}
+html:root body .dm-uc .nt:not(#t1):not(#t2):not(#t3):not(#t4):not(#t5):not(#t6):not(#t7):not(#t8):not(#t9):not(#t10):not(#t11):not(#t12):not(#t13){width:auto!important;max-width:400px!important}
+html:root body .free.gal-n > .nt:not(#t1):not(#t2):not(#t3):not(#t4):not(#t5):not(#t6):not(#t7):not(#t8):not(#t9):not(#t10):not(#t11):not(#t12):not(#t13){width:calc(50vw - 36px)!important;max-width:400px!important}
+html:root body .free.nt3 .nt:nth-child(1):not(#t1):not(#t2):not(#t3):not(#t4):not(#t5):not(#t6):not(#t7):not(#t8):not(#t9):not(#t10):not(#t11):not(#t12):not(#t13){grid-column:1 / span 4!important}
+html:root body .free.nt3 .nt:nth-child(2):not(#t1):not(#t2):not(#t3):not(#t4):not(#t5):not(#t6):not(#t7):not(#t8):not(#t9):not(#t10):not(#t11):not(#t12):not(#t13){grid-column:5 / span 4!important}
+html:root body .free.nt3 .nt:nth-child(3):not(#t1):not(#t2):not(#t3):not(#t4):not(#t5):not(#t6):not(#t7):not(#t8):not(#t9):not(#t10):not(#t11):not(#t12):not(#t13){grid-column:9 / span 4!important}
+html:root body .free.nt3 > .nt:not(#t1):not(#t2):not(#t3):not(#t4):not(#t5):not(#t6):not(#t7):not(#t8):not(#t9):not(#t10):not(#t11):not(#t12):not(#t13){width:auto!important;max-width:none!important}
+/* Cor: ciclo di vita a tutto riquadro, senza cornice (solo tablet) */
+html:root body .fr.lc .fr-box:not(#t1):not(#t2):not(#t3):not(#t4):not(#t5):not(#t6):not(#t7):not(#t8):not(#t9):not(#t10):not(#t11):not(#t12):not(#t13){padding:0!important;background:none!important;height:auto!important;align-self:start!important}
+html:root body .fr.lc .fr-box .mx:not(#t1):not(#t2):not(#t3):not(#t4):not(#t5):not(#t6):not(#t7):not(#t8):not(#t9):not(#t10):not(#t11):not(#t12):not(#t13){width:100%!important;height:auto!important;max-width:none!important;max-height:none!important}
+/* Index */
+html:root body .gq .gq-r .gq-p:not(#t1):not(#t2):not(#t3):not(#t4):not(#t5):not(#t6):not(#t7):not(#t8):not(#t9):not(#t10):not(#t11):not(#t12):not(#t13){opacity:1!important}
+html:root body .gq .gq-d:not(#t1):not(#t2):not(#t3):not(#t4):not(#t5):not(#t6):not(#t7):not(#t8):not(#t9):not(#t10):not(#t11):not(#t12):not(#t13),html:root body .gq .gq-ar:not(#t1):not(#t2):not(#t3):not(#t4):not(#t5):not(#t6):not(#t7):not(#t8):not(#t9):not(#t10):not(#t11):not(#t12):not(#t13){opacity:1!important}
+/* About: ritratto subito sotto la frase, fermo, con la Bio accanto */
+html:root body .mn .mn-scr:not(#t1):not(#t2):not(#t3):not(#t4):not(#t5):not(#t6):not(#t7):not(#t8):not(#t9):not(#t10):not(#t11):not(#t12):not(#t13){min-height:0!important;padding-bottom:0!important}
+html:root body .mn .mn-sp:not(#t1):not(#t2):not(#t3):not(#t4):not(#t5):not(#t6):not(#t7):not(#t8):not(#t9):not(#t10):not(#t11):not(#t12):not(#t13){flex:0 0 72px!important;height:72px!important;min-height:0!important}
+html:root body .mn .mn-pr:not(#t1):not(#t2):not(#t3):not(#t4):not(#t5):not(#t6):not(#t7):not(#t8):not(#t9):not(#t10):not(#t11):not(#t12):not(#t13){transform:none!important;will-change:auto!important;height:0!important;margin:0!important;overflow:visible!important;align-items:start!important}
+html:root body .mn .mn-pr .mn-pf:not(#t1):not(#t2):not(#t3):not(#t4):not(#t5):not(#t6):not(#t7):not(#t8):not(#t9):not(#t10):not(#t11):not(#t12):not(#t13){grid-column:1 / span var(--tb-pn)!important;width:100%!important}
+html:root body #bio.ab:not(#t1):not(#t2):not(#t3):not(#t4):not(#t5):not(#t6):not(#t7):not(#t8):not(#t9):not(#t10):not(#t11):not(#t12):not(#t13){padding-top:0!important;margin-top:0!important;min-height:calc(((100vw - 32px + 20px) * var(--tb-pn) / 12 - 20px) * 45 / 35 + 96px)!important}
+html:root body #bio .ab-b:not(#t1):not(#t2):not(#t3):not(#t4):not(#t5):not(#t6):not(#t7):not(#t8):not(#t9):not(#t10):not(#t11):not(#t12):not(#t13){padding-top:0!important}
+/* Approach: illustrazioni quadrate e intere */
+html:root body .ap .az-wr:not(#t1):not(#t2):not(#t3):not(#t4):not(#t5):not(#t6):not(#t7):not(#t8):not(#t9):not(#t10):not(#t11):not(#t12):not(#t13){padding:16px 0!important;align-items:start!important}
+html:root body .ap .az-wr .az-rt:not(#t1):not(#t2):not(#t3):not(#t4):not(#t5):not(#t6):not(#t7):not(#t8):not(#t9):not(#t10):not(#t11):not(#t12):not(#t13){aspect-ratio:1 / 1!important;height:auto!important;padding:12%!important;align-items:center!important;justify-content:center!important;overflow:hidden!important}
+html:root body .ap .az-wr .az-rt > svg:not(.az-gr):not(#t1):not(#t2):not(#t3):not(#t4):not(#t5):not(#t6):not(#t7):not(#t8):not(#t9):not(#t10):not(#t11):not(#t12):not(#t13){width:100%!important;height:100%!important;margin:0!important}
+html:root body .ap .az-wr .az-rh:not(#t1):not(#t2):not(#t3):not(#t4):not(#t5):not(#t6):not(#t7):not(#t8):not(#t9):not(#t10):not(#t11):not(#t12):not(#t13){height:auto!important;padding:0!important}
+}
+@media (min-width:761px) and (max-width:1400px) and (hover:none) and (pointer:coarse) and (orientation:portrait){
+html:root{--tb-b:32px;--tb-pn:5}
+/* copertine: la foto resta orizzontale. Non Sedia tiene la sua foto verticale */
+html:root body .cover:not(.cv-w) > img:first-child:not(#t1):not(#t2):not(#t3):not(#t4):not(#t5):not(#t6):not(#t7):not(#t8):not(#t9):not(#t10):not(#t11):not(#t12):not(#t13){height:auto!important;min-height:0!important;aspect-ratio:4 / 3!important;object-fit:cover!important}
+/* Home: un progetto alla volta */
+html:root body .wk-grid:not(#t1):not(#t2):not(#t3):not(#t4):not(#t5):not(#t6):not(#t7):not(#t8):not(#t9):not(#t10):not(#t11):not(#t12):not(#t13){grid-template-columns:minmax(0,1fr)!important;row-gap:48px!important}
+html:root body .wk-grid .wk:not(#t1):not(#t2):not(#t3):not(#t4):not(#t5):not(#t6):not(#t7):not(#t8):not(#t9):not(#t10):not(#t11):not(#t12):not(#t13){grid-column:1 / -1!important;width:100%!important;margin:0!important}
+html:root body .wk-grid .wk .wk-m:not(#t1):not(#t2):not(#t3):not(#t4):not(#t5):not(#t6):not(#t7):not(#t8):not(#t9):not(#t10):not(#t11):not(#t12):not(#t13){aspect-ratio:3 / 2!important;height:auto!important}
+/* Index */
+html:root body .xw .hero:not(#t1):not(#t2):not(#t3):not(#t4):not(#t5):not(#t6):not(#t7):not(#t8):not(#t9):not(#t10):not(#t11):not(#t12):not(#t13){height:calc(var(--tb-h,100svh) * .5)!important}
+html:root body .xw .works .gq:not(#t1):not(#t2):not(#t3):not(#t4):not(#t5):not(#t6):not(#t7):not(#t8):not(#t9):not(#t10):not(#t11):not(#t12):not(#t13){grid-template-columns:minmax(0,1fr)!important;row-gap:28px!important}
+/* Approach */
+html:root body .ap .az-wr:not(#t1):not(#t2):not(#t3):not(#t4):not(#t5):not(#t6):not(#t7):not(#t8):not(#t9):not(#t10):not(#t11):not(#t12):not(#t13){grid-template-rows:auto 1fr!important}
+html:root body .ap .az-wr .az-rt:not(#t1):not(#t2):not(#t3):not(#t4):not(#t5):not(#t6):not(#t7):not(#t8):not(#t9):not(#t10):not(#t11):not(#t12):not(#t13){grid-column:1 / span 4!important;grid-row:1 / span 2!important}
+html:root body .ap .az-wr .az-rh:not(#t1):not(#t2):not(#t3):not(#t4):not(#t5):not(#t6):not(#t7):not(#t8):not(#t9):not(#t10):not(#t11):not(#t12):not(#t13){grid-column:5 / -1!important;grid-row:1!important}
+html:root body .ap .az-wr > .az-p:not(#t1):not(#t2):not(#t3):not(#t4):not(#t5):not(#t6):not(#t7):not(#t8):not(#t9):not(#t10):not(#t11):not(#t12):not(#t13){grid-column:5 / span 7!important;grid-row:2!important;padding:12px 0 0!important;align-self:start!important}
+}
+@media (min-width:761px) and (max-width:1400px) and (hover:none) and (pointer:coarse) and (orientation:landscape){
+html:root body .xw.gq2 .hero:not(#t1):not(#t2):not(#t3):not(#t4):not(#t5):not(#t6):not(#t7):not(#t8):not(#t9):not(#t10):not(#t11):not(#t12):not(#t13){height:calc(var(--tb-h,100svh) - 72px - (100vw - 76px) / 8)!important}
+html:root body .ap .az-wr .az-rt:not(#t1):not(#t2):not(#t3):not(#t4):not(#t5):not(#t6):not(#t7):not(#t8):not(#t9):not(#t10):not(#t11):not(#t12):not(#t13){grid-column:1 / span 3!important;grid-row:1!important}
+html:root body .ap .az-wr .az-rh:not(#t1):not(#t2):not(#t3):not(#t4):not(#t5):not(#t6):not(#t7):not(#t8):not(#t9):not(#t10):not(#t11):not(#t12):not(#t13){grid-column:4 / span 3!important;grid-row:1!important}
+html:root body .ap .az-wr > .az-p:not(#t1):not(#t2):not(#t3):not(#t4):not(#t5):not(#t6):not(#t7):not(#t8):not(#t9):not(#t10):not(#t11):not(#t12):not(#t13){grid-column:7 / span 5!important;grid-row:1!important;padding:0!important;align-self:start!important}
+}
+@media (prefers-reduced-motion:reduce){.mb,.mb.on{transition:none}}
 @media (max-width:760px) and (prefers-reduced-motion:reduce){.mb,.mb.on{transition:none}}
 </style>
 </helmet>
@@ -239,14 +326,17 @@ class Component extends DCLogic {
     /* misure vere dello schermo: --mb-h parte visibile adesso, --mb-max con le barre del browser chiuse, --mb-dif la differenza */
     this._vh = () => {
       const r = document.documentElement, w = window.innerWidth, h = window.innerHeight, v = window.visualViewport; if (v && v.scale > 1.02) return;
-      if (w !== this._vw) { this._vw = w; this._vm = 0; }
+      if (w !== this._vw) { this._vw = w; this._vm = 0; this._vn = 0; }
+      /* tablet: --tb-h e' la parte visibile con le barre del browser aperte, la piu' bassa misurata; non cambia mentre si legge */
+      if (!this._vn || (h < this._vn && window.scrollY < h)) { this._vn = h; r.style.setProperty('--tb-h', h + 'px'); }
       if (!this._pb) { this._pb = document.createElement('div'); this._pb.style.cssText = 'position:absolute;left:0;top:0;width:0;height:100lvh;visibility:hidden;pointer-events:none'; document.body.appendChild(this._pb); }
       this._vm = Math.max(this._vm, h, this._pb.offsetHeight);
       r.style.setProperty('--mb-h', h + 'px'); r.style.setProperty('--mb-max', this._vm + 'px'); r.style.setProperty('--mb-dif', (this._vm - h) + 'px');
     };
     /* niente parola sola in fondo ai paragrafi: le ultime due restano insieme (solo telefono) */
     this._wd = () => {
-      if (window.innerWidth > 760) return;
+      if (!this._on()) return;
+      if (window.innerWidth > 760) this._wb();
       document.querySelectorAll('p,dd,li,h2,h3,.st').forEach((e) => {
         if (e._wd || e.querySelector('.w,p,li,dd') || e.closest('svg,.mb,[data-k-foot]')) return;
         const w = document.createTreeWalker(e, 4); let n, l = null; while ((n = w.nextNode())) if (n.nodeValue.trim()) l = n;
@@ -255,16 +345,58 @@ class Component extends DCLogic {
         if (p.length + b.length < 26) l.nodeValue = a + '\u00a0' + b + l.nodeValue.slice(t.length);
       });
     };
-    this._rs = () => { this._vh(); if (this.state.open && window.innerWidth > 760) this._set(false); };
+    this._rs = () => { this._vh(); this._ink(); if (this.state.open && !this._on()) this._set(false); };
+    this._tq = window.matchMedia('(min-width:761px) and (max-width:1400px) and (hover:none) and (pointer:coarse)');
+    this._on = () => window.innerWidth <= 760 || this._tq.matches;
+    /* tablet: testi grandi, le ultime parole (almeno 12 lettere) restano insieme */
+    this._wb = () => {
+      document.querySelectorAll('.sec-t .big,.ab-p,.ap-st,.mo-p').forEach((e) => {
+        if (e._wb) return; const w = document.createTreeWalker(e, 4), N = []; let n; while ((n = w.nextNode())) N.push(n);
+        let len = 0, seen = false, k = 0;
+        for (let i = N.length - 1; i >= 0 && k < 3; i--) { let s = N[i].nodeValue; for (let j = s.length - 1; j >= 0; j--) {
+          if (!/\s/.test(s[j])) { len++; seen = true; continue; } if (!seen) continue;
+          if (len >= 12 || k >= 3) { k = 9; break; } s = s.slice(0, j) + '\u00a0' + s.slice(j + 1); k++; seen = false; }
+          if (s !== N[i].nodeValue) N[i].nodeValue = s; }
+        if (N.length) e._wb = 1;
+      });
+    };
+    /* tablet: nero o bianco per monogramma e Menu, secondo la luce di cio' che c'e' sotto */
+    this._lum = (x, y) => {
+      for (const e of document.elementsFromPoint(x, y)) {
+        if (e.closest('.nav,.mb-b,.mb')) continue;
+        if (/^(IMG|VIDEO)$/.test(e.tagName)) {
+          const nw = e.naturalWidth || e.videoWidth, nh = e.naturalHeight || e.videoHeight, r = e.getBoundingClientRect(); if (!nw || !r.width) return 1;
+          const f = getComputedStyle(e).objectFit === 'cover' ? Math.max(r.width / nw, r.height / nh) : 0, a = f || r.width / nw, b = f || r.height / nh;
+          const sx = nw / 2 + (x - r.left - r.width / 2) / a, sy = nh / 2 + (y - r.top - r.height / 2) / b, W = 72 / a, H = 28 / b;
+          try { const c = this._cv || (this._cv = document.createElement('canvas')); c.width = 6; c.height = 3; const g = c.getContext('2d', { willReadFrequently: true }); g.drawImage(e, Math.max(0, Math.min(nw - W, sx - W / 2)), Math.max(0, Math.min(nh - H, sy - H / 2)), W, H, 0, 0, 6, 3); const d = g.getImageData(0, 0, 6, 3).data; let s = 0; for (let i = 0; i < d.length; i += 4) s += d[i + 3] ? .299 * d[i] + .587 * d[i + 1] + .114 * d[i + 2] : 255; return s / 18 / 255; } catch (er) { return 1; }
+        }
+        const m = getComputedStyle(e).backgroundColor.match(/[\d.]+/g); if (m && (m.length < 4 || +m[3] > .5)) return (.299 * m[0] + .587 * m[1] + .114 * m[2]) / 255;
+      }
+      return 1;
+    };
+    this._ink = () => {
+      if (!this._tq.matches || this._iw) return;
+      this._iw = setTimeout(() => {
+        this._iw = 0; const r = document.documentElement.style, o = this.state.open || document.querySelector('.rm.op');
+        r.setProperty('--tb-l', !o && this._lum(45, 24) < .5 ? '#fff' : '#111'); r.setProperty('--tb-r', !o && this._lum(window.innerWidth - 42, 24) < .5 ? '#fff' : '#111');
+      }, 80);
+    };
+    /* tablet: con il Read more aperto il dito muove solo il pannello, mai la pagina sotto */
+    this._ts = (e) => { this._ty = e.touches[0].clientY; };
+    this._tm = (e) => {
+      if (!this._tq.matches || e.touches.length > 1 || !e.cancelable) return; const o = document.querySelector('.rm.op'); if (!o) return;
+      const b = e.target.closest && e.target.closest('.pn-b'), d = e.touches[0].clientY - this._ty;
+      if (!b || !o.contains(b) || (d > 0 && b.scrollTop <= 0) || (d < 0 && b.scrollTop + b.clientHeight >= b.scrollHeight - 1)) e.preventDefault();
+    };
   }
   _time() { try { return new Intl.DateTimeFormat('en-GB', { hour: '2-digit', minute: '2-digit', timeZone: 'Europe/Rome' }).format(new Date()); } catch (e) { return ''; } }
   _set(v) {
     if (v === this.state.open) return;
-    this.setState({ open: v, time: this._time() }); document.documentElement.classList.toggle('mb-lock', v);
+    this.setState({ open: v, time: this._time() }, this._ink); document.documentElement.classList.toggle('mb-lock', v);
     if (!v && this._be && this._me && this._me.contains(document.activeElement)) this._be.focus({ preventScroll: true });
   }
-  componentDidMount() { this._vh(); this._wd(); this._wt = [250, 1200, 3000].map((d) => setTimeout(this._wd, d)); if (window.visualViewport) window.visualViewport.addEventListener('resize', this._vh); window.addEventListener('resize', this._rs); this._i = setInterval(() => { if (this.state.open) this.setState({ time: this._time() }); }, 20000); this._ps = () => this._set(false); window.addEventListener('pageshow', this._ps); }
-  componentWillUnmount() { window.removeEventListener('resize', this._rs); if (window.visualViewport) window.visualViewport.removeEventListener('resize', this._vh); if (this._pb) this._pb.remove(); window.removeEventListener('pageshow', this._ps); clearInterval(this._i); this._wt.forEach(clearTimeout); document.documentElement.classList.remove('mb-lock'); }
+  componentDidMount() { this._vh(); this._wd(); this._ink(); window.addEventListener('scroll', this._ink, { passive: true }); this._it = setInterval(this._ink, 600); document.addEventListener('touchstart', this._ts, { passive: true }); document.addEventListener('touchmove', this._tm, { passive: false }); this._wt = [250, 1200, 3000].map((d) => setTimeout(this._wd, d)); if (window.visualViewport) window.visualViewport.addEventListener('resize', this._vh); window.addEventListener('resize', this._rs); this._i = setInterval(() => { if (this.state.open) this.setState({ time: this._time() }); }, 20000); this._ps = () => this._set(false); window.addEventListener('pageshow', this._ps); }
+  componentWillUnmount() { window.removeEventListener('scroll', this._ink); clearInterval(this._it); clearTimeout(this._iw); document.removeEventListener('touchstart', this._ts); document.removeEventListener('touchmove', this._tm); window.removeEventListener('resize', this._rs); if (window.visualViewport) window.visualViewport.removeEventListener('resize', this._vh); if (this._pb) this._pb.remove(); window.removeEventListener('pageshow', this._ps); clearInterval(this._i); this._wt.forEach(clearTimeout); document.documentElement.classList.remove('mb-lock'); }
   renderVals() {
     const o = this.state.open, g = String((this.props || {}).page || '');
     const c = (n) => (n === g ? 'is' : '');

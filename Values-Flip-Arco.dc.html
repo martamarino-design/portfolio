@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>Values · fronte e retro (componente)</title>
-<script src="./support.js?v=3ffeb781"></script>
+<script src="./support.js?v=fb177a93"></script>
 </head>
 <body>
 <x-dc>
@@ -170,7 +170,7 @@ body[data-dc-editor-on]:not([data-dc-editor-tool="interact"]) .vr .rl{transform:
 
 /* telefono · scelte di Marta 24/12: quattro carte in cerchio che gira piano, «Values» al centro; al tocco la carta va al centro, si ingrandisce e si gira */
 .vr .vr-c{display:none}
-@media (max-width:760px){
+@media (max-width:760px),(min-width:761px) and (max-width:1400px) and (hover:none) and (pointer:coarse){
 .vr{--q:calc(min(100vw,460px,(100svh - 72px) * .7) / 100);--rw:calc(var(--q) * 29);--rhh:calc(var(--q) * 40.6);--rx:calc(var(--q) * 31);--ry:calc(var(--q) * 48)}
 .vr .stage-wrap{height:300svh !important;margin:0 0 40px}
 /* il palco e' alto quanto lo schermo con le barre del browser chiuse; il centro vero lo segue _ringGo */
@@ -190,6 +190,14 @@ body[data-dc-editor-on]:not([data-dc-editor-tool="interact"]) .vr .rl{transform:
 .vr .vr-c .lb{font-size:calc(var(--q) * 2.8)}
 .vr .vr-c b{font-size:min(24px,calc(var(--q) * 6.1));line-height:1;font-weight:450;letter-spacing:-.025em;color:var(--fg)}
 }
+@media (min-width:761px) and (max-width:1400px) and (hover:none) and (pointer:coarse){
+.vr{--q:calc(min(76vw,620px,(100svh - 90px) * .7) / 100)}
+.vr .lane .zb-f .num.num,.vr .lane .zb-f .cue.cue{font-size:11px}
+.vr .lane .zb-f .ttl.ttl{font-size:max(13px,calc(var(--q) * 2.6))}
+.vr .vr-c .lb{font-size:13px}
+.vr .vr-c b{font-size:32px}
+}
+@media (min-width:761px) and (max-width:1400px) and (hover:none) and (pointer:coarse) and (orientation:landscape){.vr{--q:calc(min(100vw - 120px,(100svh - 90px) * 1.38) / 155);--rx:calc(var(--q) * 62);--ry:calc(var(--q) * 31)}}
 
 /* Home · Values fronte e retro: la sezione resta a tutta larghezza; niente riga di chiusura */
 .vr.fvx{min-height:0;background:transparent}
@@ -303,7 +311,9 @@ constructor(props) {
 super(props);
 this.state = { P: 0, vh: 800, vw: 1200, sel: 'v0', mine: [], store: '', msg: '', ren: null, renVal: '', del: null, ord: [0, 1, 2, 3], up: -1, flip: [], gflip: {}, fx: null, fxOpen: false, sets: [], iconSet: 'orig' };
 this._seen = new WeakSet();
-this._cyLoop = (now) => { this._cyRaf = 0; if (this._dead || !this._anyLive() || window.innerWidth <= 760) return; if (this._cy && this._cy.on) this._cyFrame(now); if (this._hx && this._hx.on) this._hxFrame(now); if (this._ar && this._ar.on) this._arFrame(now); if (this._di && this._di.on) this._diFrame(now); this._cyRaf = requestAnimationFrame(this._cyLoop); };
+/* telefono e tablet (28/12): stesso cerchio di carte */
+this._tq = window.matchMedia('(min-width:761px) and (max-width:1400px) and (hover:none) and (pointer:coarse)'); this._tel = () => window.innerWidth <= 760 || this._tq.matches;
+this._cyLoop = (now) => { this._cyRaf = 0; if (this._dead || !this._anyLive() || this._tel()) return; if (this._cy && this._cy.on) this._cyFrame(now); if (this._hx && this._hx.on) this._hxFrame(now); if (this._ar && this._ar.on) this._arFrame(now); if (this._di && this._di.on) this._diFrame(now); this._cyRaf = requestAnimationFrame(this._cyLoop); };
 }
 componentDidMount() {
 if (window.IntersectionObserver) {
@@ -320,23 +330,23 @@ this._rg = { a: 0, s: null, v: 0, c: null, q: 0, k: '' };
 this._ringGo = (t) => {
 this._rgF = 0; const w = this._wrap, st = this._stageEl, ln = this._lane, g = this._rg; if (this._dead || !w || !st || !ln) return;
 const cs = [...ln.children].filter((e) => e.classList.contains('card')).slice(0, 4), tx = st.querySelector('.vr-c');
-if (window.innerWidth > 760) { cs.forEach((e) => { if (e._rg) { e.style.removeProperty('transform'); e._rg = 0; } }); if (tx) tx.style.transform = ''; g.k = ''; return; }
+if (!this._tel()) { cs.forEach((e) => { if (e._rg) { e.style.removeProperty('transform'); e._rg = 0; } }); if (tx) tx.style.transform = ''; g.k = ''; return; }
 const r = w.getBoundingClientRect(), vh = window.innerHeight; if (cs.length < 4 || r.bottom < -80 || r.top > vh + 80) { this._rgT = 0; return; }
 const dt = Math.min(50, t - (this._rgT || t)) / 1000; this._rgT = t; const calm = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches, open = !!this.state.fx;
-const k = window.innerWidth + '|' + st.clientHeight; if (k !== g.k) { g.k = k; g.H = st.clientHeight; g.q = cs[0].offsetWidth / 29; }
+const k = window.innerWidth + '|' + st.clientHeight; if (k !== g.k) { g.k = k; g.H = st.clientHeight; g.q = cs[0].offsetWidth / 29; g.w = this._tq.matches && window.innerWidth > window.innerHeight; }
 const go = 180 * Math.max(0, Math.min(1, -r.top / Math.max(1, r.height - vh))), c = (47 + vh) / 2;
 if (g.s === null || calm) g.s = go; else if (!open) g.s += (go - g.s) * (1 - Math.exp(-dt / .22));
 g.v += ((open || calm ? 0 : 6) - g.v) * (1 - Math.exp(-dt / .25)); g.a = (g.a + g.v * dt) % 360;
 g.c = g.c === null ? c : g.c + (c - g.c) * (1 - Math.exp(-dt / .18));
 const oy = g.c - g.H / 2, T = [-8, 9, -7, 8];
-cs.forEach((e, i) => { const A = (g.a + g.s + i * 90) * Math.PI / 180; e._rg = 1; e.style.setProperty('transform', 'translate3d(' + (Math.sin(A) * 31 * g.q).toFixed(2) + 'px,' + (oy - Math.cos(A) * 48 * g.q).toFixed(2) + 'px,0) rotate(' + T[i] + 'deg)', 'important'); });
+cs.forEach((e, i) => { const A = (g.a + g.s + i * 90) * Math.PI / 180; e._rg = 1; e.style.setProperty('transform', 'translate3d(' + (Math.sin(A) * (g.w ? 62 : 31) * g.q).toFixed(2) + 'px,' + (oy - Math.cos(A) * (g.w ? 31 : 48) * g.q).toFixed(2) + 'px,0) rotate(' + T[i] + 'deg)', 'important'); });
 if (tx) tx.style.transform = 'translate(-50%,calc(-50% + ' + oy.toFixed(1) + 'px))';
 this._rgF = requestAnimationFrame(this._ringGo);
 };
 this._ring = () => { if (!this._rgF) this._rgF = requestAnimationFrame(this._ringGo); };
 this._onScroll = () => {
 this._ring();
-if (window.innerWidth <= 760) { if (window.innerWidth !== this.state.vw) this.setState({ vh: window.innerHeight || 800, vw: window.innerWidth }); return; }
+if (this._tel()) { if (window.innerWidth !== this.state.vw) this.setState({ vh: window.innerHeight || 800, vw: window.innerWidth }); return; }
 if (this._raf) return;
 this._raf = requestAnimationFrame(() => {
 this._raf = 0; const w = this._wrap; if (!w) return; const vh = window.innerHeight || 800; const b = w.getBoundingClientRect(); const vw = b.width || 1200;
@@ -579,7 +589,7 @@ const art = e && e.currentTarget ? e.currentTarget.parentElement : null;
 const st = this._stageEl;
 let dx = 0, dy = 0;
 if (art && st) { const r = art.getBoundingClientRect(); const sr = st.getBoundingClientRect(); dx = Math.round(r.left + r.width / 2 - (sr.left + sr.width / 2)); dy = Math.round(r.top + r.height / 2 - (sr.top + sr.height / 2)); }
-const ring = art && window.innerWidth <= 760; let rot = 0;
+const ring = art && this._tel(); let rot = 0;
 if (ring) { try { const m = new DOMMatrix(getComputedStyle(art).transform); rot = Math.round(Math.atan2(m.b, m.a) * 1800 / Math.PI) / 10; } catch (_) {} }
 const nx = { fx: { key: key, n: n, dx: dx, dy: dy, w: ring ? art.offsetWidth : 0, sh: ring && st ? Math.round((this._rg && this._rg.c || st.clientHeight / 2) * 2) : 0, rot: rot }, fxOpen: false };
 if (bring && i >= 0) { nx.ord = this.state.ord.filter((k) => k !== i).concat(i); }

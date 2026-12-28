@@ -20,7 +20,7 @@
 <meta name="robots" content="noindex">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <style>/* 28/12: la pagina si mostra solo quando menu, regole telefono e animazioni sono pronti (Motion mette data-mm-on); al massimo dopo 6 secondi */@keyframes mb-wait{from{visibility:hidden}to{visibility:visible}}html:not([data-mm-on]) body{animation:mb-wait .01s linear 6s both}html:not([data-mm-on]) body [data-k-main]{animation:none!important}@media (max-width:760px){html:root body :is(.nav-links,.nav .ck,.mm-ck):not(#t1):not(#t2):not(#t3):not(#t4):not(#t5):not(#t6){display:none!important}}</style>
-<script src="./support.js?v=3ffeb781"></script>
+<script src="./support.js?v=fb177a93"></script>
 </head>
 <body>
 <x-dc>
@@ -886,13 +886,14 @@ html:root body .svl:not(#v5a):not(#v5b):not(#v5c){--lo:0px!important}html:root b
 /* evita il lampo della pagina gia' completa prima delle animazioni; se il motore non parte, dopo 1,2 s si vede tutto */
 /* galleria su telefono (28/12, scelta di Marta): due file in versi opposti, foto da 128 px, 4 px di spazio; si trascinano e lo scroll le accelera (_mwTel) */
 .mw-vp.mw-b{display:none}
-@media (max-width:760px){
+@media (max-width:760px),(min-width:761px) and (max-width:1400px) and (hover:none) and (pointer:coarse){
 html:root body .mw-vp.auto.auto:not(#a1){display:block!important;touch-action:pan-y;overflow:hidden!important;padding-left:0!important}
 html:root body .mw-vp.mw-b:not(#a1){margin-top:4px!important}
 html:root body .mw-vp.auto .mw-tr.mw-tr:not(#a1){animation:none!important;will-change:transform}
 html:root body .mw .mw-vp .mw-i.mw-i:not(#a1){display:block!important;padding-right:4px!important}
 html:root body .mw .mw-vp .mw-i img:not(#t1):not(#t2):not(#t3):not(#t4):not(#t5):not(#t6):not(#z1):not(#z2):not(#z3):not(#z4):not(#z5):not(#z6){width:128px!important}
 }
+@media (min-width:761px) and (max-width:1400px) and (hover:none) and (pointer:coarse){html:root body .mw .mw-vp .mw-i img:not(#t1):not(#t2):not(#t3):not(#t4):not(#t5):not(#t6):not(#z1):not(#z2):not(#z3):not(#z4):not(#z5):not(#z6){width:200px!important}}
 @media (prefers-reduced-motion:no-preference){html:not([data-mm-on]) body:not([data-dc-editor-on]) [data-k-main]{animation:mm-wait .01s linear 1.2s both}}
 @keyframes mm-wait{from{visibility:hidden}to{visibility:visible}}
 </style>
@@ -1118,7 +1119,7 @@ _mwTel() {
 const vs = [...document.querySelectorAll('.mw-vp')].slice(0, 2); if (vs.length < 2) return;
 const S = vs.map((vp, i) => ({ vp: vp, tr: vp.firstElementChild, d: i ? -1 : 1, x: 0, v: i ? -14 : 14, on: false }));
 let sy = window.scrollY, st = 0, want = 0, bo = 0, last = 0, cur = null, px = 0, pt = 0, mv = 0;
-const wide = () => window.innerWidth > 760, mq = window.matchMedia('(prefers-reduced-motion: reduce)');
+const tb = window.matchMedia('(min-width:761px) and (max-width:1400px) and (hover:none) and (pointer:coarse)'), wide = () => window.innerWidth > 760 && !tb.matches, mq = window.matchMedia('(prefers-reduced-motion: reduce)');
 const sc = () => { const n = performance.now(), q = Math.max(8, n - st), d = Math.abs(window.scrollY - sy); if (st && q < 200) want = Math.min(420, Math.max(want, d / q * 220)); sy = window.scrollY; st = n; };
 const loop = (t) => {
 if (this._mwDead) return; this._mwF = requestAnimationFrame(loop); const dt = Math.min(50, t - (last || t)) / 1000; last = t; want *= Math.exp(-dt / .35); bo += (want - bo) * (1 - Math.exp(-dt / .18));
