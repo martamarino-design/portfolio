@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>Values · fronte e retro (componente)</title>
-<script src="./support.js?v=90ac3be8"></script>
+<script src="./support.js?v=2d7e51fa"></script>
 </head>
 <body>
 <x-dc>
@@ -181,9 +181,9 @@ body[data-dc-editor-on]:not([data-dc-editor-tool="interact"]) .vr .rl{transform:
 .vr .lane .fc-b .bx.bx{font-size:13px;line-height:1.3}
 .vr .c-hit{-webkit-tap-highlight-color:transparent}
 .vr .sbar.sbar{display:none}
-.vr .vr-c{display:flex;flex-direction:column;align-items:center;gap:7px;position:absolute;left:0;right:0;top:0;z-index:3;pointer-events:none;white-space:nowrap}
+.vr .vr-c{display:flex;flex-direction:column;align-items:center;gap:4px;position:absolute;left:0;right:0;top:0;z-index:3;pointer-events:none;white-space:nowrap}
 .vr .vr-c .lb{font-size:13px}
-.vr .vr-c b{font-size:24px;line-height:1;font-weight:450;letter-spacing:-.025em;color:var(--fg)}
+.vr .vr-c b{font-size:13px;line-height:1.2;font-weight:550;letter-spacing:.03em;text-transform:uppercase;color:var(--fg)}
 }
 
 /* Home · Values fronte e retro: la sezione resta a tutta larghezza; niente riga di chiusura */
@@ -328,10 +328,12 @@ if (Math.abs(p - g.l) > .0004) { g.l = p; g.o = t; }
 const to = t - g.o > 140 ? Math.round(go) : go; g.s = g.s === null || calm ? to : g.s + (to - g.s) * (1 - Math.exp(-dt / (to === go ? .06 : .2)));
 const s = g.s, n = Math.round(s);
 if (n !== g.k) { g.k = n; if ((this.state.flip || []).length) this.setState({ flip: [] }); }
-const R = W * 1.3, a = 2 * Math.asin((cw + 14) / 2 / R), lo = h / 2 + 48, all = h / 2 + lo + 46, d = 47 + Math.max(16, (vh - 47 - all) / 2) + h / 2;
+const R = W * 1.3, a = 2 * Math.asin((cw + 14) / 2 / R), th = tx ? tx.offsetHeight : 36, d = 47 + Math.max(16, (vh - 47 - 28 - th - h) / 2) + h / 2;
+/* le scritte stanno in basso, a 28 px dal bordo visibile */
+g.b = g.b == null || calm ? vh : g.b + (vh - g.b) * (1 - Math.exp(-dt / .18));
 g.d = g.d === null || calm ? d : g.d + (d - g.d) * (1 - Math.exp(-dt / .18)); g.c = g.d;
 cs.forEach((e, i) => { const x = ((i - s + 4) % 8 + 8) % 8 - 4, A = x * a; e._rg = 1; e.style.setProperty('z-index', String(20 - Math.round(Math.abs(x) * 2)), 'important'); e.style.pointerEvents = Math.abs(x) < .4 ? '' : 'none'; e.style.setProperty('transform', 'translate3d(' + (W / 2 + Math.sin(A) * R).toFixed(2) + 'px,' + (g.d + (1 - Math.cos(A)) * R).toFixed(2) + 'px,0) rotate(' + (A * 180 / Math.PI).toFixed(2) + 'deg)', 'important'); });
-if (tx) tx.style.transform = 'translateY(' + (g.d + lo).toFixed(1) + 'px)';
+if (tx) tx.style.transform = 'translateY(' + (g.b - 28 - th).toFixed(1) + 'px)';
 this._rgF = requestAnimationFrame(this._ringGo);
 };
 this._ring = () => { if (!this._rgF) this._rgF = requestAnimationFrame(this._ringGo); };
