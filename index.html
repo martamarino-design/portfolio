@@ -897,6 +897,15 @@ html:root body .mw .mw-vp .mw-i img:not(#t1):not(#t2):not(#t3):not(#t4):not(#t5)
 @media (prefers-reduced-motion:no-preference){html:not([data-mm-on]) body:not([data-dc-editor-on]) [data-k-main]{animation:mm-wait .01s linear 1.2s both}}
 @keyframes mm-wait{from{visibility:hidden}to{visibility:visible}}
 </style>
+<style>
+/* 29/12, scelta di Marta: titoli dei progetti a 25 px in Home, List e Grid, solo computer; discipline, anno e numero allineati in alto al titolo */
+@media (min-width:1240px) and (hover:hover),(min-width:1240px) and (pointer:fine),(min-width:1401px){
+html:root body .wk-t:not(#z1):not(#z2):not(#z3):not(#z4),html:root body .wk-t:not(#z1):not(#z2):not(#z3):not(#z4) *,html:root body .gq-t:not(#z1):not(#z2):not(#z3):not(#z4),html:root body .gq-t:not(#z1):not(#z2):not(#z3):not(#z4) .sc-interp{font-size:25px!important;font-weight:450!important;line-height:1.15!important;letter-spacing:-.005em!important}
+html:root body .wk-c:not(#z1):not(#z2):not(#z3):not(#z4),html:root body .ix-h:not(#z1):not(#z2):not(#z3):not(#z4){align-items:baseline!important}
+/* cima delle maiuscole allineata a quella del titolo: 0,71 x (25 - 13) */
+html:root body .wk-d:not(#z1):not(#z2):not(#z3):not(#z4),html:root body .wk-y:not(#z1):not(#z2):not(#z3):not(#z4),html:root body .ix-d:not(#z1):not(#z2):not(#z3):not(#z4),html:root body .ix-y:not(#z1):not(#z2):not(#z3):not(#z4),html:root body .ix-n:not(#z1):not(#z2):not(#z3):not(#z4),html:root body .gq-d:not(#z1):not(#z2):not(#z3):not(#z4),html:root body .gq-y:not(#z1):not(#z2):not(#z3):not(#z4){position:relative!important;top:-8px!important}
+}
+</style>
 </helmet>
 
 <div class="{{rootCls}}" id="top" ref="{{rootRef}}" style="{{rootStyle}}">
