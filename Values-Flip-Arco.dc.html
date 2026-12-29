@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>Values · fronte e retro (componente)</title>
-<script src="./support.js?v=d03c7a94"></script>
+<script src="./support.js?v=b95f1e60"></script>
 </head>
 <body>
 <x-dc>
@@ -93,10 +93,10 @@
 .vr .ww.l-side .za{box-shadow:inset -1px 0 0 rgba(17,17,17,.16)}
 .vr .hw .fc-f,.vr .hw .fc-b{outline:1px solid var(--crule);outline-offset:-1px}
 /* a meta' giro il fronte si spegne e il retro si accende: su iPhone backface-visibility da sola lasciava il titolo del fronte in trasparenza (28/12) */
-.vr .fx .fc:is(.m-turn,.m-lift) .fc-f,.vr .fx .fc:is(.m-turn,.m-lift).on .fc-b{transition:visibility 0s calc(var(--fd,.7s) * .2)}
-.vr .fx .fc:is(.m-turn,.m-lift) .fc-b{visibility:hidden;transition:visibility 0s calc(var(--fd,.7s) * .2)}
-.vr .fx .fc:is(.m-turn,.m-lift).on .fc-f{visibility:hidden}
-.vr .fx .fc:is(.m-turn,.m-lift).on .fc-b{visibility:visible}
+.vr :is(.fx,.lane) .fc:is(.m-turn,.m-lift) .fc-f,.vr :is(.fx,.lane) .fc:is(.m-turn,.m-lift).on .fc-b{transition:visibility 0s calc(var(--fd,.7s) * .2)}
+.vr :is(.fx,.lane) .fc:is(.m-turn,.m-lift) .fc-b{visibility:hidden;transition:visibility 0s calc(var(--fd,.7s) * .2)}
+.vr :is(.fx,.lane) .fc:is(.m-turn,.m-lift).on .fc-f{visibility:hidden}
+.vr :is(.fx,.lane) .fc:is(.m-turn,.m-lift).on .fc-b{visibility:visible}
 /* zone */
 .vr .za{position:absolute;overflow:hidden;background:var(--a)}
 .vr .zb{position:absolute;color:var(--tb)}
@@ -179,6 +179,7 @@ body[data-dc-editor-on]:not([data-dc-editor-tool="interact"]) .vr .rl{transform:
 .vr .lane > .card{position:absolute;left:0;top:0;width:var(--rw);height:calc(var(--rw) * 1.4);margin:calc(var(--rw) * -.7) 0 0 calc(var(--rw) / -2);translate:none !important;rotate:none !important;opacity:1 !important;visibility:visible !important;transition:none !important;will-change:transform}
 .vr .lane > .card:nth-of-type(n+9){display:none}
 .vr .lane .fc-b .bx.bx{font-size:13px;line-height:1.3}
+.vr .lane .fc.m-turn .zb-f{backface-visibility:visible;-webkit-backface-visibility:visible} /* una sola faccia decide: niente titolo in trasparenza su iPhone */
 .vr .c-hit{-webkit-tap-highlight-color:transparent}
 .vr .sbar.sbar{display:none}
 .vr .vr-c{display:flex;flex-direction:column;align-items:center;gap:4px;position:absolute;left:0;right:0;top:0;z-index:3;pointer-events:none;white-space:nowrap}
