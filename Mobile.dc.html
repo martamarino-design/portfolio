@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>Mobile · menu e regole per telefono di tutte le pagine</title>
-<script src="./support.js?v=2d7e51fa"></script>
+<script src="./support.js?v=6e4b08c1"></script>
 </head>
 <body>
 <x-dc>
@@ -72,12 +72,11 @@ html:root body .np2-n.two:not(#t1):not(#t2):not(#t3):not(#t4):not(#t5):not(#t6){
 /* Kiwipedia: la nota va sopra l'immagine */
 html:root body .np2:has(#n-a):has(img[alt^="Two game boards"]):not(#t1):not(#t2):not(#t3):not(#t4):not(#t5):not(#t6),html:root body .np2:has(img[alt^="The complete game"]):not(#t1):not(#t2):not(#t3):not(#t4):not(#t5):not(#t6){display:flex!important;flex-direction:column!important}
 html:root body .np2:has(img[alt^="Two game boards"]) .np2-n:not(#t1):not(#t2):not(#t3):not(#t4):not(#t5):not(#t6),html:root body .np2:has(img[alt^="The complete game"]) .np2-n:not(#t1):not(#t2):not(#t3):not(#t4):not(#t5):not(#t6){order:-1!important}
-/* 29/12, scelta di Marta: nota sopra l'immagine anche per (h) in Cor, (f) in Kiwipedia, (f) in Growy */
+/* 29/12, scelta di Marta: nota sopra l'immagine anche per (h) e (i) in Cor, (f) in Kiwipedia, (f) in Growy */
 html:root body .np2:has(img[alt^="Hands holding a phone that scans"]):not(#t1):not(#t2):not(#t3):not(#t4):not(#t5):not(#t6),html:root body .np2:has(img[alt^="Two hands holding a phone with the Growy"]):not(#t1):not(#t2):not(#t3):not(#t4):not(#t5):not(#t6),html:root body .fr.lc:not(#t1):not(#t2):not(#t3):not(#t4):not(#t5):not(#t6){display:flex!important;flex-direction:column!important}
-html:root body .np2:has(img[alt^="Hands holding a phone that scans"]) .np2-n:not(#t1):not(#t2):not(#t3):not(#t4):not(#t5):not(#t6),html:root body .np2:has(img[alt^="Two hands holding a phone with the Growy"]) .np2-n:not(#t1):not(#t2):not(#t3):not(#t4):not(#t5):not(#t6),html:root body .fr.lc #n-h:not(#t1):not(#t2):not(#t3):not(#t4):not(#t5):not(#t6){order:-1!important}
-html:root body .fr.lc .fr-side:not(#t1):not(#t2):not(#t3):not(#t4):not(#t5):not(#t6){display:contents!important}
-html:root body .fr.lc #n-h:not(#t1):not(#t2):not(#t3):not(#t4):not(#t5):not(#t6){margin-bottom:10px!important}
-html:root body .fr.lc #n-i:not(#t1):not(#t2):not(#t3):not(#t4):not(#t5):not(#t6){margin-top:20px!important}
+html:root body .np2:has(img[alt^="Hands holding a phone that scans"]) .np2-n:not(#t1):not(#t2):not(#t3):not(#t4):not(#t5):not(#t6),html:root body .np2:has(img[alt^="Two hands holding a phone with the Growy"]) .np2-n:not(#t1):not(#t2):not(#t3):not(#t4):not(#t5):not(#t6){order:-1!important}
+html:root body .fr.lc .fr-side:not(#t1):not(#t2):not(#t3):not(#t4):not(#t5):not(#t6){order:-1!important}
+html:root body .fr.lc #n-i:not(#t1):not(#t2):not(#t3):not(#t4):not(#t5):not(#t6){margin-bottom:10px!important}
 /* immagini: solo 16:9 e 8:9 */
 html:root body .h-full:not(#t1):not(#t2):not(#t3):not(#t4):not(#t5):not(#t6),html:root body .h-full :is(img,video):not(#t1):not(#t2):not(#t3):not(#t4):not(#t5):not(#t6){height:auto!important;min-height:0!important;aspect-ratio:16 / 9!important}
 html:root body .row2.h-pair > :is(img,video):not(#t1):not(#t2):not(#t3):not(#t4):not(#t5):not(#t6){height:auto!important;min-height:0!important;aspect-ratio:8 / 9!important}
