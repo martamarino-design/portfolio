@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>Values · fronte e retro (componente)</title>
-<script src="./support.js?v=c40f18ab"></script>
+<script src="./support.js?v=e8815c2d"></script>
 </head>
 <body>
 <x-dc>
@@ -169,27 +169,22 @@ body[data-dc-editor-on]:not([data-dc-editor-tool="interact"]) .vr .rl{transform:
 @media (prefers-reduced-motion:reduce){.vr *{transition:none !important}.vr .rl{transform:none !important}}
 
 @media (min-width:761px) and (max-width:1400px) and (hover:none) and (pointer:coarse){.vr .stage{height:max(100lvh,var(--mb-max,0px))}.vr .sbar{bottom:calc(16px + var(--mb-dif,0px))}}
-/* telefono · scelte di Marta 24/12: quattro carte in cerchio che gira piano, «Values» al centro; al tocco la carta va al centro, si ingrandisce e si gira */
+/* telefono · scelta di Marta 29/12: il mazzo. Carte 5:7 larghe quanto lo schermo; scorrendo ognuna sale dritta e copre la precedente, di cui resta il bordo colorato (14 px). Al tocco la carta si gira sul posto. Supera il cerchio del 24/12 */
 .vr .vr-c{display:none}
 @media (max-width:760px){
-.vr{--q:calc(min(100vw,460px,(100svh - 72px) * .7) / 100);--rw:calc(var(--q) * 29);--rhh:calc(var(--q) * 40.6);--rx:calc(var(--q) * 31);--ry:calc(var(--q) * 48)}
+.vr{--rw:min(calc(100vw - 32px),420px,calc((var(--mb-h,100svh) - 154px) / 1.4))}
 .vr .stage-wrap{height:300svh !important;margin:0 0 40px}
-/* il palco e' alto quanto lo schermo con le barre del browser chiuse; il centro vero lo segue _ringGo */
 .vr .stage{position:sticky;top:0;height:100vh;height:100lvh;overflow:visible;padding:0}
 .vr .lane{position:absolute;inset:0;transform:none !important;perspective:none;z-index:2}
-.vr .lane > .card{position:absolute;left:50%;top:50%;width:var(--rw);height:var(--rhh);margin:calc(var(--rhh) / -2) 0 0 calc(var(--rw) / -2);translate:none !important;rotate:none !important;opacity:1 !important;visibility:visible !important;z-index:1 !important;transition:none !important;will-change:transform}
-.vr .lane > .card:nth-of-type(1){transform:translate(calc(var(--rx) * 0),calc(var(--ry) * -1)) rotate(-8deg)}
-.vr .lane > .card:nth-of-type(2){transform:translate(calc(var(--rx) * 1),calc(var(--ry) * 0)) rotate(9deg)}
-.vr .lane > .card:nth-of-type(3){transform:translate(calc(var(--rx) * 0),calc(var(--ry) * 1)) rotate(-7deg)}
-.vr .lane > .card:nth-of-type(4){transform:translate(calc(var(--rx) * -1),calc(var(--ry) * 0)) rotate(8deg)}
+.vr .lane > .card{position:absolute;left:50%;top:0;width:var(--rw);height:calc(var(--rw) * 1.4);margin:0 0 0 calc(var(--rw) / -2);translate:none !important;rotate:none !important;opacity:1 !important;visibility:visible !important;z-index:auto !important;transition:none !important;will-change:transform}
+.vr .lane > .card:nth-of-type(1){transform:translateY(100px)}
+.vr .lane > .card:nth-of-type(2),.vr .lane > .card:nth-of-type(3),.vr .lane > .card:nth-of-type(4){transform:translateY(calc(100lvh + 30px))}
 .vr .lane > .card:nth-of-type(n+5){display:none}
-.vr .lane .zb-f .num.num,.vr .lane .zb-f .cue.cue{font-size:10px;opacity:.8}
-.vr .lane .zb-f .ttl.ttl{font-size:12.5px}
 .vr .c-hit{-webkit-tap-highlight-color:transparent}
 .vr .sbar.sbar{display:none}
-.vr .vr-c{display:flex;flex-direction:column;align-items:center;gap:7px;position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);z-index:1;pointer-events:none;white-space:nowrap}
-.vr .vr-c .lb{font-size:calc(var(--q) * 2.8)}
-.vr .vr-c b{font-size:min(24px,calc(var(--q) * 6.1));line-height:1;font-weight:450;letter-spacing:-.025em;color:var(--fg)}
+.vr .vr-c{display:flex;justify-content:space-between;align-items:baseline;position:absolute;left:16px;right:16px;top:64px;z-index:1;pointer-events:none;white-space:nowrap}
+.vr .vr-c .lb{font-size:13px}
+.vr .vr-c b{font-size:24px;line-height:1;font-weight:450;letter-spacing:-.025em;color:var(--fg)}
 }
 
 /* Home · Values fronte e retro: la sezione resta a tutta larghezza; niente riga di chiusura */
@@ -318,22 +313,19 @@ this._loadIcons();
 this._onStore = (e) => { if (!e || !e.key || e.key === 'mm-value-icon-sets' || e.key === 'mm-flip-iconset') this._loadIcons(); if (!e || !e.key || e.key === 'mm-exp-flipcards-mie') this._initStore(); };
 window.addEventListener('storage', this._onStore);
 window.addEventListener('focus', this._onStore);
-/* telefono (27/12, scelte di Marta): le carte girano piano da sole (6 gradi al secondo) e, mentre lo schermo resta fermo, lo scroll aggiunge mezzo giro con un po' di inerzia. Con una carta aperta tutto si ferma. Si muovono solo le quattro carte, senza ridisegnare il componente */
-this._rg = { a: 0, s: null, v: 0, c: null, q: 0, k: '' };
+/* telefono (29/12, scelta di Marta): il mazzo. Lo schermo resta fermo per due schermate e le carte salgono con lo scroll, con un filo di morbidezza. Si muovono solo le quattro carte, senza ridisegnare il componente */
+this._rg = { p: null, d: null };
 this._ringGo = (t) => {
 this._rgF = 0; const w = this._wrap, st = this._stageEl, ln = this._lane, g = this._rg; if (this._dead || !w || !st || !ln) return;
 const cs = [...ln.children].filter((e) => e.classList.contains('card')).slice(0, 4), tx = st.querySelector('.vr-c');
-if (window.innerWidth > 760) { cs.forEach((e) => { if (e._rg) { e.style.removeProperty('transform'); e._rg = 0; } }); if (tx) tx.style.transform = ''; g.k = ''; return; }
+if (window.innerWidth > 760) { cs.forEach((e) => { if (e._rg) { e.style.removeProperty('transform'); e._rg = 0; } }); if (tx) tx.style.transform = ''; g.p = g.d = null; return; }
 const r = w.getBoundingClientRect(), vh = window.innerHeight; if (cs.length < 4 || r.bottom < -80 || r.top > vh + 80) { this._rgT = 0; return; }
-const dt = Math.min(50, t - (this._rgT || t)) / 1000; this._rgT = t; const calm = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches, open = !!this.state.fx;
-const k = window.innerWidth + '|' + st.clientHeight; if (k !== g.k) { g.k = k; g.H = st.clientHeight; g.q = cs[0].offsetWidth / 29; }
-const go = 180 * Math.max(0, Math.min(1, -r.top / Math.max(1, r.height - vh))), c = (47 + vh) / 2;
-if (g.s === null || calm) g.s = go; else if (!open) g.s += (go - g.s) * (1 - Math.exp(-dt / .22));
-g.v += ((open || calm ? 0 : 6) - g.v) * (1 - Math.exp(-dt / .25)); g.a = (g.a + g.v * dt) % 360;
-g.c = g.c === null ? c : g.c + (c - g.c) * (1 - Math.exp(-dt / .18));
-const oy = g.c - g.H / 2, T = [-8, 9, -7, 8];
-cs.forEach((e, i) => { const A = (g.a + g.s + i * 90) * Math.PI / 180; e._rg = 1; e.style.setProperty('transform', 'translate3d(' + (Math.sin(A) * 31 * g.q).toFixed(2) + 'px,' + (oy - Math.cos(A) * 48 * g.q).toFixed(2) + 'px,0) rotate(' + T[i] + 'deg)', 'important'); });
-if (tx) tx.style.transform = 'translate(-50%,calc(-50% + ' + oy.toFixed(1) + 'px))';
+const dt = Math.min(50, t - (this._rgT || t)) / 1000; this._rgT = t; const calm = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+const H = st.clientHeight, h = cs[0].offsetHeight, p = Math.max(0, Math.min(1, -r.top / Math.max(1, r.height - vh))), d = Math.max(0, (vh - 154 - h) / 2);
+g.p = g.p === null || calm ? p : g.p + (p - g.p) * (1 - Math.exp(-dt / .09));
+g.d = g.d === null || calm ? d : g.d + (d - g.d) * (1 - Math.exp(-dt / .18));
+cs.forEach((e, i) => { const y = 100 + i * 14 + g.d, u = i ? Math.max(0, Math.min(1, (g.p - .04 - (i - 1) * .3) / .27)) : 1; e._rg = 1; e.style.setProperty('transform', 'translate3d(0,' + (H + 30 + (y - H - 30) * u).toFixed(2) + 'px,0)', 'important'); });
+if (tx) tx.style.transform = 'translateY(' + g.d.toFixed(1) + 'px)';
 this._rgF = requestAnimationFrame(this._ringGo);
 };
 this._ring = () => { if (!this._rgF) this._rgF = requestAnimationFrame(this._ringGo); };
@@ -733,7 +725,7 @@ const tagO = String(p.tag ?? 'Parola chiave');
 const btl = String(p.backTitle ?? 'Grande').startsWith('Grande');
 const grO = String(p.grow ?? 'Medio');
 const grow = grO.startsWith('No') ? 0 : grO.startsWith('Poco') ? 1.25 : grO.startsWith('Grande') ? -1 : 1.5;
-this._grow = grow !== 0;
+this._grow = grow !== 0 && !(typeof window !== 'undefined' && window.innerWidth <= 760); /* su telefono la carta si gira sul posto */
 const bo = String(p.back ?? 'Colore della parte del titolo');
 const bs = clamp(Number(p.bsize ?? 14.5), 11, 20);
 const cue = String(p.cue ?? 'Click to learn more').trim().replace(/^Click/, this._tq.matches ? 'Tap' : 'Click');
