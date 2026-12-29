@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>Values · fronte e retro (componente)</title>
-<script src="./support.js?v=17aa93f6"></script>
+<script src="./support.js?v=5b6e20d4"></script>
 </head>
 <body>
 <x-dc>
@@ -172,27 +172,18 @@ body[data-dc-editor-on]:not([data-dc-editor-tool="interact"]) .vr .rl{transform:
 /* telefono · scelta di Marta 29/12: il mazzo. Carte 5:7 larghe quanto lo schermo; scorrendo ognuna sale dritta e copre la precedente, di cui resta il bordo colorato (14 px). Al tocco la carta si gira sul posto. Supera il cerchio del 24/12 */
 .vr .vr-c{display:none}
 @media (max-width:760px){
-.vr{--rw:min(56vw,250px,calc((var(--mb-h,100svh) - 330px) / 1.4))}
-html[data-vp="2"] .vr{--rw:min(52vw,230px,calc((var(--mb-h,100svh) - 330px) / 1.4))}
-html[data-vp="3"] .vr{--rw:min(31vw,150px)}
+.vr{--rw:min(60vw,270px,calc((var(--mb-h,100svh) - 250px) / 1.4))}
 .vr .stage-wrap{height:340svh !important;margin:0 0 40px}
-html[data-vp="3"] .vr .stage-wrap{height:260svh !important}
 .vr .stage{position:sticky;top:0;height:100vh;height:100lvh;overflow:visible;padding:0}
 .vr .lane{position:absolute;inset:0;transform:none !important;perspective:none;z-index:2;overflow:clip}
 .vr .lane > .card{position:absolute;left:0;top:0;width:var(--rw);height:calc(var(--rw) * 1.4);margin:calc(var(--rw) * -.7) 0 0 calc(var(--rw) / -2);translate:none !important;rotate:none !important;opacity:1 !important;visibility:visible !important;transition:none !important;will-change:transform}
 .vr .lane > .card:nth-of-type(n+9){display:none}
+.vr .lane .fc-b .bx.bx{font-size:13px;line-height:1.3}
 .vr .c-hit{-webkit-tap-highlight-color:transparent}
 .vr .sbar.sbar{display:none}
-.vr .vr-c{display:flex;justify-content:space-between;align-items:baseline;position:absolute;left:16px;right:16px;top:64px;z-index:3;pointer-events:none;white-space:nowrap}
+.vr .vr-c{display:flex;flex-direction:column;align-items:center;gap:7px;position:absolute;left:0;right:0;top:0;z-index:3;pointer-events:none;white-space:nowrap}
 .vr .vr-c .lb{font-size:13px}
 .vr .vr-c b{font-size:24px;line-height:1;font-weight:450;letter-spacing:-.025em;color:var(--fg)}
-html[data-vp="1"] .vr .lane > .card{pointer-events:none}
-html[data-vp="1"] .vr .vr-c .lb{display:none}
-html[data-vp="2"] .vr .vr-c{flex-direction:column;right:auto;gap:8px}
-html[data-vp="3"] .vr .vr-c{left:0;right:0;top:0;flex-direction:column;align-items:center;gap:7px}
-html[data-vp="3"] .vr .vr-c .lb{font-size:11px}
-.vr .vr-t{position:absolute;left:16px;right:16px;top:0;z-index:3;font-size:16px;line-height:1.32;font-weight:500;letter-spacing:-.01em;color:var(--fg);pointer-events:none}
-.vr .vr-t p{position:absolute;left:0;right:0;top:0;margin:0;opacity:0;text-wrap:pretty}
 }
 
 /* Home · Values fronte e retro: la sezione resta a tutta larghezza; niente riga di chiusura */
@@ -322,34 +313,25 @@ this._onStore = (e) => { if (!e || !e.key || e.key === 'mm-value-icon-sets' || e
 window.addEventListener('storage', this._onStore);
 window.addEventListener('focus', this._onStore);
 /* telefono (29/12, scelta di Marta): il mazzo. Lo schermo resta fermo per due schermate e le carte salgono con lo scroll, con un filo di morbidezza. Si muovono solo le quattro carte, senza ridisegnare il componente */
-this._rg = { p: null, c: null, a: 0 };
+this._rg = { p: null, d: null, k: 0, s: null, l: 0, o: 0 };
 this._ringGo = (t) => {
 this._rgF = 0; const w = this._wrap, st = this._stageEl, ln = this._lane, g = this._rg; if (this._dead || !w || !st || !ln) return;
-const V = document.documentElement.getAttribute('data-vp') || '1', cs = [...ln.children].filter((e) => e.classList.contains('card')).slice(0, 8), tx = st.querySelector('.vr-c');
-if (window.innerWidth > 760) return;
+const cs = [...ln.children].filter((e) => e.classList.contains('card')).slice(0, 8), tx = st.querySelector('.vr-c');
+if (window.innerWidth > 760) { cs.forEach((e) => { if (e._rg) { ['transform', 'z-index', 'pointer-events'].forEach((x) => e.style.removeProperty(x)); e._rg = 0; } }); if (tx) tx.style.transform = ''; g.p = g.d = null; return; }
 const r = w.getBoundingClientRect(), vh = window.innerHeight, W = st.clientWidth; if (cs.length < 8 || r.bottom < -80 || r.top > vh + 80) { this._rgT = 0; return; }
-const dt = Math.min(50, t - (this._rgT || t)) / 1000; this._rgT = t; const open = !!this.state.fx;
-const cw = cs[0].offsetWidth, h = cs[0].offsetHeight, p = Math.max(0, Math.min(1, -r.top / Math.max(1, r.height - vh))), c = (47 + vh) / 2;
-if (g.p === null) g.p = p; else if (!open) g.p += (p - g.p) * (1 - Math.exp(-dt / .13));
-g.c = g.c === null ? c : g.c + (c - g.c) * (1 - Math.exp(-dt / .18));
-const D = 180 / Math.PI, put = (e, x, y, a, z) => { e._rg = 1; e.style.setProperty('z-index', String(z), 'important'); e.style.setProperty('transform', 'translate3d(' + x.toFixed(2) + 'px,' + y.toFixed(2) + 'px,0) rotate(' + a.toFixed(2) + 'deg)', 'important'); };
-/* 1 e 2: a scatti morbidi, una carta alla volta */
-const q = Math.max(0, Math.min(3, (g.p - .05) / .9 * 3)), k = Math.floor(q), f = Math.max(0, Math.min(1, (q - k - .2) / .6)), s = k + f * f * (3 - 2 * f), rel = (i) => ((i - s + 4) % 8 + 8) % 8 - 4;
-if (V === '1') {
-const Ra = W * 1.9, stp = 2 * Math.asin((cw + 14) / 2 / Ra), top = 112 + h / 2 + Math.max(0, (vh - 330 - h) / 3);
-cs.forEach((e, i) => { const d = rel(i), A = d * stp; put(e, W / 2 + Math.sin(A) * Ra, top + (1 - Math.cos(A)) * Ra, A * D, 20 - Math.round(Math.abs(d) * 2)); });
-let tt = st.querySelector('.vr-t'); if (!tt) { tt = document.createElement('div'); tt.className = 'vr-t'; cs.slice(0, 4).forEach((e) => { const o = document.createElement('p'); o.textContent = e.querySelector('.fc-b .bx').textContent; tt.appendChild(o); }); st.appendChild(tt); }
-tt.style.transform = 'translateY(' + (top + (1 - Math.cos(stp)) * Ra + h / 2 * Math.cos(stp) + cw / 2 * Math.sin(stp) + 22).toFixed(1) + 'px)';
-[...tt.children].forEach((o, i) => { o.style.opacity = Math.max(0, 1 - Math.abs(i - s) * 2.6).toFixed(3); });
-} else if (V === '2') {
-const Ra = W * 1.05, stp = 2 * Math.asin((h + 14) / 2 / Ra), cx = W * .5 + Ra + W * .04;
-cs.forEach((e, i) => { const d = rel(i), A = d * stp; put(e, cx - Math.cos(A) * Ra, g.c + 10 + Math.sin(A) * Ra, -A * D, 20 - Math.round(Math.abs(d) * 2)); });
-} else {
-if (!open) g.a = (g.a + 5 * dt) % 360;
-const Ra = Math.min(W * .45, (vh - 60) / 2 - h * .45);
-cs.forEach((e, i) => { const A = (g.a + g.p * 200 + i * 45) / D; put(e, W / 2 + Math.sin(A) * Ra, g.c - Math.cos(A) * Ra, A * D, i + 1); });
-if (tx) tx.style.transform = 'translateY(calc(' + g.c.toFixed(1) + 'px - 50%))';
-}
+const dt = Math.min(50, t - (this._rgT || t)) / 1000; this._rgT = t; const calm = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+const cw = cs[0].offsetWidth, h = cs[0].offsetHeight, p = Math.max(0, Math.min(1, -r.top / Math.max(1, r.height - vh)));
+if (g.p === null || calm) g.p = p; else if (!this.state.fx) g.p += (p - g.p) * (1 - Math.exp(-dt / .13));
+/* una carta alla volta: si ferma su ognuna, poi passa alla successiva; se lo scroll si ferma a meta', la carta piu' vicina si raddrizza da sola */
+const q = Math.max(0, Math.min(3, (g.p - .05) / .9 * 3)), k = Math.floor(q), f = Math.max(0, Math.min(1, (q - k - .2) / .6)), go = k + f * f * (3 - 2 * f);
+if (Math.abs(p - g.l) > .0004) { g.l = p; g.o = t; }
+const to = t - g.o > 140 ? Math.round(go) : go; g.s = g.s === null || calm ? to : g.s + (to - g.s) * (1 - Math.exp(-dt / (to === go ? .06 : .2)));
+const s = g.s, n = Math.round(s);
+if (n !== g.k) { g.k = n; if ((this.state.flip || []).length) this.setState({ flip: [] }); }
+const R = W * 1.9, a = 2 * Math.asin((cw + 14) / 2 / R), lo = (1 - Math.cos(a)) * R + h / 2 * Math.cos(a) + cw / 2 * Math.sin(a), all = h / 2 + lo + 24 + 46, d = 47 + Math.max(16, (vh - 47 - all) / 2) + h / 2;
+g.d = g.d === null || calm ? d : g.d + (d - g.d) * (1 - Math.exp(-dt / .18)); g.c = g.d;
+cs.forEach((e, i) => { const x = ((i - s + 4) % 8 + 8) % 8 - 4, A = x * a; e._rg = 1; e.style.setProperty('z-index', String(20 - Math.round(Math.abs(x) * 2)), 'important'); e.style.pointerEvents = Math.abs(x) < .4 ? '' : 'none'; e.style.setProperty('transform', 'translate3d(' + (W / 2 + Math.sin(A) * R).toFixed(2) + 'px,' + (g.d + (1 - Math.cos(A)) * R).toFixed(2) + 'px,0) rotate(' + (A * 180 / Math.PI).toFixed(2) + 'deg)', 'important'); });
+if (tx) tx.style.transform = 'translateY(' + (g.d + lo + 24).toFixed(1) + 'px)';
 this._rgF = requestAnimationFrame(this._ringGo);
 };
 this._ring = () => { if (!this._rgF) this._rgF = requestAnimationFrame(this._ringGo); };
@@ -749,7 +731,7 @@ const tagO = String(p.tag ?? 'Parola chiave');
 const btl = String(p.backTitle ?? 'Grande').startsWith('Grande');
 const grO = String(p.grow ?? 'Medio');
 const grow = grO.startsWith('No') ? 0 : grO.startsWith('Poco') ? 1.25 : grO.startsWith('Grande') ? -1 : 1.5;
-this._grow = grow !== 0;
+this._grow = grow !== 0 && !(typeof window !== 'undefined' && window.innerWidth <= 760 && document.documentElement.getAttribute('data-vp') !== 'b'); /* su telefono la carta si gira sul posto */
 const bo = String(p.back ?? 'Colore della parte del titolo');
 const bs = clamp(Number(p.bsize ?? 14.5), 11, 20);
 const cue = String(p.cue ?? 'Click to learn more').trim().replace(/^Click/, this._tq.matches ? 'Tap' : 'Click');

@@ -20,9 +20,9 @@
 <meta name="robots" content="noindex">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <style>/* 28/12: la pagina si mostra solo quando menu, regole telefono e animazioni sono pronti (Motion mette data-mm-on); al massimo dopo 6 secondi */@keyframes mb-wait{from{visibility:hidden}to{visibility:visible}}html:not([data-mm-on]) body{animation:mb-wait .01s linear 6s both}html:not([data-mm-on]) body [data-k-main]{animation:none!important}@media (max-width:760px){html:root body :is(.nav-links,.nav .ck,.mm-ck):not(#t1):not(#t2):not(#t3):not(#t4):not(#t5):not(#t6){display:none!important}}</style>
-<script src="./support.js?v=17aa93f6"></script>
-<script>(function(){var v=new URLSearchParams(location.search).get('v');if(!/^[123]$/.test(v||''))v='1';document.documentElement.setAttribute('data-vp',v);
-addEventListener('load',function(){var b=document.createElement('div');b.style.cssText='position:fixed;left:50%;bottom:14px;transform:translateX(-50%);z-index:99999;display:flex;gap:4px;background:#111;padding:4px;font:600 13px/1 Aspekta,system-ui';[['1','1 · Arco'],['2','2 · Di lato'],['3','3 · Intera']].forEach(function(x){var a=document.createElement('a');a.href='?v='+x[0];a.textContent=x[1];a.style.cssText='padding:12px 13px;text-decoration:none;white-space:nowrap;'+(x[0]===v?'background:#fff;color:#111':'color:#fff');b.appendChild(a)});document.body.appendChild(b);
+<script src="./support.js?v=5b6e20d4"></script>
+<script>(function(){var v=new URLSearchParams(location.search).get('v');if(!/^[ab]$/.test(v||''))v='a';document.documentElement.setAttribute('data-vp',v);
+addEventListener('load',function(){var b=document.createElement('div');b.style.cssText='position:fixed;left:50%;bottom:14px;transform:translateX(-50%);z-index:99999;display:flex;gap:4px;background:#111;padding:4px;font:600 13px/1 Aspekta,system-ui';[['a','A · Sul posto'],['b','B · Viene avanti']].forEach(function(x){var a=document.createElement('a');a.href='?v='+x[0];a.textContent=x[1];a.style.cssText='padding:12px 13px;text-decoration:none;white-space:nowrap;'+(x[0]===v?'background:#fff;color:#111':'color:#fff');b.appendChild(a)});document.body.appendChild(b);
 var n=0,t=setInterval(function(){var w=document.querySelector('.vr .stage-wrap');if(w&&document.documentElement.hasAttribute('data-mm-on')||n++>40){clearInterval(t);if(w)setTimeout(function(){scrollTo(0,w.getBoundingClientRect().top+scrollY+10)},700)}},150)})})()</script></head>
 <body>
 <x-dc>
