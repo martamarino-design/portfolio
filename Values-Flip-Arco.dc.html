@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>Values · fronte e retro (componente)</title>
-<script src="./support.js?v=5b6e20d4"></script>
+<script src="./support.js?v=90ac3be8"></script>
 </head>
 <body>
 <x-dc>
@@ -169,20 +169,19 @@ body[data-dc-editor-on]:not([data-dc-editor-tool="interact"]) .vr .rl{transform:
 @media (prefers-reduced-motion:reduce){.vr *{transition:none !important}.vr .rl{transform:none !important}}
 
 @media (min-width:761px) and (max-width:1400px) and (hover:none) and (pointer:coarse){.vr .stage{height:max(100lvh,var(--mb-max,0px))}.vr .sbar{bottom:calc(16px + var(--mb-dif,0px))}}
-/* telefono · scelta di Marta 29/12: il mazzo. Carte 5:7 larghe quanto lo schermo; scorrendo ognuna sale dritta e copre la precedente, di cui resta il bordo colorato (14 px). Al tocco la carta si gira sul posto. Supera il cerchio del 24/12 */
+/* telefono · scelta di Marta 29/12, ore 13: la ruota ad arco del computer. Una carta al centro, due inclinate ai lati; «Values» e «Tap a card» sotto; al tocco la carta si gira sul posto e sul retro c'e' il testo. Supera cerchio e mazzo */
 .vr .vr-c{display:none}
 @media (max-width:760px){
-.vr{--rw:min(calc(100vw - 32px),420px,calc((var(--mb-h,100svh) - 154px) / 1.4))}
-.vr .stage-wrap{height:300svh !important;margin:0 0 40px}
+.vr{--rw:min(60vw,270px,calc((var(--mb-h,100svh) - 250px) / 1.4))}
+.vr .stage-wrap{height:340svh !important;margin:0 0 40px}
 .vr .stage{position:sticky;top:0;height:100vh;height:100lvh;overflow:visible;padding:0}
-.vr .lane{position:absolute;inset:0;transform:none !important;perspective:none;z-index:2}
-.vr .lane > .card{position:absolute;left:50%;top:0;width:var(--rw);height:calc(var(--rw) * 1.4);margin:0 0 0 calc(var(--rw) / -2);translate:none !important;rotate:none !important;opacity:1 !important;visibility:visible !important;z-index:auto !important;transition:none !important;will-change:transform}
-.vr .lane > .card:nth-of-type(1){transform:translateY(100px)}
-.vr .lane > .card:nth-of-type(2),.vr .lane > .card:nth-of-type(3),.vr .lane > .card:nth-of-type(4){transform:translateY(calc(100lvh + 30px))}
-.vr .lane > .card:nth-of-type(n+5){display:none}
+.vr .lane{position:absolute;inset:0;transform:none !important;perspective:none;z-index:2;overflow:clip}
+.vr .lane > .card{position:absolute;left:0;top:0;width:var(--rw);height:calc(var(--rw) * 1.4);margin:calc(var(--rw) * -.7) 0 0 calc(var(--rw) / -2);translate:none !important;rotate:none !important;opacity:1 !important;visibility:visible !important;transition:none !important;will-change:transform}
+.vr .lane > .card:nth-of-type(n+9){display:none}
+.vr .lane .fc-b .bx.bx{font-size:13px;line-height:1.3}
 .vr .c-hit{-webkit-tap-highlight-color:transparent}
 .vr .sbar.sbar{display:none}
-.vr .vr-c{display:flex;justify-content:space-between;align-items:baseline;position:absolute;left:16px;right:16px;top:64px;z-index:1;pointer-events:none;white-space:nowrap}
+.vr .vr-c{display:flex;flex-direction:column;align-items:center;gap:7px;position:absolute;left:0;right:0;top:0;z-index:3;pointer-events:none;white-space:nowrap}
 .vr .vr-c .lb{font-size:13px}
 .vr .vr-c b{font-size:24px;line-height:1;font-weight:450;letter-spacing:-.025em;color:var(--fg)}
 }
@@ -313,19 +312,26 @@ this._loadIcons();
 this._onStore = (e) => { if (!e || !e.key || e.key === 'mm-value-icon-sets' || e.key === 'mm-flip-iconset') this._loadIcons(); if (!e || !e.key || e.key === 'mm-exp-flipcards-mie') this._initStore(); };
 window.addEventListener('storage', this._onStore);
 window.addEventListener('focus', this._onStore);
-/* telefono (29/12, scelta di Marta): il mazzo. Lo schermo resta fermo per due schermate e le carte salgono con lo scroll, con un filo di morbidezza. Si muovono solo le quattro carte, senza ridisegnare il componente */
-this._rg = { p: null, d: null };
+/* telefono (29/12, scelta di Marta): la ruota ad arco. Lo schermo resta fermo e la ruota gira con lo scroll. Si muovono solo le carte, senza ridisegnare il componente */
+this._rg = { p: null, d: null, k: 0, s: null, l: 0, o: 0 };
 this._ringGo = (t) => {
 this._rgF = 0; const w = this._wrap, st = this._stageEl, ln = this._lane, g = this._rg; if (this._dead || !w || !st || !ln) return;
-const cs = [...ln.children].filter((e) => e.classList.contains('card')).slice(0, 4), tx = st.querySelector('.vr-c');
-if (window.innerWidth > 760) { cs.forEach((e) => { if (e._rg) { e.style.removeProperty('transform'); e._rg = 0; } }); if (tx) tx.style.transform = ''; g.p = g.d = null; return; }
-const r = w.getBoundingClientRect(), vh = window.innerHeight; if (cs.length < 4 || r.bottom < -80 || r.top > vh + 80) { this._rgT = 0; return; }
+const cs = [...ln.children].filter((e) => e.classList.contains('card')).slice(0, 8), tx = st.querySelector('.vr-c');
+if (window.innerWidth > 760) { cs.forEach((e) => { if (e._rg) { ['transform', 'z-index', 'pointer-events'].forEach((x) => e.style.removeProperty(x)); e._rg = 0; } }); if (tx) tx.style.transform = ''; g.p = g.d = null; return; }
+const r = w.getBoundingClientRect(), vh = window.innerHeight, W = st.clientWidth; if (cs.length < 8 || r.bottom < -80 || r.top > vh + 80) { this._rgT = 0; return; }
 const dt = Math.min(50, t - (this._rgT || t)) / 1000; this._rgT = t; const calm = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-const H = st.clientHeight, h = cs[0].offsetHeight, p = Math.max(0, Math.min(1, -r.top / Math.max(1, r.height - vh))), d = Math.max(0, (vh - 154 - h) / 2);
-g.p = g.p === null || calm ? p : g.p + (p - g.p) * (1 - Math.exp(-dt / .09));
-g.d = g.d === null || calm ? d : g.d + (d - g.d) * (1 - Math.exp(-dt / .18));
-cs.forEach((e, i) => { const y = 100 + i * 14 + g.d, u = i ? Math.max(0, Math.min(1, (g.p - .04 - (i - 1) * .3) / .27)) : 1; e._rg = 1; e.style.setProperty('transform', 'translate3d(0,' + (H + 30 + (y - H - 30) * u).toFixed(2) + 'px,0)', 'important'); });
-if (tx) tx.style.transform = 'translateY(' + g.d.toFixed(1) + 'px)';
+const cw = cs[0].offsetWidth, h = cs[0].offsetHeight, p = Math.max(0, Math.min(1, -r.top / Math.max(1, r.height - vh)));
+if (g.p === null || calm) g.p = p; else if (!this.state.fx) g.p += (p - g.p) * (1 - Math.exp(-dt / .13));
+/* una carta alla volta: si ferma su ognuna, poi passa alla successiva; se lo scroll si ferma a meta', la carta piu' vicina si raddrizza da sola */
+const q = Math.max(0, Math.min(3, (g.p - .05) / .9 * 3)), k = Math.floor(q), f = Math.max(0, Math.min(1, (q - k - .2) / .6)), go = k + f * f * (3 - 2 * f);
+if (Math.abs(p - g.l) > .0004) { g.l = p; g.o = t; }
+const to = t - g.o > 140 ? Math.round(go) : go; g.s = g.s === null || calm ? to : g.s + (to - g.s) * (1 - Math.exp(-dt / (to === go ? .06 : .2)));
+const s = g.s, n = Math.round(s);
+if (n !== g.k) { g.k = n; if ((this.state.flip || []).length) this.setState({ flip: [] }); }
+const R = W * 1.3, a = 2 * Math.asin((cw + 14) / 2 / R), lo = h / 2 + 48, all = h / 2 + lo + 46, d = 47 + Math.max(16, (vh - 47 - all) / 2) + h / 2;
+g.d = g.d === null || calm ? d : g.d + (d - g.d) * (1 - Math.exp(-dt / .18)); g.c = g.d;
+cs.forEach((e, i) => { const x = ((i - s + 4) % 8 + 8) % 8 - 4, A = x * a; e._rg = 1; e.style.setProperty('z-index', String(20 - Math.round(Math.abs(x) * 2)), 'important'); e.style.pointerEvents = Math.abs(x) < .4 ? '' : 'none'; e.style.setProperty('transform', 'translate3d(' + (W / 2 + Math.sin(A) * R).toFixed(2) + 'px,' + (g.d + (1 - Math.cos(A)) * R).toFixed(2) + 'px,0) rotate(' + (A * 180 / Math.PI).toFixed(2) + 'deg)', 'important'); });
+if (tx) tx.style.transform = 'translateY(' + (g.d + lo).toFixed(1) + 'px)';
 this._rgF = requestAnimationFrame(this._ringGo);
 };
 this._ring = () => { if (!this._rgF) this._rgF = requestAnimationFrame(this._ringGo); };
