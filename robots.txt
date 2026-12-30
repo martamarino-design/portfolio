@@ -1,21 +1,4 @@
-# fino al lancio: solo le anteprime dei link. Al lancio: Allow / per tutti e riga Sitemap
-User-agent: facebookexternalhit
-Allow: /
-
-User-agent: WhatsApp
-Allow: /
-
-User-agent: LinkedInBot
-Allow: /
-
-User-agent: Twitterbot
-Allow: /
-
-User-agent: TelegramBot
-Allow: /
-
-User-agent: Slackbot
-Allow: /
-
 User-agent: *
-Disallow: /
+Allow: /
+
+Sitemap: https://martamarino.xyz/sitemap.xml
