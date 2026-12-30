@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>Motion · animazioni di tutte le pagine</title>
-<script src="./support.js?v=86b0c859"></script>
+<script src="./support.js?v=056d4a57"></script>
 </head>
 <body>
 <x-dc>
@@ -51,7 +51,7 @@ class Component extends DCLogic {
     this._was = this._edit(); this._mo = new MutationObserver(() => { const e = this._edit(); if (e !== this._was) { this._was = e; this._again(); } }); this._mo.observe(document.body, { attributes: true, attributeFilter: ['data-dc-editor-on', 'data-dc-editor-tool'] });
     this._onP = () => this._reset(); window.addEventListener('beforeprint', this._onP); this._rmF = () => this._again(); if (this._rm.addEventListener) this._rm.addEventListener('change', this._rmF);
     this._onC = () => [60, 360, 680].forEach((d) => setTimeout(() => { if (!this._dead) this._onS(); }, d)); /* le tendine spostano le righe senza scroll */ document.addEventListener('click', this._onC); document.addEventListener('load', this._onS, true); document.addEventListener('error', this._onS, true);
-    const go = () => { if (!this._dead) { if (window.__mmBal) window.__mmBal(); this._ready = true; this._check(); this._par(); } };
+    const go = () => { if (!this._dead) { this._ready = true; this._check(); this._par(); } };
     Promise.race([document.fonts ? document.fonts.load('450 45px "Aspekta"') : 0, new Promise((r) => setTimeout(r, 900))]).then(go, go);
   }
   componentWillUnmount() { this._dead = true; this._mo && this._mo.disconnect(); window.removeEventListener('beforeprint', this._onP); document.removeEventListener('click', this._onC); document.removeEventListener('load', this._onS, true); document.removeEventListener('error', this._onS, true); if (this._rm.removeEventListener) this._rm.removeEventListener('change', this._rmF); this._reset(); window.removeEventListener('scroll', this._onS); window.removeEventListener('resize', this._onS); window.removeEventListener('wheel', this._onW); cancelAnimationFrame(this._wf); }
