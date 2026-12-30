@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>Mobile · menu e regole per telefono di tutte le pagine</title>
-<script src="./support.js?v=4a4dd655"></script>
+<script src="./support.js?v=f0dd8a84"></script>
 </head>
 <body>
 <x-dc>
@@ -339,8 +339,27 @@ html:root body .ap .az-wr > .az-p:not(#t1):not(#t2):not(#t3):not(#t4):not(#t5):n
 }
 @media (prefers-reduced-motion:reduce){.mb,.mb.on{transition:none}}
 @media (max-width:760px) and (prefers-reduced-motion:reduce){.mb,.mb.on{transition:none}}
+
+/* 30/12, scelte di Marta. Telefono: titoli di What I do e Approach a 20, riga sotto l'ultima voce, See all works a 16 px dalla galleria, rientro di About a un quarto */
+@media (max-width:760px){
+html:root body .svl .sl-t:not(#y0):not(#y1):not(#y2):not(#y3):not(#y4):not(#y5):not(#y6):not(#y7):not(#y8):not(#y9):not(#y10):not(#y11):not(#y12):not(#y13):not(#y14):not(#y15):not(#y16):not(#y17):not(#y18):not(#y19):not(#y20):not(#y21):not(#y22):not(#y23),html:root body .svl .sl-t:not(#y0):not(#y1):not(#y2):not(#y3):not(#y4):not(#y5):not(#y6):not(#y7):not(#y8):not(#y9):not(#y10):not(#y11):not(#y12):not(#y13):not(#y14):not(#y15):not(#y16):not(#y17):not(#y18):not(#y19):not(#y20):not(#y21):not(#y22):not(#y23) *,html:root body .az-wr .az-h:not(#y0):not(#y1):not(#y2):not(#y3):not(#y4):not(#y5):not(#y6):not(#y7):not(#y8):not(#y9):not(#y10):not(#y11):not(#y12):not(#y13):not(#y14):not(#y15):not(#y16):not(#y17):not(#y18):not(#y19):not(#y20):not(#y21):not(#y22):not(#y23),html:root body .az-wr .az-h:not(#y0):not(#y1):not(#y2):not(#y3):not(#y4):not(#y5):not(#y6):not(#y7):not(#y8):not(#y9):not(#y10):not(#y11):not(#y12):not(#y13):not(#y14):not(#y15):not(#y16):not(#y17):not(#y18):not(#y19):not(#y20):not(#y21):not(#y22):not(#y23) *{font-size:20px!important;line-height:1.15!important}
+html:root body .svl .sl-row:last-of-type:not(#y0):not(#y1):not(#y2):not(#y3):not(#y4):not(#y5):not(#y6):not(#y7):not(#y8):not(#y9):not(#y10):not(#y11):not(#y12):not(#y13):not(#y14):not(#y15):not(#y16):not(#y17):not(#y18):not(#y19):not(#y20):not(#y21):not(#y22):not(#y23)::after{display:block!important}
+html:root body .svl:not(#y0):not(#y1):not(#y2):not(#y3):not(#y4):not(#y5):not(#y6):not(#y7):not(#y8):not(#y9):not(#y10):not(#y11):not(#y12):not(#y13):not(#y14):not(#y15):not(#y16):not(#y17):not(#y18):not(#y19):not(#y20):not(#y21):not(#y22):not(#y23){min-height:var(--sl-mh,0px)!important}
+html:root body .mw .mw-h:not(#y0):not(#y1):not(#y2):not(#y3):not(#y4):not(#y5):not(#y6):not(#y7):not(#y8):not(#y9):not(#y10):not(#y11):not(#y12):not(#y13):not(#y14):not(#y15):not(#y16):not(#y17):not(#y18):not(#y19):not(#y20):not(#y21):not(#y22):not(#y23){margin-bottom:3px!important}
+html:root body .mn .mn-hd .ab-p:not(#y0):not(#y1):not(#y2):not(#y3):not(#y4):not(#y5):not(#y6):not(#y7):not(#y8):not(#y9):not(#y10):not(#y11):not(#y12):not(#y13):not(#y14):not(#y15):not(#y16):not(#y17):not(#y18):not(#y19):not(#y20):not(#y21):not(#y22):not(#y23){text-indent:25%!important}
+html:root body .mn .mn-hd .ab-p:not(#y0):not(#y1):not(#y2):not(#y3):not(#y4):not(#y5):not(#y6):not(#y7):not(#y8):not(#y9):not(#y10):not(#y11):not(#y12):not(#y13):not(#y14):not(#y15):not(#y16):not(#y17):not(#y18):not(#y19):not(#y20):not(#y21):not(#y22):not(#y23) span[style*="nowrap"]{white-space:normal!important}
+}
+/* telefono in orizzontale: non c'e' ancora una versione, si invita a girarlo */
+.mb-r{display:none}
+@media (orientation:landscape) and (max-height:500px) and (max-width:1000px) and (hover:none) and (pointer:coarse){
+.mb-r{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:28px;position:fixed;inset:0;height:100vh;height:100dvh;z-index:2147483000;background:#fff;color:#111;touch-action:none;text-align:center;box-sizing:border-box;padding:16px;font-family:"Aspekta",system-ui,-apple-system,"Segoe UI",sans-serif}
+.mb-r svg{display:block;width:min(46vw,392px);height:auto;fill:currentColor}
+.mb-r p{margin:0;font-size:16px;line-height:1.3;font-weight:500;letter-spacing:-.01em}
+.mb-r p span{display:block;color:#767676}
+}
 </style>
 </helmet>
+<div class="mb-r" role="status"><svg viewBox="0 0 392 100" aria-hidden="true"><path d="M0 0h7v100H0zM93 0h7v100h-7zM0 0h7.83l46.09 100h-7.84zM92.17 0H100L53.92 100h-7.84zM292 0h7v100h-7zM385 0h7v100h-7zM292 0h7.83l46.09 100h-7.84zM384.17 0H392l-46.08 100h-7.84zM116 46.75h160v6.5H116z"></path></svg><p>Please rotate your phone<span>This site is designed for portrait view.</span></p></div>
 <button type="button" class="mb-b" data-k-nav="1" ref="{{bRef}}" onClick="{{toggle}}" onKeyDown="{{key}}" aria-expanded="{{exp}}" aria-controls="mb-menu">{{label}}</button>
 <div class="{{cls}}" id="mb-menu" ref="{{mRef}}" role="dialog" aria-modal="true" aria-label="Menu" onKeyDown="{{key}}">
 <a class="mb-m" href="./" onClick="{{shut}}" aria-label="Marta Marino, home"><svg viewBox="0 0 392 100" aria-hidden="true"><path d="M0 0H14.73V100H0Z M85.27 0H100V100H85.27Z M0 0H16.47L58.24 100H41.76Z M83.53 0H100L58.24 100H41.76Z M116 43.15H276V56.85H116Z M292 0H306.73V100H292Z M377.27 0H392V100H377.27Z M292 0H308.47L350.24 100H333.76Z M375.53 0H392L350.24 100H333.76Z"></path></svg></a>
@@ -387,6 +406,10 @@ class Component extends DCLogic {
         if (p.length + b.length < 26) l.nodeValue = a + '\u00a0' + b + l.nodeValue.slice(t.length);
       });
     };
+    /* telefono girato e poi raddrizzato: si torna al punto di lettura */
+    this._lq = window.matchMedia('(orientation:landscape) and (max-height:500px) and (max-width:1000px) and (hover:none) and (pointer:coarse)');
+    this._py = () => { if (window.innerWidth <= 760 && !this._lq.matches && !this._ld) this._yy = window.scrollY; };
+    this._lf = () => { clearTimeout(this._lt); this._ld = true; if (this._lq.matches) return; const y = this._yy || 0, go = () => window.scrollTo({ top: y, behavior: 'instant' }); requestAnimationFrame(go); this._lt = setTimeout(() => { go(); this._ld = false; }, 450); };
     this._rs = () => { this._vh(); this._ink(); if (this.state.open && !this._on()) this._set(false); };
     this._tq = window.matchMedia('(min-width:761px) and (max-width:1400px) and (hover:none) and (pointer:coarse)');
     this._on = () => window.innerWidth <= 760 || this._tq.matches;
@@ -429,14 +452,26 @@ class Component extends DCLogic {
       if (o) this._ry = window.scrollY; c.toggle('tb-rm', o); window.scrollTo({ top: o ? 0 : this._ry || 0, behavior: 'instant' }); this._ink();
     };
   }
+  /* telefono: la frase di About si stringe quanto basta perche' l'ultima riga non resti corta */
+  _bal() {
+    const e = document.querySelector('.mn .mn-hd .ab-p'); if (!e || e.querySelector('br')) return; if (window.innerWidth > 760) { e.style.removeProperty('padding-right'); return; }
+    const W = [...e.querySelectorAll('.w')].filter((w) => w.getClientRects().length); if (W.length < 8) return; const full = e.parentElement.clientWidth; let best = null;
+    for (let p = 0; p <= full * .22; p += 3) {
+      e.style.setProperty('padding-right', p + 'px', 'important'); const L = []; let t = -1e9;
+      W.forEach((w) => { const r = w.getClientRects()[0]; if (r.top - t > 12) { L.push([r.left, r.right]); t = r.top; } else L[L.length - 1][1] = r.right; });
+      const w = L.map((l) => l[1] - l[0]), m = Math.max(...w.slice(1)), z = w[w.length - 1] / m, body = w.slice(1, -1), low = Math.min(...body) / m, sc = (z < .6 ? (0.6 - z) * 6 : 0) + (1 - low) + Math.max(0, L.length - 8) * .5 + p / full * .3;
+      if (!best || sc < best[0] - .001) best = [sc, p];
+    }
+    e.style.setProperty('padding-right', best[1] + 'px', 'important');
+  }
   _time() { try { return new Intl.DateTimeFormat('en-GB', { hour: '2-digit', minute: '2-digit', timeZone: 'Europe/Rome' }).format(new Date()); } catch (e) { return ''; } }
   _set(v) {
     if (v === this.state.open) return;
     this.setState({ open: v, time: this._time() }, this._ink); document.documentElement.classList.toggle('mb-lock', v);
     if (!v && this._be && this._me && this._me.contains(document.activeElement)) this._be.focus({ preventScroll: true });
   }
-  componentDidMount() { this._vh(); this._wd(); this._ink(); window.addEventListener('scroll', this._ink, { passive: true }); this._it = setInterval(this._ink, 600); this._rmO = new MutationObserver(this._rmo); this._rmO.observe(document.body, { subtree: true, attributes: true, attributeFilter: ['class'] }); this._wt = [250, 1200, 3000].map((d) => setTimeout(this._wd, d)); if (window.visualViewport) window.visualViewport.addEventListener('resize', this._vh); window.addEventListener('resize', this._rs); this._i = setInterval(() => { if (this.state.open) this.setState({ time: this._time() }); }, 20000); this._ps = () => this._set(false); window.addEventListener('pageshow', this._ps); }
-  componentWillUnmount() { window.removeEventListener('scroll', this._ink); clearInterval(this._it); clearTimeout(this._iw); this._rmO.disconnect(); document.documentElement.classList.remove('tb-rm'); window.removeEventListener('resize', this._rs); if (window.visualViewport) window.visualViewport.removeEventListener('resize', this._vh); if (this._pb) this._pb.remove(); window.removeEventListener('pageshow', this._ps); clearInterval(this._i); this._wt.forEach(clearTimeout); document.documentElement.classList.remove('mb-lock'); }
+  componentDidMount() { window.__mmBal = () => this._bal(); window.addEventListener('resize', window.__mmBal); window.addEventListener('scroll', this._py, { passive: true }); if (this._lq.addEventListener) this._lq.addEventListener('change', this._lf); this._vh(); this._wd(); this._ink(); window.addEventListener('scroll', this._ink, { passive: true }); this._it = setInterval(this._ink, 600); this._rmO = new MutationObserver(this._rmo); this._rmO.observe(document.body, { subtree: true, attributes: true, attributeFilter: ['class'] }); this._wt = [250, 1200, 3000].map((d) => setTimeout(this._wd, d)); if (window.visualViewport) window.visualViewport.addEventListener('resize', this._vh); window.addEventListener('resize', this._rs); this._i = setInterval(() => { if (this.state.open) this.setState({ time: this._time() }); }, 20000); this._ps = () => this._set(false); window.addEventListener('pageshow', this._ps); }
+  componentWillUnmount() { window.removeEventListener('scroll', this._py); if (this._lq.removeEventListener) this._lq.removeEventListener('change', this._lf); clearTimeout(this._lt); window.removeEventListener('scroll', this._ink); clearInterval(this._it); clearTimeout(this._iw); this._rmO.disconnect(); document.documentElement.classList.remove('tb-rm'); window.removeEventListener('resize', this._rs); if (window.visualViewport) window.visualViewport.removeEventListener('resize', this._vh); if (this._pb) this._pb.remove(); window.removeEventListener('pageshow', this._ps); clearInterval(this._i); this._wt.forEach(clearTimeout); document.documentElement.classList.remove('mb-lock'); }
   renderVals() {
     const o = this.state.open, g = String((this.props || {}).page || '');
     const c = (n) => (n === g ? 'is' : '');

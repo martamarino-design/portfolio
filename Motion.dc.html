@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>Motion · animazioni di tutte le pagine</title>
-<script src="./support.js?v=4a4dd655"></script>
+<script src="./support.js?v=f0dd8a84"></script>
 </head>
 <body>
 <x-dc>
@@ -50,8 +50,8 @@ class Component extends DCLogic {
     this._collect(true);
     this._was = this._edit(); this._mo = new MutationObserver(() => { const e = this._edit(); if (e !== this._was) { this._was = e; this._again(); } }); this._mo.observe(document.body, { attributes: true, attributeFilter: ['data-dc-editor-on', 'data-dc-editor-tool'] });
     this._onP = () => this._reset(); window.addEventListener('beforeprint', this._onP); this._rmF = () => this._again(); if (this._rm.addEventListener) this._rm.addEventListener('change', this._rmF);
-    this._onC = () => setTimeout(() => { if (!this._dead) this._onS(); }, 60); document.addEventListener('click', this._onC); document.addEventListener('load', this._onS, true); document.addEventListener('error', this._onS, true);
-    const go = () => { if (!this._dead) { this._ready = true; this._check(); this._par(); } };
+    this._onC = () => [60, 360, 680].forEach((d) => setTimeout(() => { if (!this._dead) this._onS(); }, d)); /* le tendine spostano le righe senza scroll */ document.addEventListener('click', this._onC); document.addEventListener('load', this._onS, true); document.addEventListener('error', this._onS, true);
+    const go = () => { if (!this._dead) { if (window.__mmBal) window.__mmBal(); this._ready = true; this._check(); this._par(); } };
     Promise.race([document.fonts ? document.fonts.load('450 45px "Aspekta"') : 0, new Promise((r) => setTimeout(r, 900))]).then(go, go);
   }
   componentWillUnmount() { this._dead = true; this._mo && this._mo.disconnect(); window.removeEventListener('beforeprint', this._onP); document.removeEventListener('click', this._onC); document.removeEventListener('load', this._onS, true); document.removeEventListener('error', this._onS, true); if (this._rm.removeEventListener) this._rm.removeEventListener('change', this._rmF); this._reset(); window.removeEventListener('scroll', this._onS); window.removeEventListener('resize', this._onS); window.removeEventListener('wheel', this._onW); cancelAnimationFrame(this._wf); }
@@ -104,7 +104,7 @@ class Component extends DCLogic {
     /* Home: la linea tra le due M */
     main.querySelectorAll('.mm-slot .mm-d').forEach((e) => { if (vis(e)) add(e, 'line', { dash: true }); });
     /* l'ultima riga non ha linea: non va nemmeno disegnata */
-    main.querySelectorAll('.sl-row').forEach((e) => { const q = getComputedStyle(e, '::after'); if (vis(e) && q.display !== 'none' && q.content !== 'none' && e.nextElementSibling) add(e, 'row', { col: getComputedStyle(e, '::after').backgroundColor, side: 'bottom', ps: true }); });
+    main.querySelectorAll('.sl-row').forEach((e) => { const q = getComputedStyle(e, '::after'); if (vis(e) && q.display !== 'none' && q.content !== 'none' && (e.nextElementSibling || this._small())) add(e, 'row', { col: getComputedStyle(e, '::after').backgroundColor, side: 'bottom', ps: true }); });
     if (S.img !== 'no') main.querySelectorAll('.mw-vp').forEach((e) => { if (vis(e)) add(e, 'img', { p: 0 }); });
     /* immagini e video */
     const seen = new Set();
@@ -119,6 +119,8 @@ class Component extends DCLogic {
     /* schemi disegnati: si scopre il riquadro, l'animazione interna resta la sua */
     main.querySelectorAll('figure').forEach((f) => { if (!f.closest('.np,.val,.mm') && vis(f) && f.getBoundingClientRect().height > 80 && ![...seen].some((x) => f.contains(x) || x.contains(f))) { seen.add(f); add(f, 'img', { p: 0 }); } });
     main.querySelectorAll('.np .strip').forEach((e) => { if (S.img !== 'no') add(e, 'img', { p: 0 }); });
+    /* telefono: in apertura di Home il monogramma, la riga e i due link partono insieme, senza aspettare lo scroll */
+    if (this._small()) U.forEach((u) => { if (u.el.closest('.hero') && u.el.matches('.hero-row a,.rule,.mm-d')) u.now = true; });
     U.forEach((u) => this._hide(u)); this._first = true;
   }
   _hide(u) {
@@ -150,14 +152,14 @@ class Component extends DCLogic {
       }
       const need = u.t === 'img' ? Math.min(vh * 0.16, r.height * 0.4) : u.t === 'line' || u.t === 'row' ? vh * (slow ? 0.14 : 0.06) : vh * (slow ? 0.15 : 0.09);
       /* prima schermata: cio' che si vede gia' per intero parte subito, anche se e' in fondo */
-      if (((this._first || u.w0) && (r.bottom <= vh + 1 || (u.t === 'img' && r.top < vh - 24))) || vh - (u.side === 'bottom' ? r.bottom : r.top) >= need) { u.r = r; now.push(u); }
+      if ((u.now && r.top < vh + 200) || ((this._first || u.w0) && (r.bottom <= vh + 1 || (u.t === 'img' && r.top < vh - 24))) || vh - (u.side === 'bottom' ? r.bottom : r.top) >= need) { u.r = r; now.push(u); }
     });
     const Y = (u) => (u.side === 'bottom' ? u.r.bottom : u.r.top); now.sort((a, b) => Y(a) - Y(b) || a.r.left - b.r.left);
     this._first = false; let li = 0, im = 0;
     if (now.some((u) => u.t === 'line' || u.t === 'row')) this._lt = T;
     /* se una linea e' appena partita, il testo le lascia il tempo di farsi vedere */
     const wait = Math.max(110, W - (T - (this._lt || -1e9)));
-    now.forEach((u) => { const x = u.t === 'img' ? im++ * 90 : u.t === 'line' ? 0 : u.t === 'row' ? li++ * 60 : wait + (u.dl || 0) + (u.el.closest('.mrows') ? Math.max(0, li - 1) * 60 : 0); this._play(u, Math.min(x, slow ? 900 : 420)); });
+    now.forEach((u) => { const x = u.now ? 0 : u.t === 'img' ? im++ * 90 : u.t === 'line' ? 0 : u.t === 'row' ? li++ * 60 : wait + (u.dl || 0) + (u.el.closest('.mrows') ? Math.max(0, li - 1) * 60 : 0); this._play(u, Math.min(x, slow ? 900 : 420)); });
   }
   _play(u, dl) {
     u.st = 2; const k = this._k(), E = 'cubic-bezier(.22,.61,.36,1)', el = u.el, m = this._small() ? 0.8 : 1;
