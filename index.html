@@ -20,7 +20,7 @@
 
 <link rel="icon" href="favicon-48.png" sizes="48x48" type="image/png"><link rel="icon" href="favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="apple-touch-icon.png">
 <style>/* 28/12: la pagina si mostra solo quando menu, regole telefono e animazioni sono pronti (Motion mette data-mm-on); al massimo dopo 6 secondi */@keyframes mb-wait{from{visibility:hidden}to{visibility:visible}}html:not([data-mm-on]) body{animation:mb-wait .01s linear 6s both}html:not([data-mm-on]) body [data-k-main]{animation:none!important}@media (max-width:760px){html:root body :is(.nav-links,.nav .ck,.mm-ck):not(#t1):not(#t2):not(#t3):not(#t4):not(#t5):not(#t6){display:none!important}}</style>
-<script src="./support.js?v=dff81245"></script>
+<script src="./support.js?v=597a74a8"></script>
 </head>
 <body>
 <x-dc>
@@ -981,7 +981,7 @@ html:root body .gq .gq-a .gq-t:not(#y0):not(#y1):not(#y2):not(#y3):not(#y4):not(
 <sc-for list="{{projects}}" as="p" hint-placeholder-count="4">
 <a href="{{p.href}}" class="wk" aria-label="{{p.aria}}">
 <span class="wk-m"><img src="{{p.img}}" alt="{{p.alt}}" style="object-position: {{p.pos}};" loading="lazy"><span class="wk-h" aria-hidden="true"><span class="wk-ht">{{p.title}}</span><span class="wk-hl"></span><span class="wk-hd">{{p.d1}}<br>{{p.d2}}</span><span class="wk-hy">{{p.year}}</span></span></span>
-<span class="wk-c"><span class="wk-t">{{p.title}}</span><span class="wk-d">{{p.d1}}<br>{{p.d2}}</span><sc-if value="{{curOff}}" hint-placeholder-val="{{ true }}"><span class="wk-s hk"><span class="ic" data-i="go" aria-hidden="true"><span><i>→</i><i>→</i></span></span>See more</span></sc-if><sc-if value="{{curOnV}}" hint-placeholder-val="{{ false }}"><span class="wk-y">{{p.year}}</span></sc-if></span>
+<span class="wk-c"><span class="wk-t">{{p.title}}</span><span class="wk-d">{{p.d1}}, {{p.d2}}</span><sc-if value="{{curOff}}" hint-placeholder-val="{{ true }}"><span class="wk-s hk"><span class="ic" data-i="go" aria-hidden="true"><span><i>→</i><i>→</i></span></span>See more</span></sc-if><sc-if value="{{curOnV}}" hint-placeholder-val="{{ false }}"><span class="wk-y">{{p.year}}</span></sc-if></span>
 </a>
 </sc-for>
 </div>
@@ -1845,10 +1845,10 @@ hout: () => { if (this.state.hov !== -1) this.setState({ hov: -1 }); }
 }));
 
 const P = [
-{ title: "Còr: a Material System", href: './cor.html', img: 'assets/cor-campaign-poster-wall-1600.webp', pos: '50% 45%', alt: "A person holding the Fallo col còr! workshop poster in front of a brick wall", d1: 'Material Research', d2: 'Circular Design', year: '2026' },
-{ title: "Non Sedia", href: './non-sedia.html', img: 'assets/non-sedia-walking.webp', pos: '50% 50%', alt: "A woman walking past Non Sedia, with a white shirt on the backrest", d1: 'Furniture Design', d2: 'Product Design', year: '2024' },
-{ title: "Kiwipedia", href: './kiwipedia.html', img: 'assets/kiwipedia-cover-1600.webp', pos: '50% 50%', alt: "Three Kiwipedia boxes floating among cards, pawns and kiwifruit", d1: 'Packaging Design', d2: 'Product-service Design', year: '2023' },
-{ title: "Humans being Hum(ai)ns", href: './humans.html', img: 'assets/humans-installation-1600.webp', pos: '50% 50%', alt: "The Humans being Hum(ai)ns installation: perforated panel, turntable and two hands holding a photograph", d1: 'Art Direction', d2: 'Storytelling', year: '2024–2025' }
+{ title: "Còr: a Material System", href: './cor.html', img: 'assets/cor-campaign-poster-wall-1600.webp', pos: '50% 45%', alt: "A person holding the Fallo col còr! workshop poster in front of a brick wall", d1: 'Material', d2: 'Research', year: '2026' },
+{ title: "Non Sedia", href: './non-sedia.html', img: 'assets/non-sedia-walking.webp', pos: '50% 50%', alt: "A woman walking past Non Sedia, with a white shirt on the backrest", d1: 'Furniture', d2: 'Product', year: '2024' },
+{ title: "Kiwipedia", href: './kiwipedia.html', img: 'assets/kiwipedia-cover-1600.webp', pos: '50% 50%', alt: "Three Kiwipedia boxes floating among cards, pawns and kiwifruit", d1: 'Packaging', d2: 'Service', year: '2023' },
+{ title: "Humans being Hum(ai)ns", href: './humans.html', img: 'assets/humans-installation-1600.webp', pos: '50% 50%', alt: "The Humans being Hum(ai)ns installation: perforated panel, turntable and two hands holding a photograph", d1: 'Art Direction', d2: 'Interaction', year: '2024–2025' }
 ].map((p) => ({ ...p, aria: p.title + ', ' + p.d1 + ', ' + p.d2 }));
 
 
