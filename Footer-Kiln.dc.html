@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>Footer · Kiln, scritta che si ingrossa e forme dietro</title>
-<script src="./support.js?v=55af90db"></script>
+<script src="./support.js?v=48a7eabe"></script>
 </head>
 <body>
 <x-dc>
@@ -123,6 +123,9 @@ html.k-nonav [data-k-nav]{opacity:0 !important;visibility:hidden !important;tran
 .k-airy .k-c10 li+li{margin-top:0}
 .k-airy .k-c10 .k-lk{font-size:min(13px,3.45vw);line-height:1.2;padding:14px 0;margin:-14px 0}
 .k-lk .k-m{display:inline}.k-lk .k-d{display:none}
+/* simboli che si accendono al tocco (2/1/2027) */
+.k-zone{cursor:pointer;-webkit-tap-highlight-color:transparent}
+.k-ft{-webkit-tap-highlight-color:transparent}
 .k-airy.k-ft .k-zone{flex:0 0 auto;min-height:calc((100vw - 32px) / 66 * 15 + 44px)}
 .k-root .k-bar{font-size:11px}
 .k-top .k-c1 :is(.k-h1,.k-h2){font-size:var(--mf,25px);line-height:1.15}
@@ -542,9 +545,23 @@ class Component extends DCLogic {
     if (!m) { this._light(-1); return; }
     if (m === 'scroll') { this._lit = undefined; this._byScroll(); return; }
     if (this._lit === undefined || this._lit < 0) this._light(m === 'auto' ? 0 : -1);
-    this._ci2 = setInterval(() => { if (this._vis && !document.hidden && !this._reduced() && (m === 'auto' || this._s >= 0.98)) this._light(((this._lit === undefined ? -1 : this._lit) + 1) % 4); }, Math.max(1, Number(this._p().mEvery) || 2.5) * 1000);
+    this._ci2 = setInterval(() => { if (!this._held() && this._vis && !document.hidden && !this._reduced() && (m === 'auto' || this._s >= 0.98)) { const l = this._lit >= 0 ? this._lit : this._nx >= 0 ? this._nx : -1; this._nx = -1; this._light((l + 1) % 4); } }, Math.max(1, Number(this._p().mEvery) || 2.5) * 1000);
   }
-  _byScroll() { const m = this._colMode(), s = this._s; if ((m === 'scroll' || m === 'both') && (m === 'scroll' || s < 0.98)) this._light(s < 0.3 ? -1 : Math.min(3, Math.floor((s - 0.3) / 0.65 * 4))); }
+  /* telefono (2/1/2027, scelta di Marta): il simbolo toccato si riempie di colori misti partendo dal dito e resta acceso. Uno solo alla volta: toccandone un altro il primo si spegne, ritoccandolo si spegne. Il giro automatico aspetta, e riprende quando si spegne o si lascia il footer */
+  _tap(x, y) {
+    const G = this._G; if (!G || !this._colMode() || this._W > 760 || G.two || G.one) return;
+    const w = 15 * G.S * G.p; if (y < G.y - 14 || y > G.y + w + 14) return;
+    const k = G.at.findIndex((a) => x >= G.x + a * G.p - G.S * G.p && x <= G.x + a * G.p + w + G.S * G.p); if (k < 0) return;
+    if (this._hold === k) { this._hold = -1; this._light(-1); this._nx = k; this._ck2 = ''; this._turnLoop(); return; }
+    const n = G.cols * G.rows; if (!this._rc || this._rc.length !== n) this._rc = Float32Array.from({ length: n }, () => Math.random());
+    let mx = 1; const d = [];
+    for (let i = 0; i < n; i++) if (this._v[i] && this._si[i] === k) { const q = i % G.cols, r = (i - q) / G.cols, u = Math.hypot(G.x + (q + G.c0 + 0.5) * G.p - x, G.y + (r + G.r0 + 0.5) * G.p - y); d.push(i, u); if (u > mx) mx = u; }
+    for (let j = 0; j < d.length; j += 2) this._rc[d[j]] = d[j + 1] / mx * 0.8 + Math.random() * 0.19;
+    this._sd = this._sd || [0, 0, 0, 0]; this._sd[k] += 977; if (this._sl) this._sl[k] = 0;
+    this._hold = k; this._lit = undefined; this._light(k);
+  }
+  _held() { return this._hold >= 0; }
+  _byScroll() { const m = this._colMode(), s = this._s; if (this._held()) { if (s >= 0.3) return; this._hold = -1; } if ((m === 'scroll' || m === 'both') && (m === 'scroll' || s < 0.98)) this._light(s < 0.3 ? -1 : Math.min(3, Math.floor((s - 0.3) / 0.65 * 4))); }
   _levels() {
     const a = this._sl = this._sl || [0, 0, 0, 0], b = this._sT || [0, 0, 0, 0]; let busy = false;
     for (let q = 0; q < 4; q++) if (a[q] !== b[q]) { a[q] = this._reduced() ? b[q] : a[q] < b[q] ? Math.min(b[q], a[q] + 0.03) : Math.max(b[q], a[q] - 0.03); busy = true; }
@@ -652,7 +669,7 @@ class Component extends DCLogic {
     const inSym = !dim && String(p.curBg).indexOf('Solo') === 0;
     for (let r = 0; r < G.rows; r++) for (let q = 0; q < G.cols; q++) {
       const i = r * G.cols + q, x = G.x + (q + G.c0 + 0.5) * G.p, y = G.y + (r + G.r0 + 0.5) * G.p, v = this._mk[i] ? 0 : this._v[i];
-      if (v && lv && this._rc[i] < lv[this._si[i]]) { const col = this._mixc(c, i); const Q = MX[col] = MX[col] || new Path2D(); Q.moveTo(x + rad, y); Q.arc(x, y, rad, 0, 7); continue; }
+      if (v && lv && this._rc[i] < lv[this._si[i]]) { const col = this._mixc(c, i + (this._sd ? this._sd[this._si[i]] : 0)); const Q = MX[col] = MX[col] || new Path2D(); Q.moveTo(x + rad, y); Q.arc(x, y, rad, 0, 7); continue; }
       P[v].moveTo(x + rad, y); P[v].arc(x, y, rad, 0, 7);
       if (this._hv[i] > 0 && !this._mt[i] && (inSym ? v > 0 : v === 0) && (back || !this._mw[i])) glow.push(x, y, this._hv[i], i);
     }
@@ -884,7 +901,7 @@ class Component extends DCLogic {
       const p = this._p();
       if (e.target.closest('a,button,.k-wd')) return;
       if (window.getSelection && String(window.getSelection())) return;
-      if (this._G) return;
+      if (this._G) { const r = ft.getBoundingClientRect(); this._tap((e.clientX - r.left) / r.width * this._W, (e.clientY - r.top) / r.height * this._H); return; }
       if (p.turn !== false && this._ck !== 'none') { this._idx = (this._idx + 1) % 4; this._tgt = this._comp(this._ck, this._idx); this._kick(); }
     });
     wd.addEventListener('pointermove', (e) => { if (e.pointerType !== 'touch') this._lens(e); });
