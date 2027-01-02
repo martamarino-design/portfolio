@@ -20,14 +20,14 @@
 
 <link rel="icon" href="favicon-48.png" sizes="48x48" type="image/png"><link rel="icon" href="favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="apple-touch-icon.png">
 <style>/* 28/12: la pagina si mostra solo quando menu, regole telefono e animazioni sono pronti (Motion mette data-mm-on); al massimo dopo 6 secondi */@keyframes mb-wait{from{visibility:hidden}to{visibility:visible}}html:not([data-mm-on]) body{animation:mb-wait .01s linear 6s both}html:not([data-mm-on]) body [data-k-main]{animation:none!important}@media (max-width:760px){html:root body :is(.nav-links,.nav .ck,.mm-ck):not(#t1):not(#t2):not(#t3):not(#t4):not(#t5):not(#t6){display:none!important}}</style>
-<script src="./support.js?v=c87c651f"></script>
+<script src="./support.js?v=dff81245"></script>
 </head>
 <body>
 <x-dc>
 <helmet>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin=""><link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@300;400;500&amp;family=Geist+Mono:wght@300..700&amp;family=JetBrains+Mono:wght@300..700&amp;display=swap" rel="stylesheet">
 <style>
-@font-face{font-family:"Aspekta";src:url("assets/ab6eacf3d025c34affbfc7bc610ade43.woff2") format("woff2");font-weight:50 1000;font-style:normal;font-display:swap}
+@font-face{font-family:"Aspekta";src:url("assets/font-aspekta.woff2") format("woff2");font-weight:50 1000;font-style:normal;font-display:swap}
 body{margin:0;background:#ffffff;color:#111111;font-family:"Aspekta",system-ui,-apple-system,"Segoe UI",sans-serif;font-weight:400;-webkit-font-smoothing:antialiased}
 a{color:inherit;text-decoration:none}
 a:hover{color:inherit}
@@ -1336,13 +1336,13 @@ html:root body .ic[data-i="play"] i{font-size:.8em}
 <section class="sec mn" id="about" data-tone="{{tnAb}}" aria-label="About" data-pf="{{mnPf}}">
 <div class="{{mnScrCls}}">
 <div class="mn-hd"><sc-if value="{{mnLab}}" hint-placeholder-val="{{ true }}"><h2 class="sl lb hk">About</h2></sc-if>
-<div class="ab-pw" style="{{mnPwS}}"><p class="ab-p" ref="{{abPRef}}" style="line-height: 1.12"><span class="w">As</span> <span class="w">a</span> <span class="w">designer,<sup>(01)</sup></span> <span class="w">with</span> <span class="w">a</span> <span class="w">photographer’s</span> <span class="w">habit<sup>(02)</sup></span> <span class="w">of</span> <span class="w">looking</span> <span class="w">carefully,</span> <span class="w">I</span> <span class="w">notice</span> <span class="w">the</span> <span class="w">small</span> <span class="w">gestures</span> <span class="w">and</span> <span class="w">everyday</span> <span class="w">rituals</span> <span class="w">that</span> <span class="w">often</span> <span class="w">go</span> <span class="w">unnoticed.</span> <span class="w w2">That</span> <span class="w w2">attention</span> <span class="w w2">stays</span> <span class="w w2">with</span> <span class="w w2">me</span> <span class="w w2">through</span> <span class="w w2">a</span> <span class="w w2">project,<sup>(03)</sup></span> <span class="w w2">from</span> <span class="w w2">first</span> <span class="w w2">observation</span> <span style="white-space: nowrap"><span class="w w2">to</span> <span class="w w2">final</span> <span class="w w2">detail.<sup>(04)</sup></span></span></p><sc-if value="{{rt2}}" hint-placeholder-val="{{ false }}"><figure class="rt rt-p" aria-hidden="true" onClick="{{rtTap}}"><span class="rt-i"><img src="assets/4affda8bb4adc2055376528731b55cbc.webp" alt="" draggable="false"></span></figure></sc-if></div></div>
+<div class="ab-pw" style="{{mnPwS}}"><p class="ab-p" ref="{{abPRef}}" style="line-height: 1.12"><span class="w">As</span> <span class="w">a</span> <span class="w">designer,<sup>(01)</sup></span> <span class="w">with</span> <span class="w">a</span> <span class="w">photographer’s</span> <span class="w">habit<sup>(02)</sup></span> <span class="w">of</span> <span class="w">looking</span> <span class="w">carefully,</span> <span class="w">I</span> <span class="w">notice</span> <span class="w">the</span> <span class="w">small</span> <span class="w">gestures</span> <span class="w">and</span> <span class="w">everyday</span> <span class="w">rituals</span> <span class="w">that</span> <span class="w">often</span> <span class="w">go</span> <span class="w">unnoticed.</span> <span class="w w2">That</span> <span class="w w2">attention</span> <span class="w w2">stays</span> <span class="w w2">with</span> <span class="w w2">me</span> <span class="w w2">through</span> <span class="w w2">a</span> <span class="w w2">project,<sup>(03)</sup></span> <span class="w w2">from</span> <span class="w w2">first</span> <span class="w w2">observation</span> <span style="white-space: nowrap"><span class="w w2">to</span> <span class="w w2">final</span> <span class="w w2">detail.<sup>(04)</sup></span></span></p><sc-if value="{{rt2}}" hint-placeholder-val="{{ false }}"><figure class="rt rt-p" aria-hidden="true" onClick="{{rtTap}}"><span class="rt-i"><img src="assets/about-portrait.webp" alt="" draggable="false"></span></figure></sc-if></div></div>
 <sc-if value="{{mnInfoAbove}}" hint-placeholder-val="{{ false }}"><div class="mn-babove"><div class="g12 mn-info">
 <div class="mn-ic"><p class="mn-il">Contact</p><a href="mailto:martamarino.design@gmail.com" class="hk"><span class="ic" data-i="ext" aria-hidden="true"><span><i>↗</i><i>↗</i></span></span><span class="ul">E-mail</span><span class="sr"> (martamarino.design@gmail.com)</span></a><a href="https://www.linkedin.com/in/marta-marino-401014255/" class="hk" target="_blank" rel="noopener"><span class="ic" data-i="ext" aria-hidden="true"><span><i>↗</i><i>↗</i></span></span><span class="ul">LinkedIn</span><span class="sr"> (opens in a new tab)</span></a></div>
 <div class="mn-ic"><p class="mn-il">Based in</p><p>Milan, Italy</p><p>Happy to travel</p></div>
 <div class="mn-ic"><p class="mn-il">Open to work with</p><p>Design studios</p><p>R&amp;D teams</p><p>Community-led spaces</p></div>
 <div class="mn-ic"><p class="mn-il">Education</p><p>MSc Integrated Product Design</p><p>Politecnico di Milano</p><p>Erasmus+, ENSCI–Les Ateliers</p></div>
-</div></div></sc-if><sc-if value="{{mnPfBig}}" hint-placeholder-val="{{ false }}"><div class="mn-big"><sc-if value="{{mnCap}}" hint-placeholder-val="{{ false }}"><div class="g12 mn-bcap"><p class="mn-lb">(Marta Marino)</p><p class="mn-lb mn-bc7">An observer by habit, a maker by choice.</p></div></sc-if><figure class="pf mn-bf" style="{{mnBfS}}"><img src="assets/f41d06c72499950a0f153cd326f4fdfb.webp" alt="Portrait of Marta Marino" draggable="false"></figure><sc-if value="{{mnInfoSide}}" hint-placeholder-val="{{ false }}"><div class="mn-bside" style="{{mnBsS}}"><div class="mn-bsw" ref="{{mnBsRef}}"><div class="mn-bst"><div class="g12 mn-info">
+</div></div></sc-if><sc-if value="{{mnPfBig}}" hint-placeholder-val="{{ false }}"><div class="mn-big"><sc-if value="{{mnCap}}" hint-placeholder-val="{{ false }}"><div class="g12 mn-bcap"><p class="mn-lb">(Marta Marino)</p><p class="mn-lb mn-bc7">An observer by habit, a maker by choice.</p></div></sc-if><figure class="pf mn-bf" style="{{mnBfS}}"><img src="assets/about-portrait-1000.webp" alt="Portrait of Marta Marino" draggable="false"></figure><sc-if value="{{mnInfoSide}}" hint-placeholder-val="{{ false }}"><div class="mn-bside" style="{{mnBsS}}"><div class="mn-bsw" ref="{{mnBsRef}}"><div class="mn-bst"><div class="g12 mn-info">
 <div class="mn-ic"><p class="mn-il">Contact</p><a href="mailto:martamarino.design@gmail.com" class="hk"><span class="ic" data-i="ext" aria-hidden="true"><span><i>↗</i><i>↗</i></span></span><span class="ul">E-mail</span><span class="sr"> (martamarino.design@gmail.com)</span></a><a href="https://www.linkedin.com/in/marta-marino-401014255/" class="hk" target="_blank" rel="noopener"><span class="ic" data-i="ext" aria-hidden="true"><span><i>↗</i><i>↗</i></span></span><span class="ul">LinkedIn</span><span class="sr"> (opens in a new tab)</span></a></div>
 <div class="mn-ic"><p class="mn-il">Based in</p><p>Milan, Italy</p><p>Happy to travel</p></div>
 <div class="mn-ic"><p class="mn-il">Open to work with</p><p>Design studios</p><p>R&amp;D teams</p><p>Community-led spaces</p></div>
@@ -1360,9 +1360,9 @@ html:root body .ic[data-i="play"] i{font-size:.8em}
 <div class="mn-ic"><p class="mn-il">Open to work with</p><p style="text-transform: none">Design studios</p><p style="text-transform: none">R&amp;D teams</p><p style="text-transform: none">Community-led spaces</p></div>
 <div class="mn-ic"><p class="mn-il">Education</p><p style="text-transform: none">MSc Integrated Product Design</p><p style="text-transform: none">Politecnico di Milano</p><p style="text-transform: none">Erasmus+, ENSCI–Les Ateliers</p></div>
 </div></div>
-<sc-if value="{{mnPfSm}}" hint-placeholder-val="{{ true }}"><div class="g12 mn-pr" ref="{{mnPrRef}}" style="margin-bottom: 0px"><figure class="pf mn-pf"><img src="assets/f41d06c72499950a0f153cd326f4fdfb.webp" alt="Portrait of Marta Marino" draggable="false"></figure><sc-if value="{{mnCap}}" hint-placeholder-val="{{ false }}"><p class="mn-fc">An observer by habit, a maker by choice.</p></sc-if></div></sc-if><sc-if value="{{mnSmMid}}" hint-placeholder-val="{{ false }}"><div class="mn-sp"></div></sc-if>
+<sc-if value="{{mnPfSm}}" hint-placeholder-val="{{ true }}"><div class="g12 mn-pr" ref="{{mnPrRef}}" style="margin-bottom: 0px"><figure class="pf mn-pf"><img src="assets/about-portrait-1000.webp" alt="Portrait of Marta Marino" draggable="false"></figure><sc-if value="{{mnCap}}" hint-placeholder-val="{{ false }}"><p class="mn-fc">An observer by habit, a maker by choice.</p></sc-if></div></sc-if><sc-if value="{{mnSmMid}}" hint-placeholder-val="{{ false }}"><div class="mn-sp"></div></sc-if>
 <div class="g12 mn-end">
-<sc-if value="{{mnPfCtr}}" hint-placeholder-val="{{ false }}"><div class="mn-cw"><figure class="pf mn-pf mn-pf-c"><img src="assets/f41d06c72499950a0f153cd326f4fdfb.webp" alt="Portrait of Marta Marino" draggable="false"></figure><sc-if value="{{mnCap}}" hint-placeholder-val="{{ false }}"><p class="mn-fc">An observer by habit, a maker by choice.</p></sc-if></div></sc-if>
+<sc-if value="{{mnPfCtr}}" hint-placeholder-val="{{ false }}"><div class="mn-cw"><figure class="pf mn-pf mn-pf-c"><img src="assets/about-portrait-1000.webp" alt="Portrait of Marta Marino" draggable="false"></figure><sc-if value="{{mnCap}}" hint-placeholder-val="{{ false }}"><p class="mn-fc">An observer by habit, a maker by choice.</p></sc-if></div></sc-if>
 <sc-if value="{{mnInfoBot}}" hint-placeholder-val="{{ true }}"><div class="mn-ib"></div></sc-if>
 <sc-if value="{{mnSolo}}" hint-placeholder-val="{{ false }}"><p class="mn-lb mn-b1">(Based in Milan, Italy)</p><a href="#contact" class="mn-lb mn-b2"><span class="ul">(Open to work)</span></a><a href="#bio" class="mn-lb mn-b3">(Scroll)</a></sc-if>
 </div>
@@ -1372,7 +1372,7 @@ html:root body .ic[data-i="play"] i{font-size:.8em}
 
 <section class="sec ab" id="bio" data-tone="{{tnAb}}" aria-label="Bio">
 <div class="g12 ab-b">
-<sc-if value="{{rt1}}" hint-placeholder-val="{{ false }}"><figure class="rt rt-m" aria-hidden="true" onClick="{{rtTap}}" style="grid-column: 4"><span class="rt-i"><img src="assets/4affda8bb4adc2055376528731b55cbc.webp" alt="" draggable="false"></span></figure></sc-if>
+<sc-if value="{{rt1}}" hint-placeholder-val="{{ false }}"><figure class="rt rt-m" aria-hidden="true" onClick="{{rtTap}}" style="grid-column: 4"><span class="rt-i"><img src="assets/about-portrait.webp" alt="" draggable="false"></span></figure></sc-if>
 <div class="ab-bt lb"><a href="./Marta-Marino-CV-2026.pdf" class="hk" download="Marta-Marino-CV-2026.pdf"><span class="ic" data-i="down" aria-hidden="true"><span><i>↓</i><i>↓</i></span></span><span class="ul">Download CV</span></a><a href="https://www.linkedin.com/in/marta-marino-401014255/" class="hk" target="_blank" rel="noopener"><span class="ic" data-i="ext" aria-hidden="true"><span><i>↗</i><i>↗</i></span></span><span class="ul">Let’s link</span><span class="sr"> (opens in a new tab)</span></a></div>
 <div class="ab-c ab-c1" style="grid-column: 7 / span 3"><p class="has-lb"><span class="bio-lb">{{bioLbTx}}</span><span style="color: var(--ink, #111111)">Product design is at the centre of my work. I graduated in Integrated Product Design from Politecnico di Milano in 2026, with an exchange at ENSCI–Les Ateliers in Paris.</span></p><p style="color: var(--ink, #111111)">Graphic design and art direction are also part of my practice, from visual identity and photography to editorial work. Street photography keeps my eye attentive to the everyday.</p></div>
 <div class="ab-c ab-c2" style="grid-column: 10 / span 3"><p style="color: var(--ink, #111111)">I work hands-on, moving between research, concept development and prototyping. I like to see things first-hand, understand the people involved and explore how objects fit into wider systems.</p><p style="color: var(--ink, #111111)">My experience as a research assistant at Cometa Lab and a teaching assistant for Elements of Design shaped my belief in design as something to share, question and learn through.</p></div>
@@ -2291,37 +2291,37 @@ this.setState({ mmDim: cur });
 } else if (!fadeOn && this._mmT) { clearInterval(this._mmT); this._mmT = null; }
 const dim = fadeOn ? (this.state.mmDim || [2, 6, 9, 13, 16, 19]) : [];
 const FILM = [
-['assets/92a492d2262ef119b661fbe436042d01.jpg', 'A woman in a mask in the light beside a shop shutter'],
-['assets/2ba268b7150c8f1112b15961488edf15.jpg', 'People by a lake on a sunny day'],
-['assets/5a587e6958eeac3330be3750329c57c7.jpg', 'Two people resting on a step in the sun'],
-['assets/005c60669b430aa156a3040ded703079.jpg', 'Black and white, two men talking on a cobbled street'],
-['assets/6bc061f4f30763a4728f5f9f22b791c2.jpg', 'A figure in a patch of light under a stone arch'],
-['assets/9e702488fdb4cd58ed5cf00b94e3ba81.jpg', 'Two people on a park bench beside a wheelchair'],
-['assets/41ffb44f624d3de2e002277b69812f5e.jpg', 'People relaxing in green chairs in a park'],
-['assets/ccc46c05d40eb71a9bacdc2b0cb962f3.jpg', 'A figure under a warm-coloured arcade'],
-['assets/9b684406f942001d193e6b14dcc01847.webp', 'Two men leaning against a stone pillar outside a pharmacy, next to a parked scooter'],
-['assets/92f763b628e99b55523ea4d2376691f3.webp', 'A man in a cap seen from behind, walking down a ramp by the water'],
-['assets/64acbbf069b8e37a9f69288a39c80985.webp', 'A woman walking out of the shade of a dark archway'],
-['assets/03285c831394dfed958e288addab39ee.webp', 'Black and white, two children on a square, one riding a small bicycle'],
-['assets/46907ca79773dc2db6f124c84e84d63c.webp', 'A man in a brown suit looking at his phone beside a red flagpole'],
-['assets/dbf9fe759e8bbfdff47b63727b16cdeb.webp', 'A gondolier in a straw hat seen from above, on green water']
+['assets/about-photo-kiosk-634.jpg', 'A woman in a mask in the light beside a shop shutter'],
+['assets/about-photo-lake-278.jpg', 'People by a lake on a sunny day'],
+['assets/about-photo-couple-336.jpg', 'Two people resting on a step in the sun'],
+['assets/about-photo-two-men-278.jpg', 'Black and white, two men talking on a cobbled street'],
+['assets/about-photo-arch-544.jpg', 'A figure in a patch of light under a stone arch'],
+['assets/about-photo-bench-630.jpg', 'Two people on a park bench beside a wheelchair'],
+['assets/about-photo-fountain-278.jpg', 'People relaxing in green chairs in a park'],
+['assets/about-photo-portico-278.jpg', 'A figure under a warm-coloured arcade'],
+['assets/about-photo-newsstand-640.webp', 'Two men leaning against a stone pillar outside a pharmacy, next to a parked scooter'],
+['assets/about-photo-seafront-424.webp', 'A man in a cap seen from behind, walking down a ramp by the water'],
+['assets/about-photo-night-walker-424.webp', 'A woman walking out of the shade of a dark archway'],
+['assets/about-photo-cyclist-424.webp', 'Black and white, two children on a square, one riding a small bicycle'],
+['assets/about-photo-red-pole-424.webp', 'A man in a brown suit looking at his phone beside a red flagpole'],
+['assets/about-photo-gondola-424.webp', 'A gondolier in a straw hat seen from above, on green water']
 ];
 /* foto grandi, si caricano solo al clic: file, larghezza, altezza (stesso ordine di FILM) */
 const BIG = [
-['assets/cfe71031da6971ba6f64eed462e47418.webp', 1800, 1192],
-['assets/23bb330daa3dff8d0b446fbf27a4ca6d.webp', 1192, 1800],
-['assets/bd3b809f7f8dde68351786924d32bcc5.webp', 1440, 1800],
-['assets/7706a5f7ee6807de3fd6aabe0b497595.webp', 1192, 1800],
-['assets/b44b954a541cfeae485b2ed0c20cf096.webp', 1800, 1391],
-['assets/853f348e638d032287a128837d81d397.webp', 1800, 1200],
-['assets/cb2196435818597a74521004c6e45218.webp', 1192, 1800],
-['assets/7a517f43c88b3ac1efb5ecf7a8f7ac38.webp', 1192, 1800],
-['assets/259e3e13b90c4db08466d50193cd500c.webp', 1800, 1192],
-['assets/7ca2e4eba1f01dd835093afa4a26811c.webp', 1192, 1800],
-['assets/90f49b8743cdbdac2ee185fb630ba64e.webp', 1192, 1800],
-['assets/05115e9c2ca97ea7c56a091d0adc1589.webp', 1192, 1800],
-['assets/13c86a65563c510412f9866b9618e1e6.webp', 1192, 1800],
-['assets/102ea7d7b9476414d9def8efaaae0d45.webp', 1192, 1800]
+['assets/about-photo-kiosk.webp', 1800, 1192],
+['assets/about-photo-lake.webp', 1192, 1800],
+['assets/about-photo-couple.webp', 1440, 1800],
+['assets/about-photo-two-men.webp', 1192, 1800],
+['assets/about-photo-arch.webp', 1800, 1391],
+['assets/about-photo-bench.webp', 1800, 1200],
+['assets/about-photo-fountain.webp', 1192, 1800],
+['assets/about-photo-portico.webp', 1192, 1800],
+['assets/about-photo-newsstand.webp', 1800, 1192],
+['assets/about-photo-seafront.webp', 1192, 1800],
+['assets/about-photo-night-walker.webp', 1192, 1800],
+['assets/about-photo-cyclist.webp', 1192, 1800],
+['assets/about-photo-red-pole.webp', 1192, 1800],
+['assets/about-photo-gondola.webp', 1192, 1800]
 ];
 const RAT = [634, 278, 336, 278, 544, 630, 278, 278, 634, 278, 278, 278, 278, 278];
 const pad = (x) => String(x).padStart(2, '0');
@@ -2403,22 +2403,22 @@ this._g3ToneF = on && !toneS.startsWith('Segue') ? (toneS.startsWith('Scuro') ? 
 const FILM = [
 ['assets/hold.svg', 278, 'A man at a café table on a sunny square'],
 ['assets/hold.svg', 336, 'Black and white, a woman hugging a child on a tram'],
-['assets/92a492d2262ef119b661fbe436042d01.jpg', 634, 'A woman in a mask in the light beside a shop shutter'],
-['assets/2ba268b7150c8f1112b15961488edf15.jpg', 278, 'People by a lake on a sunny day'],
+['assets/about-photo-kiosk-634.jpg', 634, 'A woman in a mask in the light beside a shop shutter'],
+['assets/about-photo-lake-278.jpg', 278, 'People by a lake on a sunny day'],
 ['assets/hold.svg', 630, 'An elderly man in a cap on a busy street'],
-['assets/5a587e6958eeac3330be3750329c57c7.jpg', 336, 'Two people resting on a step in the sun'],
-['assets/005c60669b430aa156a3040ded703079.jpg', 278, 'Black and white, two men talking on a cobbled street'],
+['assets/about-photo-couple-336.jpg', 336, 'Two people resting on a step in the sun'],
+['assets/about-photo-two-men-278.jpg', 278, 'Black and white, two men talking on a cobbled street'],
 ['assets/hold.svg', 336, 'Two people sunbathing below colourful seaside houses'],
-['assets/6bc061f4f30763a4728f5f9f22b791c2.jpg', 544, 'A figure in a patch of light under a stone arch'],
+['assets/about-photo-arch-544.jpg', 544, 'A figure in a patch of light under a stone arch'],
 ['assets/hold.svg', 278, 'A crowd marching with flags'],
-['assets/9e702488fdb4cd58ed5cf00b94e3ba81.jpg', 630, 'Two people on a park bench beside a wheelchair'],
+['assets/about-photo-bench-630.jpg', 630, 'Two people on a park bench beside a wheelchair'],
 ['assets/hold.svg', 278, 'Black and white, a man reading a newspaper at a café table'],
-['assets/41ffb44f624d3de2e002277b69812f5e.jpg', 278, 'People relaxing in green chairs in a park'],
+['assets/about-photo-fountain-278.jpg', 278, 'People relaxing in green chairs in a park'],
 ['assets/hold.svg', 336, 'A man in a beanie holding up a painting'],
 ['assets/hold.svg', 278, 'A crowd under a glass gallery arch'],
 ['assets/hold.svg', 336, 'A man at a table in a shaft of light'],
 ['assets/hold.svg', 278, 'An elderly man standing in a sunlit street'],
-['assets/ccc46c05d40eb71a9bacdc2b0cb962f3.jpg', 278, 'A figure under a warm-coloured arcade'],
+['assets/about-photo-portico-278.jpg', 278, 'A figure under a warm-coloured arcade'],
 ['assets/hold.svg', 278, 'A crowd with a red flag in a square'],
 ['assets/hold.svg', 278, 'People on a sunny city square']
 ];
@@ -3123,22 +3123,22 @@ const FR = frS.startsWith('Orig') ? null : (frS.startsWith('4:5') ? [4 / 5, 5 / 
 const FILM = [
 ['assets/hold.svg', 278, 'A man at a café table on a sunny square'],
 ['assets/hold.svg', 336, 'Black and white, a woman hugging a child on a tram'],
-['assets/92a492d2262ef119b661fbe436042d01.jpg', 634, 'A woman in a mask in the light beside a shop shutter'],
-['assets/2ba268b7150c8f1112b15961488edf15.jpg', 278, 'People by a lake on a sunny day'],
+['assets/about-photo-kiosk-634.jpg', 634, 'A woman in a mask in the light beside a shop shutter'],
+['assets/about-photo-lake-278.jpg', 278, 'People by a lake on a sunny day'],
 ['assets/hold.svg', 630, 'An elderly man in a cap on a busy street'],
-['assets/5a587e6958eeac3330be3750329c57c7.jpg', 336, 'Two people resting on a step in the sun'],
-['assets/005c60669b430aa156a3040ded703079.jpg', 278, 'Black and white, two men talking on a cobbled street'],
+['assets/about-photo-couple-336.jpg', 336, 'Two people resting on a step in the sun'],
+['assets/about-photo-two-men-278.jpg', 278, 'Black and white, two men talking on a cobbled street'],
 ['assets/hold.svg', 336, 'Two people sunbathing below colourful seaside houses'],
-['assets/6bc061f4f30763a4728f5f9f22b791c2.jpg', 544, 'A figure in a patch of light under a stone arch'],
+['assets/about-photo-arch-544.jpg', 544, 'A figure in a patch of light under a stone arch'],
 ['assets/hold.svg', 278, 'A crowd marching with flags'],
-['assets/9e702488fdb4cd58ed5cf00b94e3ba81.jpg', 630, 'Two people on a park bench beside a wheelchair'],
+['assets/about-photo-bench-630.jpg', 630, 'Two people on a park bench beside a wheelchair'],
 ['assets/hold.svg', 278, 'Black and white, a man reading a newspaper at a café table'],
-['assets/41ffb44f624d3de2e002277b69812f5e.jpg', 278, 'People relaxing in green chairs in a park'],
+['assets/about-photo-fountain-278.jpg', 278, 'People relaxing in green chairs in a park'],
 ['assets/hold.svg', 336, 'A man in a beanie holding up a painting'],
 ['assets/hold.svg', 278, 'A crowd under a glass gallery arch'],
 ['assets/hold.svg', 336, 'A man at a table in a shaft of light'],
 ['assets/hold.svg', 278, 'An elderly man standing in a sunlit street'],
-['assets/ccc46c05d40eb71a9bacdc2b0cb962f3.jpg', 278, 'A figure under a warm-coloured arcade'],
+['assets/about-photo-portico-278.jpg', 278, 'A figure under a warm-coloured arcade'],
 ['assets/hold.svg', 278, 'A crowd with a red flag in a square'],
 ['assets/hold.svg', 278, 'People on a sunny city square']
 ];
@@ -3199,7 +3199,7 @@ const pileOn = !pmS.startsWith('Nessun');
 const dg = pmS.startsWith('B');
 this._dragMode = dg && pileOn;
 const ctOn = (pr.pileContact ?? true) !== false;
-const IMG = { orto: ['assets/15455b084788d4670e1c53045ed9a52d.webp', 'Community gardening workshop'], mostra: ['assets/hold.svg', 'Talking with visitors next to Non Sedia'], dis: ['assets/a44393485c6e58210d7bfc97b28a3f0d.jpg', 'Technical drawings and a 3D-printed prototype'], jin: ['assets/c61c12a507a32454193538f56c3ac25b.jpg', 'Jingold play, a printed board game'] };
+const IMG = { orto: ['assets/growy-community-garden.webp', 'Community gardening workshop'], mostra: ['assets/hold.svg', 'Talking with visitors next to Non Sedia'], dis: ['assets/about-sketches-models.jpg', 'Technical drawings and a 3D-printed prototype'], jin: ['assets/about-kiwipedia-board.jpg', 'Jingold play, a printed board game'] };
 const DEF = [
 { t: 'img', k: 'orto', x: 1.5, b: -34, w: 176, h: 214, r: -4 },
 { t: 'ph', lab: 'Photo 01', x: 12, b: -70, w: 150, h: 196, r: 3 },
